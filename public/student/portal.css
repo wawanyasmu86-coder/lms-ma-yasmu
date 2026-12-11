@@ -152,3 +152,21 @@ main.student-main{padding-top:.75rem}
 @media(max-width:380px){.student-day-card{gap:.45rem;padding:.55rem}.student-day-icon{width:2rem;height:2rem}.student-day-copy strong{font-size:.76rem}.student-day-copy small{font-size:.64rem}.student-expandable-card>summary{padding-inline:.8rem}}
 @media(prefers-reduced-motion:reduce){.student-day-card,.student-expandable-card>summary::after,.student-action-sheet{animation:none;transition:none}}
 @media(prefers-color-scheme:dark){.student-day-card,.student-material-chapter,.student-material-card,.student-sheet-actions a{border-color:var(--line);background:var(--card);color:var(--ink)}.student-day-card.is-attendance{background:linear-gradient(120deg,#17211c,#203b2f)}.student-day-icon,.student-material-book{background:var(--accent);color:var(--primary)}.student-expandable-body,.student-material-card,.student-material-extra-actions{border-color:var(--line)}.student-material-chapter>summary{color:var(--ink)}.student-material-extra-actions a{background:var(--accent);color:var(--primary)}.student-action-sheet{border-color:var(--line)}.student-sheet-handle span{background:#56665d}}
+
+/* Fase C: "Mapel saya" dan halaman kursus siswa. */
+.student-courses{max-width:70rem;margin:0 auto 1rem}.student-courses h2{margin:.25rem 0 .6rem;font-size:1.1rem}
+.student-course-grid{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+.student-course-card{display:flex;flex-direction:column;gap:.3rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow);color:var(--ink);text-decoration:none}
+.student-course-card strong{font-size:1.05rem;color:var(--primary)}.student-course-card small{color:var(--muted)}
+.student-course-progress{display:block;height:.45rem;border-radius:99px;background:var(--accent);overflow:hidden}.student-course-progress span{display:block;height:100%;border-radius:99px;background:var(--primary)}
+.student-course-todo{align-self:flex-start;margin-top:.2rem;padding:.15rem .6rem;border-radius:99px;background:#fff3d6;color:#7a4b00;font-size:.78rem;font-weight:700}
+.student-course-head h1{margin:.1rem 0 .5rem}.student-course-back{font-weight:700;text-decoration:none}
+.student-course-schedule{margin:.3rem 0 0;padding-left:1.1rem}
+.student-course-semester{max-width:70rem;margin:1.2rem auto .4rem;font-size:1rem;color:var(--muted)}
+.student-course-module h3{margin:.1rem 0 .5rem}
+.student-course-chapter{border-top:1px solid var(--line);padding:.55rem 0}
+.student-course-chapter summary{display:flex;justify-content:space-between;gap:.5rem;cursor:pointer;font-weight:700}.student-course-chapter summary small{color:var(--muted);font-weight:400;white-space:nowrap}
+.student-course-item{display:flex;align-items:center;gap:.7rem;margin:.45rem 0;padding:.6rem .75rem;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none}
+.student-course-item>span:last-child{display:flex;flex-direction:column}.student-course-item small{color:var(--muted)}
+.student-course-item.is-material{background:var(--accent)}.student-course-item.is-todo{border-color:#e0b453}
+.student-course-tp{margin:.4rem 0 0;padding:0;list-style:none;font-size:.88rem;color:var(--muted)}.student-course-tp li.is-done{color:var(--primary)}

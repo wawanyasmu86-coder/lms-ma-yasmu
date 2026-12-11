@@ -10,6 +10,7 @@ Route::prefix('siswa')->controller(StudentWeb::class)->group(function () {
     Route::get('/foto','photo')->name('student.photo');
     Route::post('/foto','uploadPhoto')->middleware('throttle:5,5')->name('student.photo.upload');
     Route::post('/ganti-kata-sandi','changePassword')->middleware('throttle:5,5')->name('student.password');
+    Route::get('/kursus/{id}','course')->whereNumber('id')->name('student.course');
     Route::get('/materi/{id}','material')->whereUuid('id')->name('student.material');
     Route::post('/tugas/{id}','submitWorksheet')->whereUuid('id')->middleware('throttle:20,1')->name('student.assignment.submit');
     Route::get('/latihan',[StudentPracticeController::class,'index'])->name('student.practice');
