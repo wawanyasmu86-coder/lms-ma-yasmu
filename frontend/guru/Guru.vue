@@ -30,6 +30,12 @@ const ProgressReportsPanel = defineAsyncComponent({
     loadingComponent: {setup: () => () => h('p', {class:'loading-state', role:'status'}, 'Memuat laporan ketuntasan…')},
     delay: 0,
 });
+const CoursePanel = defineAsyncComponent({
+    loader: () => import('./CoursePanel.vue'),
+    loadingComponent: {setup: () => () => h('p', {class:'loading-state', role:'status'}, 'Memuat kursus…')},
+    delay: 0,
+});
+const courseTarget = ref('');
 const store = useGuru();
 const hostedWeb = document.querySelector('meta[name="school-hosted-web"]')?.content === '1';
 const screen = ref('dashboard');
@@ -158,7 +164,7 @@ const quickNav = [
     {key:'dashboard',label:'Beranda'},
     {key:'schedule',label:'Jadwal'},
     {key:'attendance',label:'Presensi'},
-    {key:'classrooms',label:'Kelas'},
+    {key:'my-courses',label:'Kursus'},
     {key:'chat',label:'Pesan'},
     {key:'profile',label:'Profil'},
 ];
@@ -395,10 +401,11 @@ function show(name, options = {}) {
         screen.value = name;
         curriculumTarget.value=options.studentId ? {studentId:String(options.studentId),attemptId:String(options.attemptId || ''),feedbackMode:Boolean(options.feedbackMode)}
             : {studentId:'',attemptId:'',feedbackMode:false};
+        courseTarget.value = name === 'my-courses' ? String(options.courseId || '') : '';
         rows.value = [];
         edit.value = null;
         await load();
-        if (options.create) open();
+        if (options.create) open(options.prefill || {});
     });
 }
 function changePage(page) {
@@ -617,8 +624,10 @@ function openReview(row,feedbackMode=false) {
           <button type="button" class="teacher-quick-card" :disabled="busy" @click="openQuickAction('attendance')"><span class="teacher-quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 16H5V8h14v11Zm-8.7-2.6-3-3 1.4-1.4 1.6 1.6 4-4 1.4 1.4-5.4 5.4Z"/></svg></span><span><strong>Presensi Hari Ini</strong><small>Pantau kehadiran</small></span></button>
         </div>
       </section>
+      <CoursePanel v-if="screen==='dashboard' && dashboard" class="panel" compact @navigate="show" @open-course="id=>show('my-courses',{courseId:id})"/>
       <button v-if="mobileMenuOpen" type="button" class="teacher-menu-scrim" aria-label="Tutup menu" @click="mobileMenuOpen=false"></button>
       <nav id="teacher-navigation" class="menu-grid" :class="{'is-open':mobileMenuOpen}" aria-label="Menu guru">
+        <button class="menu-card" :class="{'is-active':screen==='my-courses'}" :aria-current="screen==='my-courses'?'page':undefined" :disabled="busy" @click="show('my-courses')">Kursus saya</button>
         <button class="menu-card" :class="{'is-active':screen==='schedule'}" :aria-current="screen==='schedule'?'page':undefined" :disabled="busy" @click="show('schedule')">Jadwal Pembelajaran</button>
         <button class="menu-card" :class="{'is-active':screen==='attendance'}" :aria-current="screen==='attendance'?'page':undefined" :disabled="busy" @click="show('attendance')">Monitoring Presensi <span v-if="attendanceUnread" class="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-sm font-bold text-amber-900" role="status">{{ attendanceUnread }}</span></button>
         <button class="menu-card" :class="{'is-active':screen==='reports'}" :aria-current="screen==='reports'?'page':undefined" :disabled="busy" @click="show('reports')">Laporan Ketuntasan Belajar</button>
@@ -635,7 +644,7 @@ function openReview(row,feedbackMode=false) {
             <path v-if="item.key==='dashboard'" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
             <path v-else-if="item.key==='schedule'" d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 15H5V9h14v10ZM7 11h4v4H7z"/>
             <path v-else-if="item.key==='attendance'" d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 16H5V8h14v11Zm-8.7-2.6-3-3 1.4-1.4 1.6 1.6 4-4 1.4 1.4-5.4 5.4Z"/>
-            <path v-else-if="item.key==='classrooms'" d="M16 11a3 3 0 1 0-2.9-3.8 5 5 0 0 1 0 7.6A3 3 0 0 0 16 11ZM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-3.3 0-6 1.7-6 3.8V20h12v-3.2C14 14.7 11.3 13 8 13Zm8 0c-.4 0-.9 0-1.3.1 1 .8 1.6 1.8 1.6 3V20h6v-3.2c0-2.1-2.8-3.8-6.3-3.8Z"/>
+            <path v-else-if="item.key==='my-courses'" d="M16 11a3 3 0 1 0-2.9-3.8 5 5 0 0 1 0 7.6A3 3 0 0 0 16 11ZM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-3.3 0-6 1.7-6 3.8V20h12v-3.2C14 14.7 11.3 13 8 13Zm8 0c-.4 0-.9 0-1.3.1 1 .8 1.6 1.8 1.6 3V20h6v-3.2c0-2.1-2.8-3.8-6.3-3.8Z"/>
             <path v-else-if="item.key==='chat'" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-9l-6 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 5v2h12V8H6Zm0 4v2h8v-2H6Z"/>
             <path v-else d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/>
           </svg></span><span>{{ item.label }}</span>
@@ -643,7 +652,8 @@ function openReview(row,feedbackMode=false) {
           <span v-if="item.key==='attendance' && attendanceUnread" class="teacher-bottom-badge" role="status" aria-live="polite" :aria-label="attendanceUnread+' presensi baru'">{{ attendanceUnread }}</span>
         </button>
       </nav>
-      <SchedulePanel v-if="screen==='schedule'" key="schedule" mode="schedule"/>
+      <CoursePanel v-if="screen==='my-courses'" key="my-courses" :initial-course-id="courseTarget" @navigate="show"/>
+      <SchedulePanel v-else-if="screen==='schedule'" key="schedule" mode="schedule"/>
       <SchedulePanel v-else-if="screen==='attendance'" key="attendance" mode="attendance" @notifications="setAttendanceUnread"/>
       <ProgressReportsPanel v-else-if="screen==='reports'" key="reports"/>
       <PerangkatAjar v-else-if="screen==='perangkat-ajar'" :key="screen" @navigate="show"/>
