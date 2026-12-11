@@ -17,18 +17,19 @@ Fase ini menambah fondasi multi-mapel tanpa mengubah alur harian guru dan siswa.
 
 ## Memasang di staging
 
-1. Salin kode ke folder aplikasi staging, jalankan `composer install --no-dev --optimize-autoloader`.
-2. Buat `.env` staging dari `.env.example`: `APP_URL=https://staging-lms-ma.yasmu.org`, `APP_ENV=production`,
-   `APP_DEBUG=false`, `SESSION_SECURE_COOKIE=true`, `SCHOOL_HOSTED_WEB=true`, dan kredensial database staging.
-3. Impor salinan database produksi ke database staging (phpMyAdmin: Ekspor dari database aktif, Impor ke staging).
-4. `php artisan migrate --force`, lalu `npm ci && npm run build:guru` (atau unggah `public/build-guru` hasil build).
-5. `php artisan optimize`.
+Situs aktif memakai **SQLite** (`database/database.sqlite`, tanpa pengaturan `DB_*` di `.env`), jadi staging juga.
+
+- Kode: `~/domains/lms-ma.yasmu.org/staging/app` (di luar folder web).
+- Folder web subdomain `staging-lms-ma.yasmu.org`: `~/domains/yasmu.org/public_html/staging-lms-ma`, berisi isi `public/`
+  dengan `index.php` yang menunjuk ke folder kode di atas dan memanggil `usePublicPath(__DIR__)`.
+- Database: salinan aman dari produksi dengan `VACUUM INTO`, lalu `php artisan migrate --force && php artisan optimize`.
+- File unggahan disalin dari `storage/app` produksi.
 
 ## Pemeriksaan setelah migrasi
 
 - Menu admin **Kursus** menampilkan satu kursus Akidah Akhlak per kelas dengan guru yang benar.
 - Guru melihat kelas, siswa, materi, tugas, jadwal, dan diskusi yang sama seperti sebelum migrasi.
-- Query cek: `select count(*) from modules where subject_id is null` = 0; `select count(*) from assignments where
+- Query cek (SQLite): `select count(*) from modules where subject_id is null` = 0; `select count(*) from assignments where
   classroom_id is not null and course_id is null` = 0 (sama untuk `curriculum_assessments` dan `learning_schedules`).
 
 ## Membatalkan
