@@ -13,6 +13,8 @@
     <link rel="apple-touch-icon" href="{{ asset('student/pwa-icon-192.png') }}">
     <link rel="manifest" href="{{ asset('manifest-siswa.webmanifest') }}">
     <link rel="stylesheet" href="{{ asset('student/portal.css?v=20261211-1') }}">
+    <link rel="stylesheet" href="{{ asset('arab/arab.css?v=20261211-1') }}">
+    <script defer src="{{ asset('arab/arab.js?v=20261211-1') }}"></script>
     <link rel="stylesheet" href="{{ asset('student/schedule.css?v=20261115-1') }}">
     <script defer src="{{ asset('student/pwa.js') }}"></script>
     @if($screen === 'assessment')
