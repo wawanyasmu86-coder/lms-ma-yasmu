@@ -12,7 +12,7 @@
     <link rel="icon" href="{{ asset('images/logo-ma.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('student/pwa-icon-192.png') }}">
     <link rel="manifest" href="{{ asset('manifest-siswa.webmanifest') }}">
-    <link rel="stylesheet" href="{{ asset('student/portal.css?v=20261115-8') }}">
+    <link rel="stylesheet" href="{{ asset('student/portal.css?v=20261211-1') }}">
     <link rel="stylesheet" href="{{ asset('student/schedule.css?v=20261115-1') }}">
     <script defer src="{{ asset('student/pwa.js') }}"></script>
     @if($screen === 'assessment')
@@ -155,6 +155,24 @@
     <section class="student-home-welcome">
         <div class="student-home-welcome-copy"><p class="student-home-eyebrow">Halo, {{ explode(' ',$student->user->name)[0] }}</p><h1>Siap belajar hari ini?</h1><p class="portal-tagline">“Membacalah di sana kita akan menemukan isi dunia”</p></div>
     </section>
+    @if(($courses ?? collect())->isNotEmpty())
+    <section class="student-courses" aria-labelledby="student-courses-title">
+        <h2 id="student-courses-title">Mapel saya</h2>
+        <div class="student-course-grid">
+            @foreach($courses as $course)
+                <a class="student-course-card" href="{{ route('student.course',$course['id']) }}">
+                    <strong>{{ $course['subject'] }}</strong>
+                    <small>{{ $course['teacher'] }}</small>
+                    <span class="student-course-progress" role="img" aria-label="Ketuntasan TP {{ $course['progress'] }} persen"><span style="width:{{ $course['progress'] }}%"></span></span>
+                    <small>{{ $course['progress'] }}% TP tuntas · {{ $course['materials'] }} materi</small>
+                    @if($course['pending_tasks'] || $course['new_assessments'])
+                        <span class="student-course-todo">{{ collect([$course['pending_tasks'] ? $course['pending_tasks'].' tugas' : null, $course['new_assessments'] ? $course['new_assessments'].' asesmen' : null])->filter()->implode(' · ') }} menunggu</span>
+                    @endif
+                </a>
+            @endforeach
+        </div>
+    </section>
+    @endif
     <section class="student-day-overview" aria-label="Ringkasan hari ini">
         <a class="student-day-card is-attendance" href="{{ route('student.attendance') }}"><span class="student-day-icon" aria-hidden="true">✓</span><span class="student-day-copy"><strong>Presensi hari ini</strong>@forelse($studentTodaySchedules->take(2) as $item)<small>{{ $item['start_time'] }} · {{ $item['subject'] }} · {{ $item['attendance'] }}</small>@empty<small>Tidak ada jadwal presensi hari ini</small>@endforelse</span><span class="student-day-arrow" aria-hidden="true">›</span></a>
         <a class="student-day-card" href="{{ route('student.web',['section'=>'materi']) }}#materi"><span class="student-day-icon" aria-hidden="true">▤</span><span class="student-day-copy"><strong>Materi aktif</strong><small>{{ $materials->count() }} materi tersedia</small></span><span class="student-day-arrow" aria-hidden="true">›</span></a>
@@ -361,6 +379,54 @@
             handle.addEventListener('pointerup',event=>{if(event.clientY-startY>75)sheet.close();startY=0});
         });
     </script>
+@elseif($screen === 'course')
+    <section class="card student-course-head">
+        <a class="student-course-back" href="{{ route('student.web') }}">‹ Beranda</a>
+        <p class="student-home-eyebrow">{{ $course->classroom?->name }} · {{ $course->teacher?->name ?? 'Guru belum ditentukan' }}</p>
+        <h1>{{ $course->subject->name }}</h1>
+        <span class="student-course-progress" role="img" aria-label="Ketuntasan TP {{ $detail['totals']['progress'] }} persen"><span style="width:{{ $detail['totals']['progress'] }}%"></span></span>
+        <p>{{ $detail['totals']['objectives_done'] }} dari {{ $detail['totals']['objectives'] }} TP tuntas · {{ $detail['totals']['pending_tasks'] }} tugas belum dikirim · {{ $detail['totals']['new_assessments'] }} asesmen belum dikerjakan</p>
+        @if($detail['schedules']->isNotEmpty())
+            <h2>Pertemuan berikutnya</h2>
+            <ul class="student-course-schedule">
+                @foreach($detail['schedules'] as $meeting)
+                    <li><strong>{{ \Carbon\Carbon::parse($meeting->scheduled_date)->translatedFormat('l, d M') }} · {{ substr($meeting->start_time,0,5) }}</strong>{{ $meeting->lesson_topic ? ' · '.$meeting->lesson_topic : '' }}</li>
+                @endforeach
+            </ul>
+        @endif
+    </section>
+    @forelse($detail['modules']->groupBy('semester') as $semester=>$modules)
+        <h2 class="student-course-semester">Semester {{ $semester }}</h2>
+        @foreach($modules as $module)
+            <section class="card student-course-module">
+                <h3>{{ $module['title'] }}</h3>
+                @foreach($module['chapters'] as $chapter)
+                    <details class="student-course-chapter" @if($loop->parent->first && $loop->first) open @endif>
+                        <summary><span>Bab {{ $chapter['chapter'] }} · {{ $chapter['title'] }}</span>
+                            <small>{{ $chapter['objectives']->where('done',true)->count() }}/{{ $chapter['objectives']->count() }} TP</small></summary>
+                        <a class="student-course-item is-material" href="{{ route('student.material',$chapter['id']) }}"><span aria-hidden="true">▤</span><span><strong>Baca materi</strong><small>Isi, berkas, dan tautan</small></span></a>
+                        @foreach($chapter['tasks'] as $task)
+                            <a class="student-course-item" href="{{ route('student.web',['section'=>'tugas']) }}#tugas"><span aria-hidden="true">☷</span><span><strong>{{ $task['title'] }}</strong><small>Tugas · {{ $task['status'] }}{{ $task['due_at'] ? ' · Batas '.\Carbon\Carbon::parse($task['due_at'])->format('d/m H:i') : '' }}</small></span></a>
+                        @endforeach
+                        @foreach($chapter['assessments'] as $item)
+                            @if($item['done'])
+                                <a class="student-course-item" href="{{ route('student.web',['section'=>'riwayat']) }}#riwayat"><span aria-hidden="true">✓</span><span><strong>{{ $item['title'] }}</strong><small>Asesmen {{ $item['type'] }} · Sudah dikerjakan</small></span></a>
+                            @else
+                                <a class="student-course-item is-todo" href="{{ route('student.assessment',$item['id']) }}"><span aria-hidden="true">🎯</span><span><strong>{{ $item['title'] }}</strong><small>Asesmen {{ $item['type'] }} · Kerjakan{{ $item['due_date'] ? ' · Batas '.$item['due_date']->format('d/m H:i') : '' }}</small></span></a>
+                            @endif
+                        @endforeach
+                        @if($chapter['objectives']->isNotEmpty())
+                            <ul class="student-course-tp">
+                                @foreach($chapter['objectives'] as $tp)<li @class(['is-done'=>$tp['done']])>{{ $tp['done'] ? '✓' : '○' }} {{ $tp['code'] }} {{ $tp['name'] }}</li>@endforeach
+                            </ul>
+                        @endif
+                    </details>
+                @endforeach
+            </section>
+        @endforeach
+    @empty
+        <section class="card empty-state"><h2>Belum ada materi yang dibuka</h2><p>Materi akan muncul di sini setelah guru membukanya untuk kelasmu.</p></section>
+    @endforelse
 @elseif($screen === 'material')
     <article class="card"><h1>{{ $material->title }}</h1><div class="text">{{ $material->body }}</div>
         @if($material->summary)<h2>Ringkasan</h2><div class="text">{{ $material->summary }}</div>@endif

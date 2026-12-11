@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Models\{Answer, Assignment, LearningModule, LearningProgress, Material, Media, Question, Reflection, Score, Student, Submission, TeacherMessage};
+use App\Models\{Answer, Assignment, LearningModule, LearningProgress, Material, MaterialLink, Media, Question, Reflection, Score, Student, Submission, TeacherMessage};
 use Illuminate\Support\Facades\DB;
 
 final class StudentCatalog
@@ -51,6 +51,11 @@ final class StudentCatalog
     public function media(Student $student)
     {
         return Media::whereIn('material_id', $this->materials($student)->select('id'));
+    }
+
+    public function links(Student $student)
+    {
+        return MaterialLink::whereIn('material_id', $this->materials($student)->select('id'));
     }
 
     public function snapshot(Student $student): array

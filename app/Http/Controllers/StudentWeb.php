@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\{AssessmentAttempt, AssessmentPublish, AssessmentPublicationView, CurriculumAssessment, JournalEntry, LearningSchedule, ObjectiveCompletion, Score, Student, Submission};
-use App\Services\{CurriculumAttempts, MessageReceiptService, ProfilePhotoService, ScheduleClock, StudentCatalog};
+use App\Services\{CurriculumAttempts, MessageReceiptService, ProfilePhotoService, ScheduleClock, StudentCatalog, StudentCourses};
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\{Auth, DB, Hash, Log};
 use Illuminate\Support\Str;
@@ -161,6 +161,7 @@ final class StudentWeb
             ->with(['sender:id,name,role','attachments'])
             ->latest('created_at')->limit(5)->get();
         return $this->page(['screen'=>'home','student'=>$student,
+            'courses'=>app(StudentCourses::class)->cards($student),
             'materials'=>$this->catalog->materials($student)->orderBy('chapter')->get(['id','title','chapter','module_id']),
             'studentTodaySchedules'=>$studentTodaySchedules,
             'latestTeacherMessages'=>$latestTeacherMessages,
@@ -175,6 +176,15 @@ final class StudentWeb
             'history'=>$history,
             'titles'=>CurriculumAssessment::whereIn('id',$history->pluck('assessment_id'))->pluck('title','id'),
         ]);
+    }
+
+    public function course(Request $request, StudentCourses $courses, string $id)
+    {
+        $student = $this->student($request);
+        AssessmentPublish::synchronizeStatuses();
+        $course = $courses->find($student,(int) $id);
+        return $this->page(['screen'=>'course','student'=>$student,'course'=>$course,
+            'detail'=>$courses->detail($student,$course)]);
     }
 
     public function submitWorksheet(Request $request, string $id)
