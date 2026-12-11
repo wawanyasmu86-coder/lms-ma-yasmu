@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\{CurriculumMasterController, CurriculumPanel, DiagnosticPackage, MaterialAccessController, DiscussionController, ModulAjarController, StudentChatController, StudentPracticeController, StudentReflectionController, StudentScheduleController, StudentWeb, TeacherAuth, TeacherPanel, TeacherReportController, TeacherScheduleController};
+use App\Http\Controllers\{CourseController, CurriculumMasterController, CurriculumPanel, DiagnosticPackage, MaterialAccessController, DiscussionController, ModulAjarController, StudentChatController, StudentPracticeController, StudentReflectionController, StudentScheduleController, StudentWeb, TeacherAuth, TeacherPanel, TeacherReportController, TeacherScheduleController};
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('siswa')->controller(StudentWeb::class)->group(function () {
@@ -54,6 +54,8 @@ Route::middleware(\App\Http\Middleware\LocalTeacherPanel::class)->group(function
         Route::post('/account/photo',[TeacherAuth::class,'uploadPhoto'])->middleware('throttle:5,5');
         Route::get('/options',[TeacherPanel::class,'options']);
         Route::get('/dashboard',[TeacherPanel::class,'dashboard']);
+        Route::get('/courses',[CourseController::class,'index']);
+        Route::get('/courses/{id}',[CourseController::class,'show'])->whereNumber('id');
         Route::get('/monitoring',[TeacherPanel::class,'monitoring']);
         Route::get('/schedules',[TeacherScheduleController::class,'index']);
         Route::post('/schedules',[TeacherScheduleController::class,'save']);
