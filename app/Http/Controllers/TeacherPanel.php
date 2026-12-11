@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\{Answer, AssessmentAttempt, Assignment, Classroom, LearningModule, LearningProgress, Material, MaterialLink, Media, PracticeAttempt, Question, Reflection, ReflectionEntry, SchoolYear, Score, Student, Submission, TeacherMessage, User};
+use App\Models\{Answer, AssessmentAttempt, Assignment, Classroom, Course, Subject, LearningModule, LearningProgress, Material, MaterialLink, Media, PracticeAttempt, Question, Reflection, ReflectionEntry, SchoolYear, Score, Student, Submission, TeacherMessage, User};
 use Illuminate\Database\QueryException;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
@@ -15,12 +15,12 @@ use Illuminate\Validation\ValidationException;
 
 final class TeacherPanel
 {
-    private const ADMIN = ['years','teachers','classes','students'];
-    private const EDITABLE = ['years','teachers','classes','students','modules','materials','assignments','questions','messages','media'];
+    private const ADMIN = ['years','teachers','classes','students','subjects','courses'];
+    private const EDITABLE = ['years','teachers','classes','students','subjects','courses','modules','materials','assignments','questions','messages','media'];
 
     private function classQuery(User $user)
     {
-        return Classroom::query()->when($user->role !== 'admin', fn ($q) => $q->where('teacher_id',$user->id));
+        return app(\App\Services\CurriculumAccess::class)->classes($user);
     }
 
     private function moduleQuery(User $user)
@@ -38,6 +38,8 @@ final class TeacherPanel
             'years'=>SchoolYear::query(),
             'teachers'=>User::where('role','teacher'),
             'classes'=>$this->classQuery($user),
+            'subjects'=>Subject::orderBy('sort_order')->orderBy('name'),
+            'courses'=>Course::with(['subject','classroom','teacher:id,name']),
             'students'=>Student::with('user')->whereIn('classroom_id',$this->classQuery($user)->select('id')),
             'modules'=>$this->moduleQuery($user),
             'materials'=>$materials(),
@@ -100,6 +102,12 @@ final class TeacherPanel
             'classes'=>['name'=>['required','string','max:100',Rule::unique('classrooms')->where('school_year_id',$request->input('school_year_id'))->ignore($row->id)],
                 'grade'=>'required|integer|in:10,11,12','school_year_id'=>'required|integer|exists:school_years,id',
                 'teacher_id'=>['nullable','integer',Rule::exists('users','id')->where('role','teacher')]],
+            'subjects'=>['code'=>['required','string','max:20','alpha_dash',Rule::unique('subjects')->ignore($row->id)],
+                'name'=>['required','string','max:120',Rule::unique('subjects')->ignore($row->id)],
+                'group_name'=>'nullable|string|max:120','sort_order'=>'nullable|integer|min:0|max:999','active'=>'required|boolean'],
+            'courses'=>['subject_id'=>'required|integer|exists:subjects,id','classroom_id'=>['required','integer','exists:classrooms,id',
+                    Rule::unique('courses')->where('subject_id',$request->input('subject_id'))->ignore($row->id)],
+                'teacher_id'=>['nullable','integer',Rule::exists('users','id')->where('role','teacher')],'active'=>'required|boolean'],
             'students'=>['name'=>$title,'username'=>['required','string','max:100',$username],
                 'nis'=>['required','string','max:40',Rule::unique('students')->ignore($row->id)],
                 'nisn'=>['nullable','digits:10',Rule::unique('students')->ignore($row->id)],
@@ -121,6 +129,11 @@ final class TeacherPanel
                 'title'=>'required|string|max:150','body'=>'required|string|max:10000',
                 'kind'=>'required|in:bimbingan,motivasi,tugas,pengingat,pengumuman'],
         });
+
+        if ($entity === 'subjects') {
+            $v['code'] = strtoupper($v['code']);
+            $v['sort_order'] ??= 0;
+        }
 
         if ($entity === 'teachers') {
             $v['role'] = 'teacher';
@@ -233,6 +246,8 @@ final class TeacherPanel
         try {
             DB::transaction(function () use ($row,$entity) {
                 $account = $entity === 'students' ? $row->user : null;
+                // Kursus kosong ikut terhapus bersama kelasnya; bila kelas masih punya riwayat, transaksi dibatalkan.
+                if ($entity === 'classes') Course::where('classroom_id',$row->id)->delete();
                 if ($account) {
                     DB::table('pairings')->where('student_id',$row->id)->delete();
                     DB::table('student_devices')->where('student_id',$row->id)->delete();
@@ -262,6 +277,8 @@ final class TeacherPanel
                 'years'=>$user->role === 'admin' ? SchoolYear::all() : [],
                 'teachers'=>$user->role === 'admin' ? User::where('role','teacher')->get(['id','name']) : [],
                 'classes'=>$classes,
+                'subjects'=>Subject::where('active',true)->orderBy('sort_order')->orderBy('name')->get(['id','code','name']),
+                'courses'=>app(\App\Services\CurriculumAccess::class)->courses($user)->with(['subject:id,name','classroom:id,name'])->get(),
                 'students'=>Student::with('user')->whereIn('classroom_id',$classes->modelKeys())->get(),
                 'modules'=>$modules,
                 'materials'=>$materials,

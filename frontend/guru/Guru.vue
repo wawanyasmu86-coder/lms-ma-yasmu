@@ -83,7 +83,7 @@ const reflectionReplyForms = ref({});
 const monitoring = ref(null);
 const curriculumTarget = ref({studentId:'',attemptId:'',feedbackMode:false});
 const isAdmin = computed(() => store.user?.role === 'admin');
-const adminSections = ['years','teachers','classes','students'];
+const adminSections = ['years','teachers','classes','subjects','courses','students'];
 const dashboard = computed(() => store.dashboard);
 const dashboardSummary = computed(() => ['students','classes','materials']
     .filter(key => Object.prototype.hasOwnProperty.call(dashboard.value?.counts || {},key))

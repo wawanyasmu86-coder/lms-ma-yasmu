@@ -2,13 +2,25 @@
 
 namespace App\Services;
 
-use App\Models\{Classroom, LearningModule, Material, Student, User};
+use App\Models\{Classroom, Course, LearningModule, Material, Student, User};
 
 final class CurriculumAccess
 {
+    /** Kursus yang boleh dikelola: semua untuk admin, kursus yang diampu untuk guru. */
+    public function courses(User $user)
+    {
+        return Course::query()->when($user->role !== 'admin',fn ($q)=>$q->where('teacher_id',$user->id));
+    }
+
+    /**
+     * Kelas yang boleh dikelola. Selama masa transisi tetap menyertakan kelas yang
+     * guru_id-nya menunjuk guru tersebut, ditambah kelas dari kursus yang diampu.
+     */
     public function classes(User $user)
     {
-        return Classroom::query()->when($user->role !== 'admin',fn ($q)=>$q->where('teacher_id',$user->id));
+        return Classroom::query()->when($user->role !== 'admin',fn ($q)=>$q->where(fn ($q)=>$q
+            ->where('teacher_id',$user->id)
+            ->orWhereIn('id',Course::where('teacher_id',$user->id)->select('classroom_id'))));
     }
 
     public function students(User $user)
