@@ -10,7 +10,7 @@ final class MaterialAccessController
 {
     private function classes(User $user)
     {
-        return Classroom::query()->when($user->role !== 'admin', fn ($query) => $query->where('teacher_id', $user->id));
+        return app(\App\Services\CurriculumAccess::class)->classes($user);
     }
 
     private function students(User $user)
