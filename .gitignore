@@ -1,0 +1,9 @@
+.env
+/vendor/
+/node_modules/
+/dist-android/
+/android/
+/public/build-guru/
+/storage/app/media/
+/storage/app/buku/*.pdf
+/storage/logs/*.log

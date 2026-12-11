@@ -1,0 +1,948 @@
+{
+  "curriculum": {
+    "code": "AA-KBM-CINTA-2026-DRAFT",
+    "name": "Akidah Akhlak MA — analisis CP dan perancangan pembelajaran",
+    "version": "draf-0.1",
+    "status": "draft",
+    "verification_status": "needs_review",
+    "source_reference": "Lampiran analisis CP dan perancangan pembelajaran Akidah Akhlak Fase E dan F yang diberikan pengguna, 25 November 2026. Rumusan CP dan elemen resmi tidak tercantum dalam lampiran."
+  },
+  "criterion": {
+    "mode": "percent",
+    "minimum": 75,
+    "excellent": 90,
+    "labels": {
+      "below": "Perlu Bimbingan",
+      "pass": "Baik / Paham Utuh",
+      "excellent": "Sangat Baik / Pengayaan"
+    },
+    "bands": [
+      {
+        "key": "perlu_bimbingan",
+        "label": "Perlu Bimbingan",
+        "max_inclusive": 60
+      },
+      {
+        "key": "paham_sebagian",
+        "label": "Cukup / Paham Sebagian",
+        "min_exclusive": 60,
+        "max_exclusive": 75
+      },
+      {
+        "key": "paham_utuh",
+        "label": "Baik / Paham Utuh",
+        "min_inclusive": 75,
+        "max_exclusive": 90
+      },
+      {
+        "key": "pengayaan",
+        "label": "Sangat Baik / Pengayaan",
+        "min_inclusive": 90,
+        "max_inclusive": 100
+      }
+    ],
+    "note": "Batas konfigurasi awal dari sumber; madrasah/guru dapat menyesuaikan. Makna desimal: <=60; >60 dan <75; >=75 dan <90; >=90 sampai 100."
+  },
+  "phases": [
+    {
+      "code": "E",
+      "name": "Fase E",
+      "grades": [
+        10
+      ],
+      "subject": {
+        "code": "AKIDAH_AKHLAK",
+        "name": "Akidah Akhlak",
+        "element": {
+          "code": "ELEMEN-MENUNGGU-VERIFIKASI-E",
+          "name": "Elemen CP Fase E — menunggu verifikasi",
+          "verification_status": "needs_review",
+          "outcome": {
+            "code": "CP-E-MENUNGGU-VERIFIKASI",
+            "statement": null,
+            "verification_status": "needs_review",
+            "source_note": "Lampiran memuat hasil analisis dan TP per bab, bukan rumusan CP resmi. Lengkapi setelah diperiksa dari dokumen kurikulum resmi oleh madrasah."
+          },
+          "units": [
+            {
+              "code": "E-10-01",
+              "source_chapter": 1,
+              "grade": 10,
+              "semester": null,
+              "title": "Sifat Wajib, Mustahil, Jaiz Allah Swt. dan Unsur Akidah Islam",
+              "sequence": 1,
+              "material_chapters": [
+                1
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan berdasarkan kemiripan judul materi lokal; konfirmasi terhadap buku teks yang dipakai.",
+              "objective": {
+                "code": "E.10.01",
+                "kko": "Menganalisis",
+                "topic": "Sifat wajib, mustahil, jaiz Allah dan unsur akidah Islam",
+                "name": "Menganalisis sifat wajib (nafsiyah, salbiyah, ma'ani, ma'nawiyah), sifat mustahil, dan sifat jaiz Allah Swt. serta unsur-unsur akidah Islam sebagai landasan memperkokoh keimanan dan tauhid.",
+                "description": "Menganalisis sifat wajib (nafsiyah, salbiyah, ma'ani, ma'nawiyah), sifat mustahil, dan sifat jaiz Allah Swt. serta unsur-unsur akidah Islam sebagai landasan memperkokoh keimanan dan tauhid.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Mengelompokkan sifat wajib Allah ke dalam nafsiyah, salbiyah, ma'ani, dan ma'nawiyah, lalu membedakannya dari sifat mustahil dan jaiz dengan alasan yang tepat."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Menulis refleksi tentang hubungan pemahaman tauhid dengan keputusan sehari-hari, disertai contoh dan alasan yang dapat ditinjau."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Menyajikan peta konsep unsur akidah dan sifat Allah menggunakan sumber rujukan yang dicantumkan."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "E-10-02",
+              "source_chapter": 2,
+              "grade": 10,
+              "semester": null,
+              "title": "Berakhlak Mulia: Hikmah, Iffah, Syaja'ah, dan 'Adalah",
+              "sequence": 2,
+              "material_chapters": [
+                2
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan berdasarkan kemiripan judul materi lokal; konfirmasi terhadap buku teks yang dipakai.",
+              "objective": {
+                "code": "E.10.02",
+                "kko": "Menganalisis",
+                "topic": "Hikmah, iffah, syaja'ah, dan 'adalah",
+                "name": "Menguraikan keutamaan dan menganalisis penerapan induk akhlak terpuji (hikmah, iffah, syaja'ah, 'adalah) dalam kehidupan sehari-hari untuk membentuk kesalehan individual dan sosial.",
+                "description": "Menguraikan keutamaan dan menganalisis penerapan induk akhlak terpuji (hikmah, iffah, syaja'ah, 'adalah) dalam kehidupan sehari-hari untuk membentuk kesalehan individual dan sosial.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Membedakan makna hikmah, iffah, syaja'ah, dan 'adalah serta menganalisis pilihan sikap pada satu kasus sosial."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan satu pengalaman mengambil keputusan dengan mempertimbangkan keadilan, pengendalian diri, kebijaksanaan, atau keberanian."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Menyusun dan menjalankan satu aksi kolaboratif yang menunjukkan sekurangnya dua induk akhlak terpuji, lalu mencatat buktinya."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "E-10-03",
+              "source_chapter": 3,
+              "grade": 10,
+              "semester": null,
+              "title": "Mencegah Akhlak Tercela: Hubbuddunya, Hasad, Ujub, Sombong, dan Syahwat",
+              "sequence": 3,
+              "material_chapters": [
+                3
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan berdasarkan kemiripan judul materi lokal; konfirmasi terhadap buku teks yang dipakai.",
+              "objective": {
+                "code": "E.10.03",
+                "kko": "Memahami",
+                "topic": "Hubbud dunya, hasad, ujub, sombong, dan syahwat",
+                "name": "Memahami konsep, penyebab, dan cara menghindari akhlak tercela (hubbud dunya, hasad, ujub, sombong, syahwat) melalui mujahadah dan tazkiyatun nufus.",
+                "description": "Memahami konsep, penyebab, dan cara menghindari akhlak tercela (hubbud dunya, hasad, ujub, sombong, syahwat) melalui mujahadah dan tazkiyatun nufus.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Menjelaskan perbedaan hubbud dunya, hasad, ujub, sombong, dan syahwat serta menganalisis pemicu dan dampaknya pada sebuah kasus."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Memilih satu kebiasaan yang ingin diperbaiki dan merefleksikan alasan serta dukungan yang diperlukan tanpa menilai pribadi teman."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Mencoba satu langkah mujahadah yang disepakati secara pribadi selama periode pembelajaran dan mencatat prosesnya dalam jurnal refleksi."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "E-10-04",
+              "source_chapter": 4,
+              "grade": 10,
+              "semester": null,
+              "title": "Adab kepada Orang Tua dan Guru",
+              "sequence": 4,
+              "material_chapters": [
+                4
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan berdasarkan kemiripan judul materi lokal; konfirmasi terhadap buku teks yang dipakai.",
+              "objective": {
+                "code": "E.10.04",
+                "kko": "Menganalisis",
+                "topic": "Adab kepada orang tua dan guru",
+                "name": "Menganalisis dalil dan hikmah berbakti kepada orang tua dan guru serta membiasakan adab hormat dan santun dalam kehidupan sehari-hari.",
+                "description": "Menganalisis dalil dan hikmah berbakti kepada orang tua dan guru serta membiasakan adab hormat dan santun dalam kehidupan sehari-hari.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Menjelaskan dalil dan hikmah berbakti kepada orang tua dan guru serta menganalisis respons santun pada kasus perbedaan pendapat."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan komunikasi yang pernah dilakukan dan menetapkan satu perbaikan yang realistis serta dapat diamati."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Mempraktikkan dialog santun dalam simulasi perbedaan pendapat dan menunjukkan pilihan kata yang menghormati lawan bicara."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "E-10-05",
+              "source_chapter": 5,
+              "grade": 10,
+              "semester": null,
+              "title": "Keberanian Nabi Luth a.s.",
+              "sequence": 5,
+              "material_chapters": [
+                5
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan berdasarkan kemiripan judul materi lokal; konfirmasi terhadap buku teks yang dipakai.",
+              "objective": {
+                "code": "E.10.05",
+                "kko": "Menganalisis",
+                "topic": "Keteladanan Nabi Luth a.s.",
+                "name": "Menganalisis kisah keteladanan Nabi Luth a.s. untuk mengambil ibrah tentang kesabaran, ketangguhan, dan keberanian dalam menegakkan amar ma'ruf nahi munkar.",
+                "description": "Menganalisis kisah keteladanan Nabi Luth a.s. untuk mengambil ibrah tentang kesabaran, ketangguhan, dan keberanian dalam menegakkan amar ma'ruf nahi munkar.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Menyusun urutan peristiwa utama kisah Nabi Luth a.s. dan menganalisis contoh kesabaran, ketangguhan, serta keberanian berdasarkan sumber."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Menjelaskan nilai yang dipetik dari kisah dan merefleksikan penerapannya dengan mempertimbangkan cara menasihati yang bijak."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Menyajikan ringkasan kisah beserta satu contoh tindakan amar ma'ruf nahi munkar yang santun dan sesuai konteks sekolah."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "E-10-06",
+              "source_chapter": 6,
+              "grade": 10,
+              "semester": null,
+              "title": "Al-Asma' al-Husna: 14 Nama Allah Swt.",
+              "sequence": 6,
+              "material_chapters": [
+                6
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan berdasarkan kemiripan judul materi lokal; konfirmasi terhadap buku teks yang dipakai.",
+              "objective": {
+                "code": "E.10.06",
+                "kko": "Menganalisis",
+                "topic": "14 Al-Asma' al-Husna",
+                "name": "Menganalisis makna dan merefleksikan 14 Al-Asma' al-Husna (Al-Karim, Al-Hakam, Al-Haq, Al-Matiin, Al-Jaami', Al-Hafiz, Ar-Rafi', Al-Wahhab, Ar-Rakib, Al-Mubdi', Al-Hayyu, Al-Qoyyum, Al-Mutakabbir, Al-Mujib) untuk mendekatkan diri kepada Allah Swt..",
+                "description": "Menganalisis makna dan merefleksikan 14 Al-Asma' al-Husna (Al-Karim, Al-Hakam, Al-Haq, Al-Matiin, Al-Jaami', Al-Hafiz, Ar-Rafi', Al-Wahhab, Ar-Rakib, Al-Mubdi', Al-Hayyu, Al-Qoyyum, Al-Mutakabbir, Al-Mujib) untuk mendekatkan diri kepada Allah Swt..",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Menjelaskan makna 14 Al-Asma' al-Husna dan menghubungkan beberapa nama dengan contoh perilaku yang relevan."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan satu makna Asmaulhusna yang dipilih dan alasan nilai tersebut penting bagi diri sendiri."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Membuat tabel atau media ringkas berisi nama, makna, rujukan, dan contoh kebiasaan yang selaras."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "E-10-07",
+              "source_chapter": 7,
+              "grade": 10,
+              "semester": null,
+              "title": "Menghindari Sifat Licik, Tamak, Zalim, dan Diskriminatif",
+              "sequence": 7,
+              "material_chapters": [
+                7
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan berdasarkan kemiripan judul materi lokal; konfirmasi terhadap buku teks yang dipakai.",
+              "objective": {
+                "code": "E.10.07",
+                "kko": "Memerinci",
+                "topic": "Licik, tamak, zalim, dan diskriminatif",
+                "name": "Memerinci sebab, dampak negatif, dan strategi menghindari sifat tercela (licik, tamak, dzalim, diskriminatif) melalui riyadah jiwa.",
+                "description": "Memerinci sebab, dampak negatif, dan strategi menghindari sifat tercela (licik, tamak, dzalim, diskriminatif) melalui riyadah jiwa.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Mengidentifikasi bentuk, sebab, dan dampak licik, tamak, zalim, serta diskriminatif pada contoh kasus."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Menilai dampak perlakuan tidak adil dari sudut pandang pihak terdampak dan menuliskan komitmen tindakan yang dapat dilakukan."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Menyusun kesepakatan kelompok yang mencegah diskriminasi dan menunjukkan penerapannya saat pembagian peran."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "E-10-08",
+              "source_chapter": 8,
+              "grade": 10,
+              "semester": null,
+              "title": "Kisah Ashabul Kahfi",
+              "sequence": 8,
+              "material_chapters": [
+                8
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan berdasarkan kemiripan judul materi lokal; konfirmasi terhadap buku teks yang dipakai.",
+              "objective": {
+                "code": "E.10.08",
+                "kko": "Menganalisis",
+                "topic": "Keteguhan iman Ashabul Kahfi",
+                "name": "Menganalisis dalil naqli dan hikmah kisah Ashabul Kahfi sebagai inspirasi untuk senantiasa teguh dalam keimanan dan keberanian di era global.",
+                "description": "Menganalisis dalil naqli dan hikmah kisah Ashabul Kahfi sebagai inspirasi untuk senantiasa teguh dalam keimanan dan keberanian di era global.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Mengidentifikasi dalil naqli dan menganalisis pilihan tokoh Ashabul Kahfi berdasarkan sumber kisah yang dipelajari."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan tantangan menjaga prinsip di lingkungan sekitar dengan mempertimbangkan pilihan yang aman dan bertanggung jawab."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Menyajikan ibrah kisah dalam poster atau paparan yang mengaitkan keteguhan prinsip dengan sikap toleran dan santun."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "code": "F",
+      "name": "Fase F",
+      "grades": [
+        11,
+        12
+      ],
+      "subject": {
+        "code": "AKIDAH_AKHLAK",
+        "name": "Akidah Akhlak",
+        "element": {
+          "code": "ELEMEN-MENUNGGU-VERIFIKASI-F",
+          "name": "Elemen CP Fase F — menunggu verifikasi",
+          "verification_status": "needs_review",
+          "outcome": {
+            "code": "CP-F-MENUNGGU-VERIFIKASI",
+            "statement": null,
+            "verification_status": "needs_review",
+            "source_note": "Lampiran memuat hasil analisis dan TP per bab, bukan rumusan CP resmi. Lengkapi setelah diperiksa dari dokumen kurikulum resmi oleh madrasah."
+          },
+          "units": [
+            {
+              "code": "F-11-01",
+              "source_chapter": 1,
+              "grade": 11,
+              "semester": null,
+              "title": "Sejarah Ilmu Kalam dan Aliran-Alirannya",
+              "sequence": 1,
+              "material_chapters": [
+                1,
+                2
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Dua materi lokal kelas XI (Bab 1 dan 2) tampak terkait; urutan sumber berbeda dan pemetaan memerlukan persetujuan guru.",
+              "objective": {
+                "code": "F.11.01",
+                "kko": "Menganalisis",
+                "topic": "Sejarah ilmu kalam dan aliran-alirannya",
+                "name": "Menganalisis sejarah munculnya ilmu kalam, tokoh utama, dan ajaran pokok aliran-aliran ilmu kalam (Khawarij, Syiah, Murji'ah, Jabariyah, Qadariyah, Mu'tazilah, Asy'ariyah, Maturidiyah) untuk memperkokoh akidah Ahlus Sunnah wal Jama'ah.",
+                "description": "Menganalisis sejarah munculnya ilmu kalam, tokoh utama, dan ajaran pokok aliran-aliran ilmu kalam (Khawarij, Syiah, Murji'ah, Jabariyah, Qadariyah, Mu'tazilah, Asy'ariyah, Maturidiyah) untuk memperkokoh akidah Ahlus Sunnah wal Jama'ah.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Menjelaskan latar sejarah ilmu kalam dan membandingkan pokok pandangan aliran dengan menyebut sumber rujukan."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan cara menyikapi perbedaan pemikiran secara terbuka dan beradab tanpa memberi label kepada teman."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Menyampaikan hasil kajian kelompok dengan menyajikan konteks sejarah, argumen, dan rujukan secara santun."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "F-11-02",
+              "source_chapter": 2,
+              "grade": 11,
+              "semester": null,
+              "title": "Inti Ajaran Tasawuf Tokoh Sufi Besar",
+              "sequence": 2,
+              "material_chapters": [
+                5
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan pemetaan dari judul; pada materi lokal kelas XI tema tasawuf berada di Bab 5, bukan Bab 2.",
+              "objective": {
+                "code": "F.11.02",
+                "kko": "Menganalisis",
+                "topic": "Ajaran tasawuf tokoh sufi besar",
+                "name": "Menganalisis biografi dan ajaran pokok tasawuf dari tokoh sufi besar (Imam Junaid Al-Baghdadi, Rabiah Al-Adawiyah, Al-Ghazali, Syekh Abdul Qadir Al-Jailani).",
+                "description": "Menganalisis biografi dan ajaran pokok tasawuf dari tokoh sufi besar (Imam Junaid Al-Baghdadi, Rabiah Al-Adawiyah, Al-Ghazali, Syekh Abdul Qadir Al-Jailani).",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Membandingkan latar biografi dan gagasan tasawuf empat tokoh dengan mengutip sumber yang dipakai."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan satu nilai dari ajaran tokoh dan menjelaskan penerapannya sebagai pilihan pribadi, bukan ukuran keimanan orang lain."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Membuat peta perbandingan tokoh, ajaran, sumber, dan contoh kebiasaan yang relevan."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "F-11-03",
+              "source_chapter": 3,
+              "grade": 11,
+              "semester": null,
+              "title": "Menjauhi Akhlak Tercela",
+              "sequence": 3,
+              "material_chapters": [
+                3
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan pemetaan dari judul; rincian topik perlu dibandingkan dengan materi lokal.",
+              "objective": {
+                "code": "F.11.03",
+                "kko": "Menganalisis",
+                "topic": "Membunuh, liwath/LGBT, khamr, judi, mencuri, dan durhaka",
+                "name": "Menganalisis dalil larangan, bentuk, dan bahaya akhlak tercela (membunuh, liwath/LGBT, khamr, judi, mencuri, durhaka kepada orang tua) serta merefleksikan upaya menjauhinya.",
+                "description": "Menganalisis dalil larangan, bentuk, dan bahaya akhlak tercela (membunuh, liwath/LGBT, khamr, judi, mencuri, durhaka kepada orang tua) serta merefleksikan upaya menjauhinya.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Menjelaskan dalil dan menganalisis bentuk serta dampak perbuatan yang disebutkan dengan membedakan pembahasan konsep dari penghormatan terhadap martabat manusia."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan langkah pencegahan dan pilihan mencari bantuan yang aman tanpa menghakimi identitas atau keadaan pribadi siapa pun."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Menyusun respons berbasis prinsip dan keselamatan untuk kasus tekanan teman sebaya, penyalahgunaan zat, perjudian, atau pelanggaran hak."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "F-11-04",
+              "source_chapter": 4,
+              "grade": 11,
+              "semester": null,
+              "title": "Adab Berhias, Perjalanan, Bertamu, dan Menemui Tamu",
+              "sequence": 4,
+              "material_chapters": [
+                4
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Materi lokal menggabungkan tema berhias, bepergian, dan bertamu; konfirmasi cakupan menemui tamu.",
+              "objective": {
+                "code": "F.11.04",
+                "kko": "Menganalisis",
+                "topic": "Adab berhias, perjalanan, bertamu, dan menerima tamu",
+                "name": "Menganalisis dan mengaplikasikan tata cara adab berhias, dalam perjalanan, bertamu, dan menerima tamu sesuai nilai-nilai Islam.",
+                "description": "Menganalisis dan mengaplikasikan tata cara adab berhias, dalam perjalanan, bertamu, dan menerima tamu sesuai nilai-nilai Islam.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Menguraikan adab berhias, perjalanan, bertamu, dan menerima tamu serta alasan penerapannya dalam situasi berbeda."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan kenyamanan, privasi, dan penghormatan timbal balik pada interaksi tuan rumah dan tamu."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Mempraktikkan skenario bertamu dan menerima tamu dengan menunjukkan salam, izin, waktu kunjungan, dan penghormatan privasi."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "F-11-05",
+              "source_chapter": 5,
+              "grade": 11,
+              "semester": null,
+              "title": "Tingkatan Spiritual dalam Islam: Syariat, Tarekat, Hakikat, Makrifat",
+              "sequence": 5,
+              "material_chapters": [
+                6
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan pemetaan dari judul; pada materi lokal kelas XI tema ini berada di Bab 6.",
+              "objective": {
+                "code": "F.11.05",
+                "kko": "Memahami",
+                "topic": "Syariat, tarekat, hakikat, dan makrifat",
+                "name": "Memahami konsep tingkatan spiritual dalam Islam (syariat, tarekat, hakikat, makrifat) serta menganalisis bentuk aktualisasinya dalam kehidupan keagamaan.",
+                "description": "Memahami konsep tingkatan spiritual dalam Islam (syariat, tarekat, hakikat, makrifat) serta menganalisis bentuk aktualisasinya dalam kehidupan keagamaan.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Menjelaskan pengertian syariat, tarekat, hakikat, dan makrifat serta menganalisis hubungan konsepnya menurut sumber belajar."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan pentingnya belajar dari sumber yang dapat dipertanggungjawabkan saat membahas pengalaman spiritual."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Menyusun diagram hubungan konsep dan mempresentasikannya dengan bahasa yang tidak mengklaim tingkat spiritual seseorang."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "F-11-06",
+              "source_chapter": 6,
+              "grade": 11,
+              "semester": null,
+              "title": "Menghindari Akhlak Tercela: Meninggalkan Salat, Harta Anak Yatim, Bakhil, Israf, Tabzir, dan Korupsi",
+              "sequence": 6,
+              "material_chapters": [
+                7
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan pemetaan dari tema; periksa kelengkapan pembahasan harta anak yatim dan korupsi.",
+              "objective": {
+                "code": "F.11.06",
+                "kko": "Menganalisis",
+                "topic": "Meninggalkan salat, harta anak yatim, bakhil, israf, tabzir, dan korupsi",
+                "name": "Menganalisis dalil larangan dan dampak bahaya meninggalkan salat, memakan harta anak yatim, bakhil, israf, tabzir, dan korupsi.",
+                "description": "Menganalisis dalil larangan dan dampak bahaya meninggalkan salat, memakan harta anak yatim, bakhil, israf, tabzir, dan korupsi.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Membedakan bakhil, israf, tabzir, dan korupsi serta menganalisis dalil, dampak, dan hak pihak yang dirugikan."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Menilai dilema penggunaan amanah atau sumber daya dengan menyebut pihak terdampak dan alasan yang dapat diperiksa."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Membuat rencana pengelolaan sumber daya kelompok yang transparan, hemat, dan dapat dipertanggungjawabkan."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "F-11-07",
+              "source_chapter": 7,
+              "grade": 11,
+              "semester": null,
+              "title": "Kisah Keteladanan Sahabat Nabi",
+              "sequence": 7,
+              "material_chapters": [
+                8
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan pemetaan dari tokoh pada sumber; bandingkan dengan cakupan materi lokal.",
+              "objective": {
+                "code": "F.11.07",
+                "kko": "Menganalisis",
+                "topic": "Keteladanan Fatimah, Uwais, Abdurrahman bin Auf, dan Abu Dzar",
+                "name": "Menganalisis nilai-nilai keteladanan dan hikmah dari kisah Fatimah az-Zahra r.a., Uwais Al-Qarni, Abdurrahman bin Auf, dan Abu Dzar Al-Ghifari r.a..",
+                "description": "Menganalisis nilai-nilai keteladanan dan hikmah dari kisah Fatimah az-Zahra r.a., Uwais Al-Qarni, Abdurrahman bin Auf, dan Abu Dzar Al-Ghifari r.a..",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Membandingkan nilai keteladanan empat tokoh berdasarkan peristiwa dan rujukan kisah yang dipelajari."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Menulis refleksi tentang nilai tokoh yang paling relevan bagi tujuan belajar pribadi dan alasan pemilihannya."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Menyusun kegiatan kelas yang menerapkan nilai keteladanan terpilih dan membagi tugas secara adil."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "F-12-01",
+              "source_chapter": 1,
+              "grade": 12,
+              "semester": null,
+              "title": "Nilai Mulia Asmaulhusna: 7 Nama Allah Swt.",
+              "sequence": 1,
+              "material_chapters": [
+                1
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan berdasarkan kemiripan judul materi lokal; konfirmasi terhadap buku teks yang dipakai.",
+              "objective": {
+                "code": "F.12.01",
+                "kko": "Menganalisis",
+                "topic": "Tujuh Al-Asma' al-Husna",
+                "name": "Menganalisis makna dan merefleksikan 7 Al-Asma' al-Husna (Al-'Afuww, Ar-Razzaq, Ad-Dhaar, An-Nafi', Al-Hasib, Al-Hadi, Al-Khalik) dalam kehidupan sehari-hari.",
+                "description": "Menganalisis makna dan merefleksikan 7 Al-Asma' al-Husna (Al-'Afuww, Ar-Razzaq, Ad-Dhaar, An-Nafi', Al-Hasib, Al-Hadi, Al-Khalik) dalam kehidupan sehari-hari.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Menjelaskan makna tujuh nama Allah pada materi dan menghubungkannya dengan contoh perilaku yang relevan."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan satu nilai yang dipilih dari Asmaulhusna dan alasan penerapannya dalam ikhtiar sehari-hari."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Menyajikan kartu belajar nama, makna, rujukan, dan contoh penerapan dengan bahasa yang tepat."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "F-12-02",
+              "source_chapter": 2,
+              "grade": 12,
+              "semester": null,
+              "title": "Akhlak Terpuji: Musawah, Tawasuth, dan Ukhuwah",
+              "sequence": 2,
+              "material_chapters": [
+                2
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan berdasarkan kemiripan judul materi lokal; periksa ejaan dan istilah rujukan.",
+              "objective": {
+                "code": "F.12.02",
+                "kko": "Menganalisis",
+                "topic": "Musawah, tawasuth, dan ukhuwah",
+                "name": "Menganalisis dan menerapkan sikap musawah (persamaan derajat), tawasuth (moderat), dan ukhuwah (persaudaraan).",
+                "description": "Menganalisis dan menerapkan sikap musawah (persamaan derajat), tawasuth (moderat), dan ukhuwah (persaudaraan).",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Menjelaskan musawah, tawasuth, dan ukhuwah serta menganalisis penerapannya pada kasus perbedaan latar atau pendapat."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan pengalaman kerja bersama dengan menilai ruang partisipasi dan penghormatan antarteman."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Menerapkan aturan diskusi kelompok yang memberi kesempatan setara dan merangkum perbedaan secara adil."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "F-12-03",
+              "source_chapter": 3,
+              "grade": 12,
+              "semester": null,
+              "title": "Menghindari Keras Hati, Fitnah, dan Hoaks",
+              "sequence": 3,
+              "material_chapters": [
+                3
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan berdasarkan kemiripan judul materi lokal; konfirmasi terhadap buku teks yang dipakai.",
+              "objective": {
+                "code": "F.12.03",
+                "kko": "Menganalisis",
+                "topic": "Keras hati, fitnah, dan hoaks",
+                "name": "Menganalisis penyebab dan membiasakan diri menghindari sikap keras hati, fitnah, dan berita bohong (hoaks) di era digital.",
+                "description": "Menganalisis penyebab dan membiasakan diri menghindari sikap keras hati, fitnah, dan berita bohong (hoaks) di era digital.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Membedakan fakta, opini, dan informasi yang belum terverifikasi serta menganalisis dampak fitnah dan hoaks."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan kebiasaan menerima informasi digital dan menetapkan langkah tabayyun sebelum membagikan."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Menganalisis kasus hoaks dengan memeriksa sumber, tanggal, konteks, dan bukti lalu merumuskan respons yang tidak memperluas fitnah."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "F-12-04",
+              "source_chapter": 4,
+              "grade": 12,
+              "semester": null,
+              "title": "Etika Bergaul dalam Islam",
+              "sequence": 4,
+              "material_chapters": [
+                4
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan berdasarkan kemiripan judul materi lokal; konfirmasi terhadap buku teks yang dipakai.",
+              "objective": {
+                "code": "F.12.04",
+                "kko": "Menganalisis",
+                "topic": "Etika bergaul dengan teman sebaya, yang lebih tua/muda, dan lawan jenis",
+                "name": "Menganalisis dan mengaplikasikan etika bergaul dengan teman sebaya, yang lebih tua, yang lebih muda, dan lawan jenis.",
+                "description": "Menganalisis dan mengaplikasikan etika bergaul dengan teman sebaya, yang lebih tua, yang lebih muda, dan lawan jenis.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Menjelaskan prinsip etika bergaul dan menganalisis pilihan respons pada situasi interaksi yang beragam."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan cara menjaga batas pribadi, rasa aman, dan penghormatan dalam berkomunikasi."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Mempraktikkan komunikasi yang santun dan menghormati persetujuan serta batas pribadi dalam simulasi."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "F-12-05",
+              "source_chapter": 5,
+              "grade": 12,
+              "semester": null,
+              "title": "Keteladanan Empat Imam Mazhab Fikih",
+              "sequence": 5,
+              "material_chapters": [
+                5
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan berdasarkan kemiripan judul materi lokal; konfirmasi terhadap buku teks yang dipakai.",
+              "objective": {
+                "code": "F.12.05",
+                "kko": "Menganalisis",
+                "topic": "Keteladanan Imam Hanafi, Malik, Asy-Syafi'i, dan Ahmad bin Hanbal",
+                "name": "Menganalisis dan merefleksikan keteladanan kesufian dan keilmuan Empat Imam Mazhab (Imam Hanafi, Imam Malik, Imam Asy-Syafi'i, Imam Ahmad bin Hanbal).",
+                "description": "Menganalisis dan merefleksikan keteladanan kesufian dan keilmuan Empat Imam Mazhab (Imam Hanafi, Imam Malik, Imam Asy-Syafi'i, Imam Ahmad bin Hanbal).",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Membandingkan perjalanan keilmuan empat imam dan menjelaskan konteks perbedaan metode berdasarkan sumber."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan adab belajar dan sikap terhadap perbedaan pendapat dengan mengacu pada keteladanan tokoh."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Menyajikan profil komparatif empat imam dengan rujukan dan simpulan yang membedakan fakta sejarah dari opini."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "F-12-06",
+              "source_chapter": 6,
+              "grade": 12,
+              "semester": null,
+              "title": "Kematian, Husnulkhatimah, Suulkhatimah, dan Alam Barzakh",
+              "sequence": 6,
+              "material_chapters": [
+                6
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan berdasarkan kemiripan judul materi lokal; konfirmasi ejaan dan rujukan materi.",
+              "objective": {
+                "code": "F.12.06",
+                "kko": "Menganalisis",
+                "topic": "Kematian, husnulkhatimah, su'ul khatimah, dan alam barzakh",
+                "name": "Menganalisis dalil serta fakta terkait kematian, husnulkhatimah, su'ul khatimah, dan alam barzakh sebagai kesiapan diri.",
+                "description": "Menganalisis dalil serta fakta terkait kematian, husnulkhatimah, su'ul khatimah, dan alam barzakh sebagai kesiapan diri.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Menjelaskan istilah dan dalil yang dipelajari serta memilah pernyataan yang memiliki rujukan dari klaim yang tidak didukung."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan nilai kesiapan diri melalui tujuan kebaikan yang dipilih tanpa memberi penilaian atas nasib akhir orang lain."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Menyusun rencana kebiasaan positif yang realistis dan dapat dilakukan sebagai tindak lanjut pembelajaran."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "F-12-07",
+              "source_chapter": 7,
+              "grade": 12,
+              "semester": null,
+              "title": "Akhlak Terpuji: Kolaboratif, Fastabiq Al-Khairat, Optimis, dan Dinamis",
+              "sequence": 7,
+              "material_chapters": [
+                7
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan berdasarkan kemiripan judul materi lokal; konfirmasi terhadap buku teks yang dipakai.",
+              "objective": {
+                "code": "F.12.07",
+                "kko": "Menganalisis",
+                "topic": "Kolaboratif, fastabiq al-khairat, optimis, dan dinamis",
+                "name": "Menganalisis dan membiasakan sikap kolaboratif, fastabiq al-khairat, optimis, dan dinamis.",
+                "description": "Menganalisis dan membiasakan sikap kolaboratif, fastabiq al-khairat, optimis, dan dinamis.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Membedakan kolaborasi dan kompetisi sehat serta menganalisis contoh fastabiq al-khairat, optimis, dan dinamis."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan kontribusi diri pada kerja kelompok dan menyebutkan masukan yang membantu perbaikan."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Menyelesaikan proyek kelompok dengan pembagian tugas, catatan kontribusi, dan evaluasi hasil bersama."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "F-12-08",
+              "source_chapter": 8,
+              "grade": 12,
+              "semester": null,
+              "title": "Menghindari Namimah, Tajassus, dan Gibah",
+              "sequence": 8,
+              "material_chapters": [
+                8
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan berdasarkan kemiripan judul materi lokal; konfirmasi ejaan istilah pada rujukan resmi.",
+              "objective": {
+                "code": "F.12.08",
+                "kko": "Memahami",
+                "topic": "Namimah, tajassus, dan ghibah",
+                "name": "Memahami bahaya serta mengutarakan cara menghindari namimah, tajassus, dan ghibah.",
+                "description": "Memahami bahaya serta mengutarakan cara menghindari namimah, tajassus, dan ghibah.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Membedakan namimah, tajassus, dan gibah serta menjelaskan dampaknya pada kepercayaan dan hubungan sosial."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan batas berbagi informasi tentang orang lain dan alasan menjaga privasi."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Mempraktikkan respons yang menghentikan penyebaran kabar pribadi dan mengarahkan percakapan pada penyelesaian yang baik."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "F-12-09",
+              "source_chapter": 9,
+              "grade": 12,
+              "semester": null,
+              "title": "Etika dalam Berorganisasi dan Bekerja",
+              "sequence": 9,
+              "material_chapters": [
+                9
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan berdasarkan kemiripan judul materi lokal; konfirmasi terhadap buku teks yang dipakai.",
+              "objective": {
+                "code": "F.12.09",
+                "kko": "Menganalisis",
+                "topic": "Etika berorganisasi dan bekerja",
+                "name": "Menganalisis dan menerapkan prinsip etika dalam berorganisasi dan bekerja.",
+                "description": "Menganalisis dan menerapkan prinsip etika dalam berorganisasi dan bekerja.",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Menganalisis kasus organisasi berdasarkan amanah, musyawarah, tanggung jawab, dan aturan yang disepakati."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan peran diri dalam kelompok dan menetapkan satu perbaikan kerja yang spesifik."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Mempraktikkan musyawarah dan pelaporan tugas yang transparan pada kegiatan kelompok."
+                  }
+                ]
+              }
+            },
+            {
+              "code": "F-12-10",
+              "source_chapter": 10,
+              "grade": 12,
+              "semester": null,
+              "title": "Suri Teladan Ulama Nusantara",
+              "sequence": 10,
+              "material_chapters": [
+                10
+              ],
+              "mapping_status": "proposed",
+              "mapping_note": "Usulan berdasarkan kemiripan judul materi lokal; konfirmasi nama dan rujukan tokoh.",
+              "objective": {
+                "code": "F.12.10",
+                "kko": "Menganalisis",
+                "topic": "K.H. Kholil Al-Bangkalani, K.H. Hasyim Asy'ari, dan K.H. Ahmad Dahlan",
+                "name": "Menganalisis keteladanan perjuangan dan kesufian Ulama Nusantara (K.H. Kholil Al-Bangkalani, K.H. Hasyim Asy'ari, K.H. Ahmad Dahlan).",
+                "description": "Menganalisis keteladanan perjuangan dan kesufian Ulama Nusantara (K.H. Kholil Al-Bangkalani, K.H. Hasyim Asy'ari, K.H. Ahmad Dahlan).",
+                "indicators": [
+                  {
+                    "dimension": "kognitif",
+                    "description": "Menyusun perbandingan kontribusi tiga ulama dengan membedakan fakta biografi, konteks, dan sumber rujukan."
+                  },
+                  {
+                    "dimension": "afektif_reflektif",
+                    "description": "Merefleksikan nilai perjuangan yang relevan untuk pendidikan masa kini dan memberi alasan pemilihannya."
+                  },
+                  {
+                    "dimension": "perilaku_praktis",
+                    "description": "Menyajikan proyek informasi tokoh yang mencantumkan sumber dan menerapkan kerja kolaboratif."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
