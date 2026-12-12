@@ -21,8 +21,14 @@ final class StudentCatalog
         $accelerated = DB::table('student_material_access_grants')
             ->where('student_id', $student->id)->whereNull('revoked_at')->select('material_id');
 
+        $progression = app(CourseProgression::class);
+        $selfPaced = $progression->unlockedMaterialIds($student);
+        $gated = $progression->gatedMaterialIds($student);
+
         return $this->publishedMaterials($student)->where(fn ($query) => $query
-            ->whereIn('materials.id', $assigned)->orWhereIn('materials.id', $accelerated));
+            ->where(fn ($q) => $q->whereIn('materials.id', $assigned)->when($gated, fn ($q) => $q->whereNotIn('materials.id', $gated)))
+            ->orWhereIn('materials.id', $accelerated)
+            ->when($selfPaced, fn ($q) => $q->orWhereIn('materials.id', $selfPaced)));
     }
 
     public function assignments(Student $student)

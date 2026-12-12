@@ -7,12 +7,26 @@ use Illuminate\Support\Str;
 
 final class SchoolMedia
 {
+    /** Ekstensi dokumen yang diterima beserta tipe MIME bakunya. */
+    public const DOCUMENTS = [
+        'doc'=>'application/msword','docx'=>'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'ppt'=>'application/vnd.ms-powerpoint','pptx'=>'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+        'xls'=>'application/vnd.ms-excel','xlsx'=>'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'odt'=>'application/vnd.oasis.opendocument.text','odp'=>'application/vnd.oasis.opendocument.presentation',
+        'ods'=>'application/vnd.oasis.opendocument.spreadsheet',
+    ];
+
     public function add(Material $material, string $source, string $name, string $mime): Media
     {
         $kind = match ($mime) {
             'image/png','image/jpeg','image/webp'=>'image',
             'application/pdf'=>'pdf',
             'video/mp4'=>'video',
+            'application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'application/vnd.ms-powerpoint','application/vnd.openxmlformats-officedocument.presentationml.presentation',
+            'application/vnd.ms-excel','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'application/vnd.oasis.opendocument.text','application/vnd.oasis.opendocument.presentation',
+            'application/vnd.oasis.opendocument.spreadsheet'=>'document',
             default=>throw new \InvalidArgumentException('Format media tidak didukung.'),
         };
         $bytes = filesize($source);

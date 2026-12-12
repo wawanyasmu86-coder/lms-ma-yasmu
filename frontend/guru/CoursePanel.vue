@@ -92,6 +92,7 @@ watch(() => props.initialCourseId, id => { if (id && !props.compact) openCourse(
           <p class="text-sm font-semibold uppercase tracking-wide text-stone-500">{{ detail.course.subject }}</p>
           <h2 class="heading">Kelas {{ detail.course.classroom }}</h2>
           <p class="text-sm text-stone-600">{{ detail.students.length }} siswa<span v-if="detail.course.teacher"> · Guru pengampu {{ detail.course.teacher }}</span></p>
+          <p v-if="detail.course.progression==='mandiri'" class="mt-1 text-sm rounded-lg bg-emerald-50 px-3 py-2 text-emerald-900">🚀 Alur mandiri (akselerasi): pekan berikutnya terbuka otomatis bagi peserta yang semua tugasnya di pekan sebelumnya dinilai ≥ {{ detail.course.kkm }}. Pada pekan tanpa tugas, peserta cukup menandai "Selesai dipelajari"; tambahkan tugas (misalnya UTS/UAS) bila pekan itu harus dinilai.</p>
         </div>
         <button v-if="detail.course.pending_reviews" type="button" class="course-alert" @click="go('assessments')">
           {{ detail.course.pending_reviews }} jawaban menunggu dinilai · Buka penilaian

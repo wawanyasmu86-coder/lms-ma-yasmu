@@ -137,7 +137,12 @@ final class StudentWeb
             ->groupBy('assignment_id')->map(fn ($rows)=>$rows->first());
         $worksheetScores = Score::where('student_id',$student->id)
             ->whereIn('submission_id',$worksheetSubmissions->pluck('id'))->get()->keyBy('submission_id');
-        $worksheets = $worksheetAssignments->map(function ($assignment) use ($worksheetSubmissions,$worksheetScores) {
+        $progression = app(\App\Services\CourseProgression::class);
+        $kkmByMaterial = [];
+        foreach ($progression->courses($student) as $course) {
+            foreach (array_keys($progression->status($student,$course)) as $materialId) $kkmByMaterial[$materialId] = (int) $course->kkm;
+        }
+        $worksheets = $worksheetAssignments->map(function ($assignment) use ($worksheetSubmissions,$worksheetScores,$kkmByMaterial) {
             $submission = $worksheetSubmissions->get($assignment->id);
             $score = $submission ? $worksheetScores->get($submission->id) : null;
             return [
@@ -149,6 +154,8 @@ final class StudentWeb
                 'submission_id'=>$submission?->id,
                 'body'=>$submission?->body ?? '',
                 'score'=>$score ? ['value'=>$score->value,'feedback'=>$score->feedback] : null,
+                'remedial'=>$score && isset($kkmByMaterial[$assignment->material_id]) && $score->value < $kkmByMaterial[$assignment->material_id],
+                'kkm'=>$kkmByMaterial[$assignment->material_id] ?? null,
                 'status'=>$score ? 'Sudah dinilai' : ($submission ? 'Menunggu penilaian' : 'Belum dikirim'),
             ];
         });
@@ -187,6 +194,24 @@ final class StudentWeb
             'detail'=>$courses->detail($student,$course)]);
     }
 
+    /** Kursus mandiri: peserta menandai pekan tanpa tugas sebagai selesai dipelajari. */
+    public function finishMaterial(Request $request, string $id)
+    {
+        $student = $this->student($request);
+        $material = $this->catalog->materials($student)->findOrFail($id);
+        $progression = app(\App\Services\CourseProgression::class);
+        $row = null; $course = null;
+        foreach ($progression->courses($student) as $candidate) {
+            $status = $progression->status($student,$candidate);
+            if (isset($status[$material->id])) { $row = $status[$material->id]; $course = $candidate; break; }
+        }
+        abort_unless($row && $row['open'] && $row['tasks'] === 0,422,'Pekan ini dituntaskan dengan mengerjakan tugasnya.');
+        DB::table('student_material_completions')->updateOrInsert(['student_id'=>$student->id,'material_id'=>$material->id],
+            ['marked_by'=>$student->user_id,'completed_at'=>now(),'note'=>'Ditandai selesai oleh peserta','updated_at'=>now(),'created_at'=>now()]);
+        \App\Services\CourseProgression::forget();
+        return redirect()->route('student.course',$course->id)->with('success','Pekan ditandai selesai. Pekan berikutnya sudah terbuka.');
+    }
+
     public function submitWorksheet(Request $request, string $id)
     {
         $student = $this->student($request);
@@ -201,8 +226,15 @@ final class StudentWeb
             $assignment = $this->catalog->assignments($student)->where('assignments.id',$id)->lockForUpdate()->firstOrFail();
             $submission = Submission::where('student_id',$student->id)->where('assignment_id',$assignment->id)
                 ->latest('created_at')->first();
-            $graded = $submission && Score::where('student_id',$student->id)->where('submission_id',$submission->id)->exists();
-            abort_unless(!$graded,422,'Lembar kerja ini sudah dinilai dan tidak dapat diubah.');
+            $score = $submission ? Score::where('student_id',$student->id)->where('submission_id',$submission->id)->first() : null;
+            if ($score) {
+                // Kursus mandiri: nilai di bawah KKM boleh diperbaiki (remedial); nilai lama dihapus dan menunggu dinilai ulang.
+                $progression = app(\App\Services\CourseProgression::class);
+                $remedial = $progression->courses($student)->first(fn ($course) =>
+                    array_key_exists($assignment->material_id, $progression->status($student,$course)) && $score->value < $course->kkm);
+                abort_unless($remedial,422,'Lembar kerja ini sudah dinilai dan tidak dapat diubah.');
+                $score->delete();
+            }
 
             if ($submission) {
                 $submission->body = $input['body'];
@@ -239,14 +271,21 @@ final class StudentWeb
         $student = $this->student($request);
         $material = $this->catalog->materials($student)->findOrFail($id);
         $media = $this->catalog->media($student)->where('material_id',$material->id)->findOrFail($mediaId);
-        abort_unless(in_array($media->mime,['image/png','image/jpeg','image/webp','application/pdf','video/mp4'],true),404);
+        $documents = array_flip(\App\Services\SchoolMedia::DOCUMENTS);
+        $inline = ['image/png'=>'png','image/jpeg'=>'jpg','image/webp'=>'webp','application/pdf'=>'pdf','video/mp4'=>'mp4'];
+        abort_unless(isset($inline[$media->mime]) || isset($documents[$media->mime]),404);
         $path = storage_path('app/media/'.$media->id);
         abort_unless(is_file($path),404,'Berkas materi tidak tersedia.');
         Log::info('student.material.media.opened',['student_id'=>$student->id,'material_id'=>$material->id,
             'media_id'=>$media->id,'endpoint'=>$request->path(),'status_code'=>200,'ip'=>$request->ip()]);
-        $extension = ['image/png'=>'png','image/jpeg'=>'jpg','image/webp'=>'webp','application/pdf'=>'pdf','video/mp4'=>'mp4'][$media->mime];
+        if (isset($documents[$media->mime])) {
+            // Dokumen Office diunduh (bukan dibuka di browser) dengan nama aslinya.
+            $name = preg_replace('/[^\pL\pN ._-]+/u','_',pathinfo($media->name,PATHINFO_FILENAME)) ?: 'materi';
+            return response()->download($path,$name.'.'.$documents[$media->mime],['Content-Type'=>$media->mime,
+                'Cache-Control'=>'private, no-store','X-Content-Type-Options'=>'nosniff']);
+        }
         return response()->file($path,['Content-Type'=>$media->mime,
-            'Content-Disposition'=>'inline; filename="materi-'.$media->id.'.'.$extension.'"',
+            'Content-Disposition'=>'inline; filename="materi-'.$media->id.'.'.$inline[$media->mime].'"',
             'Cache-Control'=>'private, no-store','X-Content-Type-Options'=>'nosniff']);
     }
 

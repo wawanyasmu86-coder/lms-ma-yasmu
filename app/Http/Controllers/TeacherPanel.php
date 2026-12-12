@@ -107,7 +107,8 @@ final class TeacherPanel
                 'group_name'=>'nullable|string|max:120','sort_order'=>'nullable|integer|min:0|max:999','active'=>'required|boolean'],
             'courses'=>['subject_id'=>'required|integer|exists:subjects,id','classroom_id'=>['required','integer','exists:classrooms,id',
                     Rule::unique('courses')->where('subject_id',$request->input('subject_id'))->ignore($row->id)],
-                'teacher_id'=>['nullable','integer',Rule::exists('users','id')->where('role','teacher')],'active'=>'required|boolean'],
+                'teacher_id'=>['nullable','integer',Rule::exists('users','id')->where('role','teacher')],'active'=>'required|boolean',
+                'progression'=>'sometimes|in:guru,mandiri','kkm'=>'sometimes|integer|min:0|max:100'],
             'students'=>['name'=>$title,'username'=>['required','string','max:100',$username],
                 'nis'=>['required','string','max:40',Rule::unique('students')->ignore($row->id)],
                 'nisn'=>['nullable','digits:10',Rule::unique('students')->ignore($row->id)],
@@ -295,9 +296,21 @@ final class TeacherPanel
         $context = ['user_id'=>$user->id,'role'=>$user->role,'endpoint'=>$request->path(),'ip'=>$request->ip()];
         try {
             $material = $this->query($user,'materials')->findOrFail($materialId);
-            $data = $request->validate(['file'=>'required|file|max:153600|mimetypes:image/png,image/jpeg,image/webp,application/pdf,video/mp4']);
+            $data = $request->validate(['file'=>'required|file|max:153600'],
+                ['file.max'=>'Ukuran berkas maksimal 150 MB.']);
             $file = $data['file'];
-            $saved = $media->add($material,$file->getPathname(),$file->getClientOriginalName(),$file->getMimeType());
+            $detected = (string) $file->getMimeType();
+            $extension = strtolower($file->getClientOriginalExtension());
+            // Dokumen Office/ODF sering terbaca sebagai zip/ole; terima hanya bila ekstensi dan isi berkas cocok.
+            $documentFamily = ['application/zip','application/octet-stream','application/vnd.ms-office','application/CDFV2',
+                'application/x-ole-storage','application/encrypted'];
+            $mime = isset(SchoolMedia::DOCUMENTS[$extension])
+                && ($detected === SchoolMedia::DOCUMENTS[$extension] || in_array($detected,$documentFamily,true))
+                ? SchoolMedia::DOCUMENTS[$extension] : $detected;
+            $allowed = array_merge(['image/png','image/jpeg','image/webp','application/pdf','video/mp4'],array_values(SchoolMedia::DOCUMENTS));
+            if (!in_array($mime,$allowed,true)) throw ValidationException::withMessages(['file'=>
+                'Format berkas belum didukung. Gunakan PDF, Word, PowerPoint, Excel, gambar (JPG/PNG/WebP), atau video MP4.']);
+            $saved = $media->add($material,$file->getPathname(),$file->getClientOriginalName(),$mime);
             Log::info('teacher.material.upload.succeeded',$context + ['material_id'=>$material->id,'media_id'=>$saved->id,
                 'bytes'=>$saved->bytes,'mime'=>$saved->mime,'status_code'=>201]);
             return response()->json($saved,201);

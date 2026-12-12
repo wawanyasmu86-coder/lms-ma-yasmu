@@ -99,6 +99,7 @@ final class CourseController
                 'id' => $course->id, 'name' => $course->name, 'subject' => $course->subject?->name,
                 'classroom' => $course->classroom?->name, 'classroom_id' => $course->classroom_id, 'grade' => $grade,
                 'teacher' => $course->teacher?->name,
+                'progression' => $course->progression ?? 'guru', 'kkm' => (int) ($course->kkm ?? 75),
                 'pending_reviews' => (int) ($this->pendingByClass(collect([$course->classroom_id]))[$course->classroom_id] ?? 0),
             ],
             'semesters' => $modules->groupBy('semester')->sortKeys()->map(fn (Collection $rows, $semester) => [
