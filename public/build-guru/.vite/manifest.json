@@ -1,12 +1,12 @@
 {
   "../../node_modules/canvg/lib/index.es.js": {
-    "file": "assets/index.es-PUW66S-l.js",
+    "file": "assets/index.es-CY9eeequ.js",
     "name": "index.es",
     "src": "../../node_modules/canvg/lib/index.es.js",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_jspdf.es.min-CufpzMES.js"
+      "_jspdf.es.min-BfGug6l-.js"
     ]
   },
   "../../node_modules/dompurify/dist/purify.es.mjs": {
@@ -22,7 +22,7 @@
     "isDynamicEntry": true
   },
   "../../node_modules/write-excel-file/browser/index.js": {
-    "file": "assets/browser-BZcSpWUE.js",
+    "file": "assets/browser-C3czYfTK.js",
     "name": "browser",
     "src": "../../node_modules/write-excel-file/browser/index.js",
     "isDynamicEntry": true,
@@ -35,7 +35,7 @@
     "src": "../src/assets/logo-ma.png"
   },
   "ChatPanel.vue": {
-    "file": "assets/ChatPanel-C9GH0GP8.js",
+    "file": "assets/ChatPanel-D51bpiQM.js",
     "name": "ChatPanel",
     "src": "ChatPanel.vue",
     "isDynamicEntry": true,
@@ -44,7 +44,7 @@
     ]
   },
   "CoursePanel.vue": {
-    "file": "assets/CoursePanel-Cfas32kM.js",
+    "file": "assets/CoursePanel-ErD3bn74.js",
     "name": "CoursePanel",
     "src": "CoursePanel.vue",
     "isDynamicEntry": true,
@@ -52,11 +52,11 @@
       "index.html"
     ],
     "css": [
-      "assets/CoursePanel-CWUghDUX.css"
+      "assets/CoursePanel-C2F7MyCe.css"
     ]
   },
   "Curriculum.vue": {
-    "file": "assets/Curriculum-DGltIkf-.js",
+    "file": "assets/Curriculum-CMBpIrR4.js",
     "name": "Curriculum",
     "src": "Curriculum.vue",
     "isDynamicEntry": true,
@@ -65,7 +65,7 @@
     ]
   },
   "CurriculumMaster.vue": {
-    "file": "assets/CurriculumMaster-CEvm1AOk.js",
+    "file": "assets/CurriculumMaster-HuDy-nMb.js",
     "name": "CurriculumMaster",
     "src": "CurriculumMaster.vue",
     "isDynamicEntry": true,
@@ -77,7 +77,7 @@
     ]
   },
   "PerangkatAjar.vue": {
-    "file": "assets/PerangkatAjar-CvJTwYRf.js",
+    "file": "assets/PerangkatAjar-DJPvlUX6.js",
     "name": "PerangkatAjar",
     "src": "PerangkatAjar.vue",
     "isDynamicEntry": true,
@@ -87,11 +87,11 @@
     "dynamicImports": [
       "CurriculumMaster.vue",
       "Curriculum.vue",
-      "_jspdf.es.min-CufpzMES.js"
+      "_jspdf.es.min-BfGug6l-.js"
     ]
   },
   "ProgressReportsPanel.vue": {
-    "file": "assets/ProgressReportsPanel-BtAo-Pau.js",
+    "file": "assets/ProgressReportsPanel-DUK696W6.js",
     "name": "ProgressReportsPanel",
     "src": "ProgressReportsPanel.vue",
     "isDynamicEntry": true,
@@ -99,12 +99,12 @@
       "index.html"
     ],
     "dynamicImports": [
-      "_jspdf.es.min-CufpzMES.js",
-      "_browser-DtWL3YJJ.js"
+      "_jspdf.es.min-BfGug6l-.js",
+      "_browser-q7uFB2H2.js"
     ]
   },
   "SchedulePanel.vue": {
-    "file": "assets/SchedulePanel-DMjHG8FL.js",
+    "file": "assets/SchedulePanel-D8YuMbyF.js",
     "name": "SchedulePanel",
     "src": "SchedulePanel.vue",
     "isDynamicEntry": true,
@@ -113,19 +113,19 @@
     ],
     "dynamicImports": [
       "../../node_modules/write-excel-file/browser/index.js",
-      "_jspdf.es.min-CufpzMES.js"
+      "_jspdf.es.min-BfGug6l-.js"
     ]
   },
-  "_browser-DtWL3YJJ.js": {
-    "file": "assets/browser-DtWL3YJJ.js",
+  "_browser-q7uFB2H2.js": {
+    "file": "assets/browser-q7uFB2H2.js",
     "name": "browser",
     "isDynamicEntry": true,
     "imports": [
       "index.html"
     ]
   },
-  "_jspdf.es.min-CufpzMES.js": {
-    "file": "assets/jspdf.es.min-CufpzMES.js",
+  "_jspdf.es.min-BfGug6l-.js": {
+    "file": "assets/jspdf.es.min-BfGug6l-.js",
     "name": "jspdf.es.min",
     "isDynamicEntry": true,
     "imports": [
@@ -138,7 +138,7 @@
     ]
   },
   "index.html": {
-    "file": "assets/index-BhTOqD_S.js",
+    "file": "assets/index-BtxadUSU.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -152,7 +152,7 @@
       "../../node_modules/write-excel-file/browser/index.js"
     ],
     "css": [
-      "assets/index-C0P6tz4w.css"
+      "assets/index-CSMl0b3_.css"
     ],
     "assets": [
       "assets/logo-ma-wINwl1Tb.png"
