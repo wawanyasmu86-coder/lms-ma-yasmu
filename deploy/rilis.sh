@@ -26,7 +26,7 @@ echo "BACKUP-OK $B"
 cp -r "$REPO"/app "$REPO"/routes "$REPO"/resources "$REPO"/frontend "$A"/
 cp -r "$REPO"/database/migrations/. "$A"/database/migrations/
 cp -r "$REPO"/public/. "$A"/public/
-cp -r "$REPO"/public/build-guru "$REPO"/public/arab "$REPO"/public/student "$W"/
+cp -r "$REPO"/public/build-guru "$REPO"/public/arab "$W"/ && cp "$REPO"/public/student/portal.css "$W"/student/portal.css
 php artisan migrate --force
 php artisan optimize:clear && php artisan optimize
 php artisan up
