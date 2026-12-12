@@ -791,7 +791,7 @@ function openReview(row,feedbackMode=false) {
             <select v-else-if="f.type==='select'" v-model="form[f.key]" @change="f.key==='classroom_id' && screen==='messages' && (form.student_id='')">
               <option value="">—</option><option v-for="option in choices(f)" :key="option.id" :value="option.id">{{ friendly(option) }}</option>
             </select>
-            <select v-else-if="f.type==='grade'" v-model.number="form[f.key]"><option value="">—</option><option v-for="grade in [10,11,12]" :key="grade">{{ grade }}</option></select>
+            <select v-else-if="f.type==='grade'" v-model.number="form[f.key]"><option value="">—</option><option v-for="grade in [[10,'Kelas 10'],[11,'Kelas 11'],[12,'Kelas 12'],[13,'Kelas khusus']]" :key="grade[0]" :value="grade[0]">{{ grade[1] }}</option></select>
             <select v-else-if="f.type==='kind'" v-model="form[f.key]"><option v-for="type in types" :key="type">{{ type }}</option></select>
             <select v-else-if="f.type==='difficulty'" v-model="form[f.key]"><option v-for="item in difficulties" :key="item.value" :value="item.value">{{ item.label }}</option></select>
             <input v-else v-model="form[f.key]" :type="f.type" :required="screen==='students' && f.key==='password' && edit==='new'" :autocomplete="f.type==='password'?'new-password':undefined">
