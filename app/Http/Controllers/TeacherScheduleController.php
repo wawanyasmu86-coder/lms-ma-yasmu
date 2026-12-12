@@ -49,9 +49,18 @@ final class TeacherScheduleController
             if ($module && $material->module_id !== $module->id) throw ValidationException::withMessages(['material_id'=>'Materi tidak sesuai dengan modul yang dipilih.']);
             $module ??= $material->module;
         }
-        $teacherId = $user->role === 'admin' ? ($input['teacher_id'] ?? $classroom->teacher_id ?? $user->id) : $user->id;
-        $teacher = User::where('role',$user->role === 'admin' && isset($input['teacher_id']) ? 'teacher' : $user->role)
-            ->whereKey($teacherId)->firstOrFail();
+        if ($user->role === 'admin') {
+            // Admin: guru pilihan, atau guru pengampu kursus mapel ini, atau guru kelas; bila tidak ada, admin sendiri.
+            $courseTeacher = \App\Models\Subject::ready() ? \App\Models\Course::where('classroom_id',$classroom->id)
+                ->where('subject_id',$module?->subject_id ?? \App\Models\Course::defaultSubjectFor($classroom->id))->value('teacher_id') : null;
+            $teacherId = $input['teacher_id'] ?? $courseTeacher ?? $classroom->teacher_id;
+            $teacher = $teacherId ? User::whereIn('role',['teacher','admin'])->whereKey($teacherId)->first() : null;
+            if (isset($input['teacher_id']) && !$teacher) throw ValidationException::withMessages(['teacher_id'=>'Guru pengampu tidak ditemukan.']);
+            $teacher ??= $user;
+        } else {
+            $teacher = $user;
+        }
+        $teacherId = $teacher->id;
         $row = $id ? LearningSchedule::whereIn('classroom_id',$this->access->classes($user)->select('id'))->findOrFail($id) : new LearningSchedule();
         if ($row->exists && $row->attendanceRecords()->exists()) {
             $immutable = ['classroom_id'=>(int)$row->classroom_id === (int)$classroom->id,'teacher_id'=>(int)$row->teacher_id === (int)$teacher->id,

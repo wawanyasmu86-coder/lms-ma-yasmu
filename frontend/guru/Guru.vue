@@ -72,8 +72,7 @@ let studentSearchTimer=null;
 const mediaMaterial = ref('');
 const mediaFile = ref(null);
 const linkMaterial = ref('');
-const linkTitle = ref('');
-const linkUrl = ref('');
+const linkRows = ref([{title:'',url:''}]);
 const studentFile = ref(null);
 const studentFileInput = ref(null);
 const mediaFileInput = ref(null);
@@ -426,6 +425,8 @@ async function open(row = {}) {
         if (f.type === 'datetime-local' && value) value = value.replace(' ','T').slice(0,16);
         if (f.type === 'kind' && !value) value = 'bimbingan';
         if (f.type === 'difficulty' && !value) value = 'medium';
+        if (f.type === 'progression' && !value) value = 'guru';
+        if (f.key === 'kkm' && value === '') value = 75;
         return [f.key,value];
     }));
     await nextTick();
@@ -475,14 +476,14 @@ function upload() {
 }
 function addMaterialLink() {
     attempt(async () => {
-        if (!linkMaterial.value || !linkTitle.value.trim() || !linkUrl.value.trim()) {
-            throw new Error('Pilih materi, isi nama tautan, dan masukkan alamat web.');
+        const rows = linkRows.value.map(row => ({title:row.title.trim(),url:row.url.trim()})).filter(row => row.title || row.url);
+        if (!linkMaterial.value || !rows.length || rows.some(row => !row.title || !row.url)) {
+            throw new Error('Pilih materi, lalu isi nama dan alamat web untuk setiap tautan.');
         }
-        await call('material-links','POST',{material_id:linkMaterial.value,title:linkTitle.value.trim(),url:linkUrl.value.trim()});
-        linkTitle.value='';
-        linkUrl.value='';
+        for (const row of rows) await call('material-links','POST',{material_id:linkMaterial.value,title:row.title,url:row.url});
+        linkRows.value=[{title:'',url:''}];
         mediaLinks.value=await call('data/material-links');
-        info.value='Tautan tersimpan dan tampil pada Portal Siswa.';
+        info.value=rows.length+' tautan tersimpan dan tampil pada Portal Siswa.';
     });
 }
 function removeMaterialLink(id) {
@@ -793,6 +794,7 @@ function openReview(row,feedbackMode=false) {
             </select>
             <select v-else-if="f.type==='grade'" v-model.number="form[f.key]"><option value="">—</option><option v-for="grade in [[10,'Kelas 10'],[11,'Kelas 11'],[12,'Kelas 12'],[13,'Kelas khusus']]" :key="grade[0]" :value="grade[0]">{{ grade[1] }}</option></select>
             <select v-else-if="f.type==='kind'" v-model="form[f.key]"><option v-for="type in types" :key="type">{{ type }}</option></select>
+            <select v-else-if="f.type==='progression'" v-model="form[f.key]"><option value="guru">Dibuka guru (lewat tugas)</option><option value="mandiri">Mandiri / akselerasi (pekan berikutnya terbuka bila tuntas)</option></select>
             <select v-else-if="f.type==='difficulty'" v-model="form[f.key]"><option v-for="item in difficulties" :key="item.value" :value="item.value">{{ item.label }}</option></select>
             <input v-else v-model="form[f.key]" :type="f.type" :required="screen==='students' && f.key==='password' && edit==='new'" :autocomplete="f.type==='password'?'new-password':undefined">
           </label>
@@ -834,14 +836,14 @@ function openReview(row,feedbackMode=false) {
             <button class="btn-alt" :disabled="busy || pageInfo.current_page>=pageInfo.last_page" @click="changePage(pageInfo.current_page+1)">Berikutnya</button>
           </div>
         </div>
-        <details v-if="screen==='materials'" class="teacher-material-tool-panel"><summary>Unggah gambar, PDF, atau MP4</summary>
+        <details v-if="screen==='materials'" class="teacher-material-tool-panel"><summary>Unggah berkas materi (PDF, Word, PowerPoint, Excel, gambar, MP4)</summary>
         <form class="grid gap-2 rounded-xl bg-paper p-4" @submit.prevent="upload">
           <div v-if="!store.options.materials?.length" class="space-y-2" role="status">
             <p>Belum ada materi yang dapat dipilih. Buat materi pada modul yang tersedia atau pilih modul lain.</p>
             <div class="flex flex-wrap gap-2"><button v-if="store.options.modules?.length" type="button" class="btn" @click="show('materials',{create:true})">Buat Materi</button><button type="button" class="btn-alt" @click="show('modules')">Pilih Modul</button><button v-if="!store.options.modules?.length" type="button" class="btn" @click="show('modules',{create:true})">Buat Modul Baru</button></div>
           </div>
           <label>Materi<select v-model="mediaMaterial" required><option value="">Pilih materi</option><option v-for="row in store.options.materials" :key="row.id" :value="row.id">{{ row.title }}</option></select></label>
-          <label>Berkas<input ref="mediaFileInput" type="file" accept="image/png,image/jpeg,image/webp,application/pdf,video/mp4" @change="mediaFile=$event.target.files[0]"></label>
+          <label>Berkas<input ref="mediaFileInput" type="file" accept="image/png,image/jpeg,image/webp,application/pdf,video/mp4,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.odt,.odp,.ods" @change="mediaFile=$event.target.files[0]"></label>
           <button class="btn justify-self-start" :disabled="busy || !store.options.materials?.length">Unggah</button>
           <div v-for="file in media" :key="file.id" class="flex justify-between gap-2 border-t pt-2"><span>{{ store.options.materials?.find(r=>r.id===file.material_id)?.title }} · {{ file.name }}</span><button type="button" class="btn-alt" @click="remove('media',file.id)">Hapus</button></div>
         </form>
@@ -851,9 +853,15 @@ function openReview(row,feedbackMode=false) {
           <p class="text-sm">Tambahkan video, bacaan, atau sumber belajar dari alamat web http/https.</p>
           <div v-if="!store.options.materials?.length" class="space-y-2" role="status"><p>Buat materi terlebih dahulu agar tautan dapat dipasang.</p><button type="button" class="btn-alt" @click="show('materials',{create:true})">Buat Materi</button></div>
           <label>Materi<select v-model="linkMaterial" required><option value="">Pilih materi</option><option v-for="row in store.options.materials" :key="row.id" :value="row.id">{{ row.title }}</option></select></label>
-          <label>Nama tautan<input v-model="linkTitle" maxlength="180" required placeholder="Contoh: Video penjelasan bab 1"></label>
-          <label>Alamat tautan<input v-model="linkUrl" type="url" maxlength="2048" required placeholder="https://..."></label>
-          <button class="btn justify-self-start" :disabled="busy || !store.options.materials?.length">Simpan tautan</button>
+          <div v-for="(row,index) in linkRows" :key="index" class="grid gap-2 sm:grid-cols-[1fr_1.4fr_auto] sm:items-end">
+            <label>Nama tautan {{ linkRows.length>1 ? index+1 : '' }}<input v-model="row.title" maxlength="180" placeholder="Contoh: Video penjelasan bab 1"></label>
+            <label>Alamat tautan<input v-model="row.url" type="url" maxlength="2048" placeholder="https://..."></label>
+            <button v-if="linkRows.length>1" type="button" class="btn-alt" @click="linkRows.splice(index,1)" aria-label="Hapus baris tautan">✕</button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="btn-alt" @click="linkRows.push({title:'',url:''})">＋ Tambah tautan lain</button>
+            <button class="btn" :disabled="busy || !store.options.materials?.length">Simpan {{ linkRows.length>1 ? linkRows.length+' tautan' : 'tautan' }}</button>
+          </div>
           <div v-for="link in mediaLinks" :key="link.id" class="flex flex-wrap items-center justify-between gap-2 border-t pt-2">
             <span>{{ store.options.materials?.find(row=>row.id===link.material_id)?.title }} · {{ link.title }}</span>
             <div class="flex gap-2"><a class="btn-alt" :href="link.url" target="_blank" rel="noopener noreferrer">Buka</a><button type="button" class="btn-alt" :disabled="busy" @click="removeMaterialLink(link.id)">Hapus</button></div>
