@@ -22,6 +22,13 @@ class Course extends Model
     public function classroom() { return $this->belongsTo(Classroom::class); }
     public function teacher() { return $this->belongsTo(User::class, 'teacher_id'); }
 
+    /** Mapel bawaan kelas: satu-satunya kursus aktif di kelas itu, selain itu mapel default (Akidah Akhlak). */
+    public static function defaultSubjectFor(?int $classroomId): ?int
+    {
+        $subjects = $classroomId ? static::where('classroom_id', $classroomId)->where('active', true)->pluck('subject_id') : collect();
+        return $subjects->count() === 1 ? (int) $subjects->first() : Subject::defaultId();
+    }
+
     public static function idFor(?int $subjectId, ?int $classroomId): ?int
     {
         if (!$subjectId || !$classroomId) return null;
