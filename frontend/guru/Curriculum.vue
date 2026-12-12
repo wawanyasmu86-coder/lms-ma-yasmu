@@ -262,7 +262,8 @@ function questionImport(event) {
     const file=event.target.files[0]; event.target.value='';
     if (!file) return;
     run(async()=>{
-        const incoming=questionRows(await importRows(file,'questions'),objectives.value);
+        const incoming=questionRows(await importRows(file,'questions'),objectives.value)
+            .map(q=>({...q,indicator_id:q.indicator_id || indicatorsFor(q.objective_id)[0]?.id || null}));
         if (incoming.length + questions.value.length > 100) throw new Error('Maksimal 100 soal.');
         questions.value.push(...incoming);
         assessment.value.question_count=questions.value.length;
@@ -455,7 +456,7 @@ function saveMarks(row, publish = false) {
           <button class="btn-alt" :disabled="!templateObjective || (needsTemplateIndicator && !templateIndicator)" @click="questionTemplate">Unduh template {{ labelType(assessment.type) }} (CSV)</button>
           <label>Impor soal<input type="file" accept=".csv,.xlsx,.json" @change="questionImport"></label></div>
         <p v-if="needsTemplateIndicator && !templateIndicator" class="text-sm">Tambahkan IKTP pada TP terpilih untuk mengunduh template {{ labelType(assessment.type) }}.</p>
-        <p v-else class="text-sm">Ganti teks contoh dan kunci jawaban pada CSV, lalu unggah melalui Impor soal. Untuk sumatif dan remedial, gunakan satu TP per paket.</p>
+        <p v-else class="text-sm">Isi template (bisa dibuka di Excel): satu baris satu soal, pilihan di kolom pilihan_a–pilihan_e, kunci berupa huruf (A/B/C) atau Benar/Salah, lalu unggah melalui Impor soal. IKTP terisi otomatis dari TP. Untuk sumatif dan remedial, gunakan satu TP per paket.</p>
         <details v-for="(q,index) in questions" :key="index" class="space-y-2 rounded-lg border p-3">
           <summary class="cursor-pointer font-bold">{{ index+1 }}. {{ q.prompt || types[q.type] }}</summary>
           <div class="grid gap-2 sm:grid-cols-2">
