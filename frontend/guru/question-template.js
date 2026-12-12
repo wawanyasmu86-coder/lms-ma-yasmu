@@ -11,16 +11,19 @@ export function questionTemplateRows(type, objective, indicatorId = '') {
     if (['diagnostik','remedial'].includes(type) && !indicatorId) {
         throw new Error('Tambahkan IKTP pada TP ini sebelum mengunduh template.');
     }
-    const row = (type, prompt, difficulty, weight, fields = {}) => ({
-        type, tp:objective.code, objective_id:objective.id, indicator_id:indicatorId,
-        prompt:`[${context}] ${prompt}`, difficulty, weight, options:'', key:'', left:'', right:'', ...fields,
+    const row = (jenis, soal, tingkat, bobot, fields = {}) => ({
+        tp:objective.code, jenis, soal:`[${context}] ${soal}`,
+        pilihan_a:'', pilihan_b:'', pilihan_c:'', pilihan_d:'', pilihan_e:'', kunci:'', tingkat, bobot,
+        kiri:'', kanan:'', ...fields,
     });
 
     return [
-        row('multiple','Tulis pertanyaan pilihan ganda.', 'mudah',1,{options:'["Opsi A","Opsi B","Opsi C","Opsi D"]',key:'0'}),
-        row('boolean','Tulis pernyataan yang dinilai benar atau salah.', 'mudah',1,{key:'true'}),
-        row('short','Tulis pertanyaan isian singkat.', 'sedang',1,{key:'["Jawaban yang diterima"]'}),
-        row('match','Tulis instruksi untuk menjodohkan pasangan.', 'sedang',2,{left:'["Istilah A","Istilah B"]',right:'["Padanan A","Padanan B"]',key:'[0,1]'}),
-        row('essay','Tulis pertanyaan uraian sesuai TP.', 'sedang',3),
+        row('PG','Tulis pertanyaan pilihan ganda. Isi pilihan di kolom pilihan_a sampai pilihan_e, kunci berupa huruf.', 'mudah',1,
+            {pilihan_a:'Pilihan A',pilihan_b:'Pilihan B',pilihan_c:'Pilihan C',pilihan_d:'Pilihan D',kunci:'A'}),
+        row('Benar/Salah','Tulis pernyataan yang dinilai benar atau salah.', 'mudah',1,{kunci:'Benar'}),
+        row('Isian','Tulis pertanyaan isian singkat. Jawaban yang diterima dipisah tanda |.', 'sedang',1,{kunci:'jawaban 1 | jawaban 2'}),
+        row('Menjodohkan','Tulis instruksi menjodohkan. Kunci: nomor pasangan kanan untuk tiap baris kiri, mulai 0.', 'sedang',2,
+            {kiri:'Istilah A | Istilah B',kanan:'Padanan A | Padanan B',kunci:'0 | 1'}),
+        row('Uraian','Tulis pertanyaan uraian sesuai TP.', 'sedang',3),
     ];
 }

@@ -33,12 +33,56 @@ export async function importRows(file, collection) {
     }
     throw new Error('Gunakan file JSON, CSV, atau XLSX.');
 }
+const TYPE_ALIASES = {
+    multiple:'multiple', pg:'multiple', pilihan_ganda:'multiple', 'pilihan ganda':'multiple',
+    boolean:'boolean', bs:'boolean', benar_salah:'boolean', 'benar/salah':'boolean', 'benar salah':'boolean',
+    short:'short', isian:'short', isian_singkat:'short', 'isian singkat':'short',
+    match:'match', menjodohkan:'match', jodohkan:'match',
+    essay:'essay', uraian:'essay', esai:'essay',
+};
+const cell = value => value == null ? '' : String(value).trim();
+// Daftar dari JSON (["a","b"]) atau teks dipisah garis tegak (a | b).
+const listCell = (value, label) => {
+    if (Array.isArray(value)) return value;
+    const text = cell(value);
+    if (!text) return undefined;
+    if (text.startsWith('[')) return jsonCell(text, label);
+    return text.split('|').map(item => item.trim()).filter(Boolean);
+};
+function answerKey(type, raw, options, number) {
+    const text = cell(raw);
+    if (type === 'essay') return undefined;
+    if (type === 'multiple') {
+        if (/^[A-J]$/i.test(text)) return text.toUpperCase().charCodeAt(0) - 65;
+        if (/^\d+$/.test(text)) return Number(text);
+        const index = (options || []).findIndex(option => option.toLowerCase() === text.toLowerCase());
+        if (index >= 0) return index;
+        throw new Error('Kunci soal ' + number + ' harus huruf pilihan (A, B, C, ...).');
+    }
+    if (type === 'boolean') {
+        if (typeof raw === 'boolean') return raw;
+        if (/^(benar|b|true|ya|1)$/i.test(text)) return true;
+        if (/^(salah|s|false|tidak|0)$/i.test(text)) return false;
+        throw new Error('Kunci soal ' + number + ' harus Benar atau Salah.');
+    }
+    if (type === 'match') return text.startsWith('[') ? jsonCell(text, 'Kunci') : text.split(/[|,]/).map(x => Number(x.trim()));
+    return listCell(raw, 'Kunci');
+}
 export function questionRows(rows, objectives) {
     return rows.map((row,index)=>{
-        const objective_id = row.objective_id || objectives.find(tp=>tp.code===String(row.tp))?.id;
-        if (!objective_id) throw new Error('TP belum cocok pada soal '+(index+1)+'.');
-        return {type:row.type,objective_id,indicator_id:row.indicator_id || null,prompt:row.prompt,difficulty:row.difficulty || 'sedang',weight:Number(row.weight),
-            options:jsonCell(row.options),left:jsonCell(row.left),right:jsonCell(row.right),key:jsonCell(row.key)};
+        const number = index + 1;
+        const objective_id = row.objective_id || objectives.find(tp=>tp.code===cell(row.tp))?.id;
+        if (!objective_id) throw new Error('TP belum cocok pada soal '+number+'. Periksa kode TP di kolom "tp".');
+        const type = TYPE_ALIASES[cell(row.type || row.jenis).toLowerCase()];
+        if (!type) throw new Error('Jenis soal '+number+' tidak dikenal. Gunakan PG, Benar/Salah, Isian, Menjodohkan, atau Uraian.');
+        const lettered = ['a','b','c','d','e','f','g','h','i','j'].map(letter => cell(row['pilihan_'+letter])).filter(Boolean);
+        const options = type === 'multiple' ? (lettered.length ? lettered : listCell(row.options, 'Pilihan')) : undefined;
+        const difficulty = cell(row.difficulty || row.tingkat).toLowerCase();
+        return {type,objective_id,indicator_id:row.indicator_id || null,prompt:cell(row.prompt || row.soal),
+            difficulty:['mudah','sedang','sulit'].includes(difficulty) ? difficulty : 'sedang',
+            weight:Number(row.weight || row.bobot || 1),
+            options,left:listCell(row.left || row.kiri, 'Kiri'),right:listCell(row.right || row.kanan, 'Kanan'),
+            key:answerKey(type, row.key ?? row.kunci, options, number)};
     });
 }
 export function resultRows(rows) {
