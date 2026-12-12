@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\{AssessmentAttempt, AssessmentPublish, AssessmentPublicationView, CurriculumAssessment, JournalEntry, LearningSchedule, ObjectiveCompletion, Score, Student, Submission};
-use App\Services\{CurriculumAttempts, MessageReceiptService, ProfilePhotoService, ScheduleClock, StudentCatalog, StudentCourses};
+use App\Services\{CurriculumAttempts, MessageReceiptService, PrerequisiteGate, ProfilePhotoService, ScheduleClock, StudentCatalog, StudentCourses};
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\{Auth, DB, Hash, Log};
 use Illuminate\Support\Str;
@@ -142,7 +142,8 @@ final class StudentWeb
         foreach ($progression->courses($student) as $course) {
             foreach (array_keys($progression->status($student,$course)) as $materialId) $kkmByMaterial[$materialId] = (int) $course->kkm;
         }
-        $worksheets = $worksheetAssignments->map(function ($assignment) use ($worksheetSubmissions,$worksheetScores,$kkmByMaterial) {
+        $prerequisites = app(PrerequisiteGate::class)->pending($student);
+        $worksheets = $worksheetAssignments->map(function ($assignment) use ($worksheetSubmissions,$worksheetScores,$kkmByMaterial,$prerequisites) {
             $submission = $worksheetSubmissions->get($assignment->id);
             $score = $submission ? $worksheetScores->get($submission->id) : null;
             return [
@@ -156,6 +157,7 @@ final class StudentWeb
                 'score'=>$score ? ['value'=>$score->value,'feedback'=>$score->feedback] : null,
                 'remedial'=>$score && isset($kkmByMaterial[$assignment->material_id]) && $score->value < $kkmByMaterial[$assignment->material_id],
                 'kkm'=>$kkmByMaterial[$assignment->material_id] ?? null,
+                'prerequisite'=>$prerequisites[$assignment->material_id] ?? null,
                 'status'=>$score ? 'Sudah dinilai' : ($submission ? 'Menunggu penilaian' : 'Belum dikirim'),
             ];
         });
@@ -224,6 +226,7 @@ final class StudentWeb
             $student = Student::with(['user','classroom.schoolYear'])->lockForUpdate()->findOrFail($student->id);
             abort_unless($this->active($student),403,'Akun siswa atau tahun ajaran tidak aktif.');
             $assignment = $this->catalog->assignments($student)->where('assignments.id',$id)->lockForUpdate()->firstOrFail();
+            abort_if(app(PrerequisiteGate::class)->blocks($student,$assignment->material_id),422,'Kerjakan dulu asesmen awal materi ini sebelum mengirim tugas.');
             $submission = Submission::where('student_id',$student->id)->where('assignment_id',$assignment->id)
                 ->latest('created_at')->first();
             $score = $submission ? Score::where('student_id',$student->id)->where('submission_id',$submission->id)->first() : null;
@@ -261,6 +264,9 @@ final class StudentWeb
     {
         $student = $this->student($request);
         $material = $this->catalog->materials($student)->findOrFail($id);
+        if ($gate = app(PrerequisiteGate::class)->blocks($student,$material->id))
+            return redirect()->route('student.assessment',$gate['id'])
+                ->with('success','Kerjakan dulu asesmen awal "'.$gate['title'].'" sebelum membuka materi ini.');
         $media = $this->catalog->media($student)->where('material_id',$material->id)->orderBy('created_at')->get();
         $links = $this->catalog->links($student)->where('material_id',$material->id)->orderBy('created_at')->get();
         return $this->page(['screen'=>'material','student'=>$student,'material'=>$material,'media'=>$media,'links'=>$links]);
@@ -270,6 +276,7 @@ final class StudentWeb
     {
         $student = $this->student($request);
         $material = $this->catalog->materials($student)->findOrFail($id);
+        abort_if(app(PrerequisiteGate::class)->blocks($student,$material->id),403,'Kerjakan dulu asesmen awal materi ini.');
         $media = $this->catalog->media($student)->where('material_id',$material->id)->findOrFail($mediaId);
         $documents = array_flip(\App\Services\SchoolMedia::DOCUMENTS);
         $inline = ['image/png'=>'png','image/jpeg'=>'jpg','image/webp'=>'webp','application/pdf'=>'pdf','video/mp4'=>'mp4'];
@@ -295,6 +302,9 @@ final class StudentWeb
         AssessmentPublish::synchronizeStatuses();
         $assessment = $this->available($student)->findOrFail($id);
         if ($this->submitted($student,$id)) return redirect()->route('student.web');
+        if ($assessment->type !== 'diagnostik' && ($gate = app(PrerequisiteGate::class)->blocks($student,$assessment->material_id)))
+            return redirect()->route('student.assessment',$gate['id'])
+                ->with('success','Kerjakan dulu asesmen awal "'.$gate['title'].'" sebelum asesmen ini.');
         $publication = $this->publication($student,$id);
         if ($publication) {
             $view = AssessmentPublicationView::firstOrCreate(
@@ -334,6 +344,8 @@ final class StudentWeb
             $existing = $this->submitted($student,$id);
             if ($existing) return response()->json(['submitted'=>true]);
             $assessment = $this->available($student)->lockForUpdate()->findOrFail($id);
+            abort_if($assessment->type !== 'diagnostik' && app(PrerequisiteGate::class)->blocks($student,$assessment->material_id),
+                422,'Kerjakan dulu asesmen awal materi ini.');
             $publication = $this->publication($student,$id);
             $draft = $this->draft($student,$id);
             $revision = (int) ($draft->value('revision') ?? 0);
