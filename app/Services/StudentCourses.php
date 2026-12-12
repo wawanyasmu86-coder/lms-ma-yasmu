@@ -47,6 +47,7 @@ final class StudentCourses
                 'pending_tasks' => $detail['totals']['pending_tasks'],
                 'new_assessments' => $detail['totals']['new_assessments'],
                 'progress' => $detail['totals']['progress'],
+                'self_paced' => $detail['self_paced'],
             ];
         });
     }
@@ -54,7 +55,12 @@ final class StudentCourses
     /** Isi kursus: Semester → Modul → Bab dengan TP, tugas, dan asesmen. */
     public function detail(Student $student, Course $course): array
     {
-        $materials = $this->materials($student, $course)->with('module:id,title,semester')
+        $selfPaced = ($course->progression ?? 'guru') === 'mandiri';
+        $flow = $selfPaced ? app(CourseProgression::class)->status($student, $course) : [];
+        // Kursus mandiri: tampilkan semua bab (yang belum terbuka diberi gembok) agar siswa melihat susunan pekan.
+        $materials = ($selfPaced
+            ? \App\Models\Material::whereIn('id', array_keys($flow))
+            : $this->materials($student, $course))->with('module:id,title,semester')
             ->orderBy('chapter')->get(['materials.id', 'materials.title', 'materials.chapter', 'materials.module_id']);
         $materialIds = $materials->modelKeys();
 
@@ -68,17 +74,21 @@ final class StudentCourses
         $submissions = Submission::where('student_id', $student->id)->whereIn('assignment_id', $assignments->modelKeys())
             ->orderByDesc('created_at')->get()->groupBy('assignment_id')->map(fn ($rows) => $rows->first());
         $scored = Score::where('student_id', $student->id)->whereIn('submission_id', $submissions->pluck('id'))
-            ->pluck('submission_id')->flip();
+            ->pluck('value', 'submission_id');
 
         $publications = AssessmentPublish::availableForStudent($student)->with('assessment:id,title,type,material_id')
             ->whereHas('assessment', fn ($q) => $q->whereNull('archived_at')->whereIn('material_id', $materialIds))->get();
         $attempted = AssessmentAttempt::where('student_id', $student->id)
             ->whereIn('assessment_publish_id', $publications->modelKeys())->pluck('assessment_publish_id')->flip();
 
-        $taskStatus = function ($assignment) use ($submissions, $scored) {
+        $taskStatus = function ($assignment) use ($submissions, $scored, $course) {
             $submission = $submissions->get($assignment->id);
             if (!$submission) return 'Belum dikirim';
-            return $scored->has($submission->id) ? 'Sudah dinilai' : 'Menunggu penilaian';
+            if (!$scored->has($submission->id)) return 'Menunggu penilaian';
+            $value = (int) $scored->get($submission->id);
+            return ($course->progression ?? 'guru') === 'mandiri'
+                ? ($value >= (int) $course->kkm ? "Nilai $value · tuntas" : "Nilai $value · di bawah KKM {$course->kkm}, perbaiki jawabanmu")
+                : 'Sudah dinilai';
         };
 
         $chapters = $materials->map(fn ($material) => [
@@ -86,6 +96,8 @@ final class StudentCourses
             'title' => $material->title,
             'chapter' => $material->chapter,
             'module_id' => $material->module_id,
+            'locked' => $selfPaced && !($flow[$material->id]['open'] ?? false),
+            'done' => $selfPaced && ($flow[$material->id]['done'] ?? false),
             'objectives' => ($objectives->get($material->id) ?? collect())->map(fn ($tp) => [
                 'code' => $tp->code, 'name' => $tp->name, 'done' => $done->has($tp->id)])->values(),
             'tasks' => $assignments->where('material_id', $material->id)->map(fn ($a) => [
@@ -117,11 +129,19 @@ final class StudentCourses
         return [
             'modules' => $modules,
             'schedules' => $schedules,
+            'self_paced' => $selfPaced,
+            'current' => $modules->flatMap(fn ($m) => $m['chapters'])->first(fn ($c) => !$c['locked'] && !$c['done'])['id']
+                ?? $modules->flatMap(fn ($m) => $m['chapters'])->first()['id'] ?? null,
+            'kkm' => (int) ($course->kkm ?? 75),
             'totals' => [
-                'materials' => $materials->count(),
+                'materials' => $chapters->where('locked', false)->count(),
+                'chapters_done' => $chapters->where('done', true)->count(),
+                'chapters' => $chapters->count(),
                 'objectives' => $tpTotal,
                 'objectives_done' => $tpDone,
-                'progress' => $tpTotal ? (int) round($tpDone * 100 / $tpTotal) : 0,
+                'progress' => $selfPaced
+                    ? ($chapters->count() ? (int) round($chapters->where('done', true)->count() * 100 / $chapters->count()) : 0)
+                    : ($tpTotal ? (int) round($tpDone * 100 / $tpTotal) : 0),
                 'pending_tasks' => $chapters->sum(fn ($c) => $c['tasks']->where('status', 'Belum dikirim')->count()),
                 'new_assessments' => $chapters->sum(fn ($c) => $c['assessments']->where('done', false)->count()),
             ],

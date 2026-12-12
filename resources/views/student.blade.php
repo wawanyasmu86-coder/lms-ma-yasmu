@@ -12,7 +12,7 @@
     <link rel="icon" href="{{ asset('images/logo-ma.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('student/pwa-icon-192.png') }}">
     <link rel="manifest" href="{{ asset('manifest-siswa.webmanifest') }}">
-    <link rel="stylesheet" href="{{ asset('student/portal.css?v=20261211-1') }}">
+    <link rel="stylesheet" href="{{ asset('student/portal.css?v=20261212-1') }}">
     <link rel="stylesheet" href="{{ asset('arab/arab.css?v=20261211-1') }}">
     <script defer src="{{ asset('arab/arab.js?v=20261211-1') }}"></script>
     <link rel="stylesheet" href="{{ asset('student/schedule.css?v=20261115-1') }}">
@@ -166,7 +166,7 @@
                     <strong>{{ $course['subject'] }}</strong>
                     <small>{{ $course['teacher'] }}</small>
                     <span class="student-course-progress" role="img" aria-label="Ketuntasan TP {{ $course['progress'] }} persen"><span style="width:{{ $course['progress'] }}%"></span></span>
-                    <small>{{ $course['progress'] }}% TP tuntas · {{ $course['materials'] }} materi</small>
+                    <small>{{ $course['progress'] }}% {{ $course['self_paced'] ? 'pekan' : 'TP' }} tuntas · {{ $course['materials'] }} materi terbuka</small>
                     @if($course['pending_tasks'] || $course['new_assessments'])
                         <span class="student-course-todo">{{ collect([$course['pending_tasks'] ? $course['pending_tasks'].' tugas' : null, $course['new_assessments'] ? $course['new_assessments'].' asesmen' : null])->filter()->implode(' · ') }} menunggu</span>
                     @endif
@@ -231,13 +231,17 @@
                         @if($item['score'])
                             <p><strong>Nilai: {{ $item['score']['value'] }}/100</strong></p>
                             @if($item['score']['feedback'])<p>Catatan guru: {{ $item['score']['feedback'] }}</p>@endif
-                        @else
+                        @endif
+                        @if($item['remedial'])
+                            <p class="notice">Nilaimu belum mencapai KKM {{ $item['kkm'] }}. Perbaiki jawabanmu lalu kirim ulang untuk dinilai kembali.</p>
+                        @endif
+                        @if(!$item['score'] || $item['remedial'])
                             <form class="form-grid" method="post" action="{{ route('student.assignment.submit',$item['id']) }}">
                                 @csrf
                                 <label>Jawaban lembar kerja
                                     <textarea name="body" rows="6" maxlength="20000" required>{{ $item['body'] }}</textarea>
                                 </label>
-                                <button class="button-link" type="submit">{{ $item['submission_id'] ? 'Perbarui jawaban' : 'Kirim lembar kerja' }}</button>
+                                <button class="button-link" type="submit">{{ $item['remedial'] ? 'Kirim perbaikan' : ($item['submission_id'] ? 'Perbarui jawaban' : 'Kirim lembar kerja') }}</button>
                             </form>
                         @endif
                     </article>
@@ -382,11 +386,15 @@
         });
     </script>
 @elseif($screen === 'course')
+    @if(session('success'))<p class="notice" role="status">{{ session('success') }}</p>@endif
     <section class="card student-course-head">
         <a class="student-course-back" href="{{ route('student.web') }}">‹ Beranda</a>
         <p class="student-home-eyebrow">{{ $course->classroom?->name }} · {{ $course->teacher?->name ?? 'Guru belum ditentukan' }}</p>
         <h1>{{ $course->subject->name }}</h1>
         <span class="student-course-progress" role="img" aria-label="Ketuntasan TP {{ $detail['totals']['progress'] }} persen"><span style="width:{{ $detail['totals']['progress'] }}%"></span></span>
+        @if($detail['self_paced'])
+            <p class="student-course-rule">🚀 <strong>Alur mandiri (akselerasi):</strong> kerjakan semua tugas di pekan yang terbuka. Bila semua tugas dinilai minimal <strong>{{ $detail['kkm'] }}</strong>, pekan itu tuntas dan pekan berikutnya langsung terbuka, tanpa perlu menunggu jadwal. {{ $detail['totals']['chapters_done'] }} dari {{ $detail['totals']['chapters'] }} pekan tuntas.</p>
+        @endif
         <p>{{ $detail['totals']['objectives_done'] }} dari {{ $detail['totals']['objectives'] }} TP tuntas · {{ $detail['totals']['pending_tasks'] }} tugas belum dikirim · {{ $detail['totals']['new_assessments'] }} asesmen belum dikerjakan</p>
         @if($detail['schedules']->isNotEmpty())
             <h2>Pertemuan berikutnya</h2>
@@ -403,9 +411,13 @@
             <section class="card student-course-module">
                 <h3>{{ $module['title'] }}</h3>
                 @foreach($module['chapters'] as $chapter)
-                    <details class="student-course-chapter" @if($loop->parent->first && $loop->first) open @endif>
-                        <summary><span>Bab {{ $chapter['chapter'] }} · {{ $chapter['title'] }}</span>
-                            <small>{{ $chapter['objectives']->where('done',true)->count() }}/{{ $chapter['objectives']->count() }} TP</small></summary>
+                    @if($chapter['locked'])
+                    <div class="student-course-chapter is-locked"><span>🔒 {{ $chapter['title'] }}</span><small>Terbuka setelah pekan sebelumnya tuntas</small></div>
+                    @continue
+                    @endif
+                    <details class="student-course-chapter{{ $chapter['done'] ? ' is-done' : '' }}" @if($chapter['id'] === $detail['current']) open @endif>
+                        <summary><span>{{ $chapter['done'] ? '✓ ' : '' }}@if(!$detail['self_paced'])Bab {{ $chapter['chapter'] }} · @endif{{ $chapter['title'] }}</span>
+                            <small>{{ $chapter['done'] ? 'Tuntas' : $chapter['objectives']->where('done',true)->count().'/'.$chapter['objectives']->count().' TP' }}</small></summary>
                         <a class="student-course-item is-material" href="{{ route('student.material',$chapter['id']) }}"><span aria-hidden="true">▤</span><span><strong>Baca materi</strong><small>Isi, berkas, dan tautan</small></span></a>
                         @foreach($chapter['tasks'] as $task)
                             <a class="student-course-item" href="{{ route('student.web',['section'=>'tugas']) }}#tugas"><span aria-hidden="true">☷</span><span><strong>{{ $task['title'] }}</strong><small>Tugas · {{ $task['status'] }}{{ $task['due_at'] ? ' · Batas '.\Carbon\Carbon::parse($task['due_at'])->format('d/m H:i') : '' }}</small></span></a>
@@ -417,6 +429,10 @@
                                 <a class="student-course-item is-todo" href="{{ route('student.assessment',$item['id']) }}"><span aria-hidden="true">🎯</span><span><strong>{{ $item['title'] }}</strong><small>Asesmen {{ $item['type'] }} · Kerjakan{{ $item['due_date'] ? ' · Batas '.$item['due_date']->format('d/m H:i') : '' }}</small></span></a>
                             @endif
                         @endforeach
+                        @if($detail['self_paced'] && !$chapter['done'] && $chapter['tasks']->isEmpty())
+                            <form method="post" action="{{ route('student.material.finish',$chapter['id']) }}" class="student-course-finish">@csrf
+                                <button class="button-link" type="submit">✓ Selesai dipelajari, buka pekan berikutnya</button></form>
+                        @endif
                         @if($chapter['objectives']->isNotEmpty())
                             <ul class="student-course-tp">
                                 @foreach($chapter['objectives'] as $tp)<li @class(['is-done'=>$tp['done']])>{{ $tp['done'] ? '✓' : '○' }} {{ $tp['code'] }} {{ $tp['name'] }}</li>@endforeach
@@ -447,8 +463,10 @@
                     <img src="{{ $fileUrl }}" alt="{{ $file->name }}" loading="lazy" style="max-width:100%;height:auto">
                 @elseif($file->mime === 'video/mp4')
                     <p>{{ $file->name }}</p><video controls preload="metadata" style="width:100%;max-height:28rem"><source src="{{ $fileUrl }}" type="video/mp4"></video>
-                @else
+                @elseif($file->mime === 'application/pdf')
                     <a href="{{ $fileUrl }}" target="_blank" rel="noopener">Buka atau unduh PDF · {{ $file->name }}</a>
+                @else
+                    <a href="{{ $fileUrl }}">📄 Unduh dokumen · {{ $file->name }} ({{ number_format($file->bytes/1024,0) }} KB)</a>
                 @endif
             </div>
         @empty
