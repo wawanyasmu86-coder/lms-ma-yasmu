@@ -12,7 +12,7 @@
     <link rel="icon" href="{{ asset('images/logo-ma.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('student/pwa-icon-192.png') }}">
     <link rel="manifest" href="{{ asset('manifest-siswa.webmanifest') }}">
-    <link rel="stylesheet" href="{{ asset('student/portal.css?v=20261212-1') }}">
+    <link rel="stylesheet" href="{{ asset('student/portal.css?v=20261213-1') }}">
     <link rel="stylesheet" href="{{ asset('arab/arab.css?v=20261211-1') }}">
     <script defer src="{{ asset('arab/arab.js?v=20261211-1') }}"></script>
     <link rel="stylesheet" href="{{ asset('student/schedule.css?v=20261115-1') }}">
@@ -235,7 +235,9 @@
                         @if($item['remedial'])
                             <p class="notice">Nilaimu belum mencapai KKM {{ $item['kkm'] }}. Perbaiki jawabanmu lalu kirim ulang untuk dinilai kembali.</p>
                         @endif
-                        @if(!$item['score'] || $item['remedial'])
+                        @if($item['prerequisite'] ?? null)
+                            <p class="notice">🔒 Kerjakan dulu asesmen awal <a href="{{ route('student.assessment',$item['prerequisite']['id']) }}">{{ $item['prerequisite']['title'] }}</a> untuk membuka tugas ini.</p>
+                        @elseif(!$item['score'] || $item['remedial'])
                             <form class="form-grid" method="post" action="{{ route('student.assignment.submit',$item['id']) }}">
                                 @csrf
                                 <label>Jawaban lembar kerja
@@ -417,7 +419,14 @@
                     @endif
                     <details class="student-course-chapter{{ $chapter['done'] ? ' is-done' : '' }}" @if($chapter['id'] === $detail['current']) open @endif>
                         <summary><span>{{ $chapter['done'] ? '✓ ' : '' }}@if(!$detail['self_paced'])Bab {{ $chapter['chapter'] }} · @endif{{ $chapter['title'] }}</span>
-                            <small>{{ $chapter['done'] ? 'Tuntas' : $chapter['objectives']->where('done',true)->count().'/'.$chapter['objectives']->count().' TP' }}</small></summary>
+                            <small>{{ $chapter['done'] ? 'Tuntas' : ($chapter['prerequisite'] ? '🎯 Asesmen awal dulu' : $chapter['objectives']->where('done',true)->count().'/'.$chapter['objectives']->count().' TP') }}</small></summary>
+                        @if($chapter['prerequisite'])
+                            <a class="student-course-item is-todo is-prerequisite" href="{{ route('student.assessment',$chapter['prerequisite']['id']) }}"><span aria-hidden="true">🎯</span><span><strong>Langkah 1: {{ $chapter['prerequisite']['title'] }}</strong><small>Asesmen awal · kerjakan dulu untuk membuka materi, tugas, dan asesmen bab ini</small></span></a>
+                            <div class="student-course-item is-locked-item"><span aria-hidden="true">🔒</span><span><strong>Baca materi</strong><small>Terbuka setelah asesmen awal dikumpulkan</small></span></div>
+                            @if($chapter['tasks']->isNotEmpty() || $chapter['assessments']->isNotEmpty())
+                                <div class="student-course-item is-locked-item"><span aria-hidden="true">🔒</span><span><strong>{{ $chapter['tasks']->count() }} tugas · {{ $chapter['assessments']->count() }} asesmen</strong><small>Terbuka setelah asesmen awal dikumpulkan</small></span></div>
+                            @endif
+                        @else
                         <a class="student-course-item is-material" href="{{ route('student.material',$chapter['id']) }}"><span aria-hidden="true">▤</span><span><strong>Baca materi</strong><small>Isi, berkas, dan tautan</small></span></a>
                         @foreach($chapter['tasks'] as $task)
                             <a class="student-course-item" href="{{ route('student.web',['section'=>'tugas']) }}#tugas"><span aria-hidden="true">☷</span><span><strong>{{ $task['title'] }}</strong><small>Tugas · {{ $task['status'] }}{{ $task['due_at'] ? ' · Batas '.\Carbon\Carbon::parse($task['due_at'])->format('d/m H:i') : '' }}</small></span></a>
@@ -429,6 +438,7 @@
                                 <a class="student-course-item is-todo" href="{{ route('student.assessment',$item['id']) }}"><span aria-hidden="true">🎯</span><span><strong>{{ $item['title'] }}</strong><small>Asesmen {{ $item['type'] }} · Kerjakan{{ $item['due_date'] ? ' · Batas '.$item['due_date']->format('d/m H:i') : '' }}</small></span></a>
                             @endif
                         @endforeach
+                        @endif
                         @if($detail['self_paced'] && !$chapter['done'] && $chapter['tasks']->isEmpty())
                             <form method="post" action="{{ route('student.material.finish',$chapter['id']) }}" class="student-course-finish">@csrf
                                 <button class="button-link" type="submit">✓ Selesai dipelajari, buka pekan berikutnya</button></form>
@@ -615,6 +625,7 @@
     </section>
 @elseif($screen === 'assessment')
     <h1>{{ $assessment->title }}</h1>
+    @if(session('success'))<p class="notice" role="status">{{ session('success') }}</p>@endif
     @if(in_array($assessment->type,['formatif','sumatif'],true) && $objectives->count() > count($completed))
         <section class="card"><h2>Tujuan pembelajaran</h2><p>Tandai TP berikut setelah selesai mempelajarinya untuk membuka asesmen.</p>
         @foreach($objectives as $tp)

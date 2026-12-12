@@ -91,6 +91,9 @@ final class StudentCourses
                 : 'Sudah dinilai';
         };
 
+        // Kursus reguler (siswa MA): asesmen awal (diagnostik) materi wajib dikerjakan sebelum isi materi terbuka.
+        $prerequisites = $selfPaced ? [] : app(PrerequisiteGate::class)->pending($student);
+
         $chapters = $materials->map(fn ($material) => [
             'id' => $material->id,
             'title' => $material->title,
@@ -98,11 +101,13 @@ final class StudentCourses
             'module_id' => $material->module_id,
             'locked' => $selfPaced && !($flow[$material->id]['open'] ?? false),
             'done' => $selfPaced && ($flow[$material->id]['done'] ?? false),
+            'prerequisite' => $prerequisites[$material->id] ?? null,
             'objectives' => ($objectives->get($material->id) ?? collect())->map(fn ($tp) => [
                 'code' => $tp->code, 'name' => $tp->name, 'done' => $done->has($tp->id)])->values(),
             'tasks' => $assignments->where('material_id', $material->id)->map(fn ($a) => [
                 'title' => $a->title, 'due_at' => $a->due_at, 'status' => $taskStatus($a)])->values(),
-            'assessments' => $publications->filter(fn ($p) => $p->assessment->material_id === $material->id)
+            'assessments' => $publications->filter(fn ($p) => $p->assessment->material_id === $material->id
+                    && $p->assessment_id !== ($prerequisites[$material->id]['id'] ?? null))
                 ->map(fn ($p) => ['id' => $p->assessment_id, 'title' => $p->assessment->title, 'type' => $p->assessment->type,
                     'due_date' => $p->due_date, 'done' => $attempted->has($p->id)])->values(),
         ]);
