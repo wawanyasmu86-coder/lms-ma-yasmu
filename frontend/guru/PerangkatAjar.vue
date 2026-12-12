@@ -62,12 +62,12 @@ function createDocument() {
 }
 
 function editDocument(row) {
-    const values = structuredClone(row);
+    const values = JSON.parse(JSON.stringify(row));
     form.value = {
         ...blankDocument(), ...values,
         learning_activities:{...blankDocument().learning_activities,...(values.learning_activities || {})},
         assessments:{...blankDocument().assessments,...(values.assessments || {})},
-        diagnoses:(values.diagnoses || []).map(row => ({...row,choices:Array.isArray(row.choices)?row.choices.join('\n'):''})), atp:values.atp || [],
+        diagnoses:(values.diagnoses || []).map(row => ({...row,answer_key:row.answer_key || '',choices:Array.isArray(row.choices)?row.choices.join('\n'):''})), atp:values.atp || [],
         objectives:(values.objectives || []).map(tp => ({...tp,criteria:tp.criteria || []})),
     };
     activeId.value = row.id;
@@ -86,7 +86,7 @@ function selectModule() {
     if (!module) return;
     form.value.grade = module.grade;
     form.value.semester = module.semester;
-    form.value.phase = Number(module.grade) === 10 ? 'E' : 'F';
+    form.value.phase = Number(module.grade) === 10 ? 'E' : (Number(module.grade) === 13 ? '' : 'F');
     if (!form.value.title) form.value.title = module.title;
 }
 
@@ -97,8 +97,16 @@ function selectOutcome() {
     form.value.element_name = outcome.element || '';
 }
 
+function pick(row, keys) {
+    return Object.fromEntries(keys.filter(key => row[key] !== undefined).map(key => [key,row[key]]));
+}
+
+function choiceList(value) {
+    return (Array.isArray(value) ? value : String(value || '').split('\n')).map(item=>String(item).trim()).filter(Boolean);
+}
+
 function addDiagnosis() {
-    form.value.diagnoses.push({diagnosis_type:'kognitif',question:'',form_type:'esai',indicator:'',choices:'',sequence:form.value.diagnoses.length+1});
+    form.value.diagnoses.push({diagnosis_type:'kognitif',question:'',form_type:'esai',indicator:'',choices:'',answer_key:'',sequence:form.value.diagnoses.length+1});
 }
 function addAtp() {
     form.value.atp.push({curriculum_unit_id:'',sequence:form.value.atp.length+1,description:''});
@@ -155,18 +163,18 @@ function addKktp(row) {
 
 async function save() {
     await run(async () => {
-        const payload = structuredClone(form.value);
+        const payload = JSON.parse(JSON.stringify(form.value));
         for (const key of ['legacy_module_id','curriculum_outcome_id','grade','semester','allocation_minutes'])
             if (payload[key] === '') payload[key] = null;
-        payload.diagnoses = payload.diagnoses.map((row,index) => ({...row,sequence:index+1,
-            choices:Array.isArray(row.choices) ? row.choices.filter(Boolean) : String(row.choices || '').split('\n').map(value=>value.trim()).filter(Boolean)}));
-        payload.atp = payload.atp.filter(row => row.description?.trim()).map((row,index) => ({...row,
+        payload.diagnoses = payload.diagnoses.map((row,index) => ({...pick(row,['diagnosis_type','question','form_type','indicator']),sequence:index+1,
+            choices:choiceList(row.choices), answer_key:row.form_type==='pilihan_ganda' && choiceList(row.choices).includes(String(row.answer_key || '').trim()) ? String(row.answer_key).trim() : null}));
+        payload.atp = payload.atp.filter(row => row.description?.trim()).map((row,index) => ({...pick(row,['description']),
             curriculum_unit_id:row.curriculum_unit_id || null,sequence:index+1}));
-        payload.objectives = payload.objectives.filter(row => row.objective?.trim()).map((row,index) => ({...row,
+        payload.objectives = payload.objectives.filter(row => row.objective?.trim()).map((row,index) => ({...pick(row,['code','objective','criterion_snapshot']),
             learning_objective_id:row.learning_objective_id || null,
             curriculum_objective_id:row.curriculum_objective_id || null,
             sequence:index+1,
-            criteria:(row.criteria || []).map((criterion,criterionIndex) => ({...criterion,
+            criteria:(row.criteria || []).map((criterion,criterionIndex) => ({...pick(criterion,['criterion','indicator','predicate','score_range']),
                 objective_indicator_id:criterion.objective_indicator_id || null,
                 curriculum_indicator_id:criterion.curriculum_indicator_id || null,
                 sequence:criterionIndex+1,
@@ -247,6 +255,7 @@ async function exportPdf() {
             line('Pertanyaan: ' + (row.question || '—'),false,9); line('Indikator: ' + (row.indicator || '—'),false,9);
             const choices = Array.isArray(row.choices) ? row.choices : String(row.choices || '').split('\n').filter(Boolean);
             if (choices.length) line('Pilihan: ' + choices.join(' · '),false,8);
+            if (row.form_type === 'pilihan_ganda' && row.answer_key) line('Kunci jawaban: ' + row.answer_key,false,8);
         });
         section('Alur Tujuan Pembelajaran (ATP)');
         (form.value.atp || []).forEach((row,index) => line(`${row.sequence || index+1}. ${row.description || '—'}`,false,9));
@@ -307,7 +316,7 @@ onMounted(() => run(load));
             <label>Mata Pelajaran<input v-model="form.subject_name" maxlength="180"></label>
             <label>Fase<select v-model="form.phase"><option value="">Pilih fase</option><option value="E">E</option><option value="F">F</option></select></label>
             <label>Kelas<input v-model="form.class_name" maxlength="80" placeholder="Contoh: XII A"></label>
-            <label>Tingkat kelas<select v-model="form.grade"><option value="">Pilih tingkat</option><option :value="10">X</option><option :value="11">XI</option><option :value="12">XII</option></select></label>
+            <label>Tingkat kelas<select v-model="form.grade"><option value="">Pilih tingkat</option><option :value="10">X</option><option :value="11">XI</option><option :value="12">XII</option><option :value="13">Kelas khusus</option></select></label>
             <label>Semester<select v-model="form.semester"><option value="">Pilih semester</option><option :value="1">1</option><option :value="2">2</option></select></label>
             <label>Tahun Pelajaran<input v-model="form.school_year" maxlength="30" placeholder="Contoh: 2026/2027"></label>
             <label>Elemen<input v-model="form.element_name" maxlength="180"></label>
@@ -326,6 +335,7 @@ onMounted(() => run(load));
               <label class="md:col-span-2">Pertanyaan Diagnosa<textarea v-model="row.question" rows="3"></textarea></label>
               <label class="md:col-span-2">Indikator Penilaian<textarea v-model="row.indicator" rows="2"></textarea></label>
               <label v-if="row.form_type==='pilihan_ganda'" class="md:col-span-2">Pilihan jawaban (satu baris untuk tiap pilihan)<textarea v-model="row.choices" rows="3"></textarea></label>
+              <label v-if="row.form_type==='pilihan_ganda'" class="md:col-span-2">Kunci jawaban<select v-model="row.answer_key"><option value="">Pilih jawaban yang benar</option><option v-for="(choice,choiceIndex) in choiceList(row.choices)" :key="choiceIndex" :value="choice">{{ String.fromCharCode(65+choiceIndex) }}. {{ choice }}</option></select><small v-if="!choiceList(row.choices).length" class="text-slate-500">Isi pilihan jawaban dulu, lalu pilih kuncinya di sini.</small></label>
               <button class="btn-alt justify-self-start" @click="form.diagnoses.splice(index,1)">Hapus diagnosa</button>
             </article>
           </div>
@@ -396,7 +406,7 @@ onMounted(() => run(load));
             <h3 class="heading">Identitas</h3><p>{{ form.subject_name || 'Mata pelajaran belum diisi' }} · Fase {{ form.phase || '—' }} · {{ form.class_name || (form.grade ? `Kelas ${form.grade}` : 'Kelas —') }} · Semester {{ form.semester || '—' }}</p><p>Tahun Pelajaran {{ form.school_year || '—' }} · Penyusun {{ form.author_name || '—' }} · Alokasi {{ form.allocation_minutes || '—' }} menit</p>
             <p><strong>Elemen:</strong> {{ form.element_name || '—' }}</p><p class="whitespace-pre-wrap"><strong>CP:</strong> {{ form.learning_outcome || '—' }}</p>
             <h3 class="heading">Kompetensi Awal</h3><p class="whitespace-pre-wrap">{{ form.initial_competencies || '—' }}</p>
-            <h3 class="heading">Diagnosa Awal</h3><p v-for="(row,index) in form.diagnoses" :key="index" class="whitespace-pre-wrap">{{ index+1 }}. {{ row.diagnosis_type==='non_kognitif'?'Non-Kognitif':'Kognitif' }} · {{ row.question }} · {{ row.indicator }}<span v-if="row.choices?.length"> · Pilihan: {{ Array.isArray(row.choices)?row.choices.join(' / '):row.choices }}</span></p>
+            <h3 class="heading">Diagnosa Awal</h3><p v-for="(row,index) in form.diagnoses" :key="index" class="whitespace-pre-wrap">{{ index+1 }}. {{ row.diagnosis_type==='non_kognitif'?'Non-Kognitif':'Kognitif' }} · {{ row.question }} · {{ row.indicator }}<span v-if="row.choices?.length"> · Pilihan: {{ Array.isArray(row.choices)?row.choices.join(' / '):row.choices }}</span><span v-if="row.form_type==='pilihan_ganda' && row.answer_key"> · Kunci: {{ row.answer_key }}</span></p>
             <h3 class="heading">ATP</h3><p v-for="(row,index) in form.atp" :key="index">{{ index+1 }}. {{ row.description }}</p>
             <h3 class="heading">TP dan KKTP</h3><div v-for="(tp,index) in form.objectives" :key="index"><p class="whitespace-pre-wrap font-semibold">{{ tp.code }} · {{ tp.objective }}</p><p v-for="(item,k) in tp.criteria" :key="k" class="ml-4 text-sm">{{ item.criterion }} · {{ item.indicator }} · {{ item.predicate }} · {{ item.score_range }}</p></div>
             <h3 class="heading">Kegiatan Pembelajaran</h3><p v-for="item in activitySections" :key="item.key" class="whitespace-pre-wrap"><strong>{{ item.label }}:</strong> {{ form.learning_activities[item.key] || '—' }}</p>
