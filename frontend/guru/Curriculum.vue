@@ -467,7 +467,7 @@ function saveMarks(row, publish = false) {
             <label class="sm:col-span-2">Soal<textarea v-model="q.prompt"></textarea></label>
             <template v-if="q.type==='multiple'">
               <label>Pilihan per baris<textarea :value="q.options?.join('\n')" @input="q.options=$event.target.value.split('\n')"></textarea></label>
-              <label>Indeks jawaban benar (mulai dari 0)<input v-model.number="q.key" type="number" min="0"></label>
+              <label>Kunci jawaban<select v-model.number="q.key"><option v-for="(option,optionIndex) in (q.options || [])" :key="optionIndex" :value="optionIndex">{{ String.fromCharCode(65+optionIndex) }}. {{ option || '(pilihan kosong)' }}</option></select></label>
             </template>
             <label v-if="q.type==='boolean'">Kunci<select v-model="q.key"><option :value="true">Benar</option><option :value="false">Salah</option></select></label>
             <label v-if="q.type==='short'">Jawaban yang diterima, satu per baris<textarea :value="q.key?.join('\n')" @input="q.key=$event.target.value.split('\n')"></textarea></label>

@@ -91,7 +91,7 @@ final class ModulAjarController
             'curriculum_outcome_id' => 'nullable|integer',
             'title' => 'nullable|string|max:255', 'subject_name' => 'nullable|string|max:180',
             'phase' => 'nullable|in:E,F', 'class_name' => 'nullable|string|max:80',
-            'grade' => 'nullable|integer|min:10|max:12', 'semester' => 'nullable|integer|min:1|max:2',
+            'grade' => 'nullable|integer|min:10|max:13', 'semester' => 'nullable|integer|min:1|max:2',
             'school_year' => 'nullable|string|max:30', 'element_name' => 'nullable|string|max:180',
             'learning_outcome' => 'nullable|string|max:10000', 'author_name' => 'nullable|string|max:180',
             'allocation_minutes' => 'nullable|integer|min:1|max:10000',
@@ -107,12 +107,13 @@ final class ModulAjarController
             'enrichment' => 'nullable|string|max:10000', 'remedial' => 'nullable|string|max:10000',
             'teacher_reflection' => 'nullable|string|max:10000', 'student_reflection' => 'nullable|string|max:10000',
             'diagnoses' => 'sometimes|array|max:40',
-            'diagnoses.*' => 'array:diagnosis_type,question,form_type,indicator,choices,sequence',
+            'diagnoses.*' => 'array:diagnosis_type,question,form_type,indicator,choices,answer_key,sequence',
             'diagnoses.*.diagnosis_type' => 'required|in:kognitif,non_kognitif',
             'diagnoses.*.question' => 'required|string|max:3000',
             'diagnoses.*.form_type' => 'required|in:pilihan_ganda,esai,observasi,angket',
             'diagnoses.*.indicator' => 'required|string|max:2000',
             'diagnoses.*.choices' => 'nullable|array|max:12', 'diagnoses.*.choices.*' => 'string|max:500',
+            'diagnoses.*.answer_key' => 'nullable|string|max:500',
             'diagnoses.*.sequence' => 'nullable|integer|min:1|max:1000',
             'atp' => 'sometimes|array|max:100',
             'atp.*' => 'array:curriculum_unit_id,sequence,description', 'atp.*.curriculum_unit_id' => 'nullable|integer',
@@ -164,7 +165,9 @@ final class ModulAjarController
                 $document->diagnoses()->create([
                     'diagnosis_type' => $row['diagnosis_type'], 'question' => $row['question'],
                     'form_type' => $row['form_type'], 'indicator' => $row['indicator'],
-                    'choices' => $row['choices'] ?? [], 'sequence' => $index + 1,
+                    'choices' => $row['choices'] ?? [],
+                    'answer_key' => $row['form_type'] === 'pilihan_ganda' && in_array($row['answer_key'] ?? null, $row['choices'] ?? [], true) ? $row['answer_key'] : null,
+                    'sequence' => $index + 1,
                 ]);
             }
             $document->atp()->delete();
