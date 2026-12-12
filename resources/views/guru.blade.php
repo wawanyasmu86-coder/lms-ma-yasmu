@@ -14,6 +14,8 @@
     @foreach($entry['css'] ?? [] as $css)
         <link rel="stylesheet" href="{{ asset('build-guru/'.$css) }}">
     @endforeach
+    <link rel="stylesheet" href="{{ asset('arab/arab.css?v=20261211-1') }}">
+    <script defer src="{{ asset('arab/arab.js?v=20261211-1') }}"></script>
 </head>
 <body>
     @if($entry)

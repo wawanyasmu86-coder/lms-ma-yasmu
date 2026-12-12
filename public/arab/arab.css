@@ -1,0 +1,23 @@
+/* Tulisan Arab: font Amiri (SIL OFL) hanya untuk huruf Arab, ukuran sedikit diperbesar agar harakat terbaca. */
+@font-face{font-family:"YasmuArab";src:url("amiri-400.woff2") format("woff2");font-weight:400;font-display:swap;size-adjust:128%;
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+25CC}
+@font-face{font-family:"YasmuArab";src:url("amiri-700.woff2") format("woff2");font-weight:700;font-display:swap;size-adjust:128%;
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+25CC}
+body,input,textarea,select,button{font-family:"YasmuArab",system-ui,-apple-system,"Segoe UI",sans-serif}
+/* Arah teks per baris mengikuti huruf pertamanya: baris Arab otomatis kanan-ke-kiri. */
+textarea,input[type="text"],input[type="search"],input:not([type]),p,li,td,.text{unicode-bidi:plaintext}
+.text{white-space:pre-line}
+.arab,[lang="ar"]{font-family:"YasmuArab",serif;direction:rtl;line-height:2}
+
+/* Papan ketik Arab di layar */
+.arab-kb-toggle{position:fixed;right:1rem;bottom:calc(6.5rem + env(safe-area-inset-bottom));z-index:1000;display:none;align-items:center;gap:.35rem;padding:.55rem .85rem;border:0;border-radius:99px;background:#0F5A43;color:#fff;font:700 .95rem/1 system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+.arab-kb-toggle.is-visible{display:inline-flex}.arab-kb-toggle.is-hidden{display:none}.arab-kb-toggle b{font-family:"YasmuArab",serif;font-size:1.25rem;font-weight:400}
+.arab-kb{position:fixed;left:0;right:0;bottom:0;z-index:1001;display:none;padding:.5rem .4rem calc(.5rem + env(safe-area-inset-bottom));background:#e9eeeb;border-top:1px solid #cfd8d3;box-shadow:0 -6px 20px rgba(0,0,0,.18);direction:rtl;user-select:none}
+.arab-kb.is-open{display:block}
+.arab-kb-row{display:flex;justify-content:center;gap:.25rem;margin:.25rem auto;max-width:46rem}
+.arab-kb button{flex:1 1 0;min-width:0;height:2.7rem;padding:0;border:0;border-radius:9px;background:#fff;color:#172b25;font-family:"YasmuArab",serif;font-size:1.45rem;box-shadow:0 1px 0 rgba(0,0,0,.18);cursor:pointer}
+.arab-kb button:active{background:#d6e6dd}
+.arab-kb button.is-mark{color:#0F5A43}
+.arab-kb button.is-wide{flex:4 1 0;font:600 .95rem system-ui,sans-serif}
+.arab-kb button.is-fn{flex:1.5 1 0;background:#cfdcd5;font:600 .9rem system-ui,sans-serif}
+@media(prefers-color-scheme:dark){.arab-kb{background:#1c2622;border-color:#34423b}.arab-kb button{background:#2a3631;color:#e6eee9}.arab-kb button.is-fn{background:#3a4943}}
