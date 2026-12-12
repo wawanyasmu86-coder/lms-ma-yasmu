@@ -1,12 +1,12 @@
 {
   "../../node_modules/canvg/lib/index.es.js": {
-    "file": "assets/index.es-974zD63V.js",
+    "file": "assets/index.es-PUW66S-l.js",
     "name": "index.es",
     "src": "../../node_modules/canvg/lib/index.es.js",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_jspdf.es.min-DEz75Sqy.js"
+      "_jspdf.es.min-CufpzMES.js"
     ]
   },
   "../../node_modules/dompurify/dist/purify.es.mjs": {
@@ -22,7 +22,7 @@
     "isDynamicEntry": true
   },
   "../../node_modules/write-excel-file/browser/index.js": {
-    "file": "assets/browser-Da71T2J3.js",
+    "file": "assets/browser-BZcSpWUE.js",
     "name": "browser",
     "src": "../../node_modules/write-excel-file/browser/index.js",
     "isDynamicEntry": true,
@@ -35,7 +35,7 @@
     "src": "../src/assets/logo-ma.png"
   },
   "ChatPanel.vue": {
-    "file": "assets/ChatPanel-O3m_yVX0.js",
+    "file": "assets/ChatPanel-C9GH0GP8.js",
     "name": "ChatPanel",
     "src": "ChatPanel.vue",
     "isDynamicEntry": true,
@@ -44,7 +44,7 @@
     ]
   },
   "CoursePanel.vue": {
-    "file": "assets/CoursePanel-CWdTuY_G.js",
+    "file": "assets/CoursePanel-Cfas32kM.js",
     "name": "CoursePanel",
     "src": "CoursePanel.vue",
     "isDynamicEntry": true,
@@ -56,7 +56,7 @@
     ]
   },
   "Curriculum.vue": {
-    "file": "assets/Curriculum-D3gzIbSX.js",
+    "file": "assets/Curriculum-DGltIkf-.js",
     "name": "Curriculum",
     "src": "Curriculum.vue",
     "isDynamicEntry": true,
@@ -65,7 +65,7 @@
     ]
   },
   "CurriculumMaster.vue": {
-    "file": "assets/CurriculumMaster-BWtPmK2x.js",
+    "file": "assets/CurriculumMaster-CEvm1AOk.js",
     "name": "CurriculumMaster",
     "src": "CurriculumMaster.vue",
     "isDynamicEntry": true,
@@ -77,7 +77,7 @@
     ]
   },
   "PerangkatAjar.vue": {
-    "file": "assets/PerangkatAjar-Bp7eMMwE.js",
+    "file": "assets/PerangkatAjar-CvJTwYRf.js",
     "name": "PerangkatAjar",
     "src": "PerangkatAjar.vue",
     "isDynamicEntry": true,
@@ -87,11 +87,11 @@
     "dynamicImports": [
       "CurriculumMaster.vue",
       "Curriculum.vue",
-      "_jspdf.es.min-DEz75Sqy.js"
+      "_jspdf.es.min-CufpzMES.js"
     ]
   },
   "ProgressReportsPanel.vue": {
-    "file": "assets/ProgressReportsPanel-CVkigZ1J.js",
+    "file": "assets/ProgressReportsPanel-BtAo-Pau.js",
     "name": "ProgressReportsPanel",
     "src": "ProgressReportsPanel.vue",
     "isDynamicEntry": true,
@@ -99,12 +99,12 @@
       "index.html"
     ],
     "dynamicImports": [
-      "_jspdf.es.min-DEz75Sqy.js",
-      "_browser-IozYiGal.js"
+      "_jspdf.es.min-CufpzMES.js",
+      "_browser-DtWL3YJJ.js"
     ]
   },
   "SchedulePanel.vue": {
-    "file": "assets/SchedulePanel-BSwq8GvB.js",
+    "file": "assets/SchedulePanel-DMjHG8FL.js",
     "name": "SchedulePanel",
     "src": "SchedulePanel.vue",
     "isDynamicEntry": true,
@@ -113,19 +113,19 @@
     ],
     "dynamicImports": [
       "../../node_modules/write-excel-file/browser/index.js",
-      "_jspdf.es.min-DEz75Sqy.js"
+      "_jspdf.es.min-CufpzMES.js"
     ]
   },
-  "_browser-IozYiGal.js": {
-    "file": "assets/browser-IozYiGal.js",
+  "_browser-DtWL3YJJ.js": {
+    "file": "assets/browser-DtWL3YJJ.js",
     "name": "browser",
     "isDynamicEntry": true,
     "imports": [
       "index.html"
     ]
   },
-  "_jspdf.es.min-DEz75Sqy.js": {
-    "file": "assets/jspdf.es.min-DEz75Sqy.js",
+  "_jspdf.es.min-CufpzMES.js": {
+    "file": "assets/jspdf.es.min-CufpzMES.js",
     "name": "jspdf.es.min",
     "isDynamicEntry": true,
     "imports": [
@@ -138,7 +138,7 @@
     ]
   },
   "index.html": {
-    "file": "assets/index-B9Zz93da.js",
+    "file": "assets/index-BhTOqD_S.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
