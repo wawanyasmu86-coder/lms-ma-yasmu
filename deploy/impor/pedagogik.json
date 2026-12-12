@@ -1,0 +1,284 @@
+{
+ "code": "PED-201",
+ "name": "Pedagogik",
+ "weeks": [
+  {
+   "week": 1,
+   "title": "Konsep Dasar, Hakikat, dan Rasionalitas Pedagogik",
+   "topik": [
+    "Etimologi Pedagogi (paedos & agagos) dan sejarah perkembangannya.",
+    "Pengertian Pedagogik menurut para ahli (Langeveld, Hoogveld, John Dewey, Ki Hajar Dewantara).",
+    "Pembagian cabang ilmu mendidik: Pedagogik Teoritis (Sistematis & Historis) dan Pedagogik Praktis.",
+    "Perbedaan Pedagogik (anak/remaja), Andragogik (dewasa), dan Heutagogik (self-determined learning)."
+   ],
+   "sub_cpmk": "Mahasiswa mampu menguraikan definisi etimologis, rasionalitas, serta perbedaan substantif antara pedagogik, pedagogi, andragogik, dan heutagogik.",
+   "metode": "Ceramah Interaktif, Diskusi Kelompok (Buzz Group), Analisis Studi Kasus.",
+   "pengalaman": "Mahasiswa membaca literatur dasar, mendiskusikan fenomena pergaulan mendidik versus non-mendidik, dan menyusun matriks komparasi pedagogik, andragogik, dan heutagogik.",
+   "penilaian": "Ketepatan penjelasan konsep, kelengkapan perbandingan, partisipasi aktif dalam diskusi. (Teknik: Non-tes / Rubrik Diskusi)."
+  },
+  {
+   "week": 2,
+   "title": "Landasan Filsafat dan Ilmu Pendidikan",
+   "topik": [
+    "Hakikat Ontologi Pendidikan (eksistensi manusia sebagai objek kaji).",
+    "Epistemologi Pendidikan (metode ilmiah kualitatif/kuantitatif dalam penelitian kependidikan).",
+    "Aksiologi Pendidikan (nilai moral, etika, dan estetika).",
+    "Landasan Yuridis Pendidikan Nasional (UUD 1945, UU Sisdiknas No. 20/2003, UU Guru & Dosen No. 14/2005).",
+    "Semboyan Tut Wuri Handayani sebagai asas historis-filosofis pendidikan Indonesia."
+   ],
+   "sub_cpmk": "Mahasiswa mampu menganalisis landasan ontologis, epistemologis, aksiologis, yuridis, dan sosiologis dalam praktik pendidikan.",
+   "metode": "Small Group Discussion , Presentasi Kelompok, Refleksi Filosofis.",
+   "pengalaman": "Mahasiswa mengkaji dokumen regulasi pendidikan dan menghubungkan prinsip-prinsip filosofis dengan isu-isu pendidikan kontemporer.",
+   "penilaian": "Kedalaman analisis filosofis dan argumentasi yuridis. (Teknik: Makalah Kelompok & Presentasi)."
+  },
+  {
+   "week": 3,
+   "title": "Empat Kompetensi Guru dan Aspek Kompetensi Pedagogik",
+   "topik": [
+    "Empat Kompetensi Standar Pendidik (Pedagogik, Kepribadian, Sosial, Profesional).",
+    "Tujuh Aspek Utama Kompetensi Pedagogik:",
+    "Memahami karakteristik peserta didik.",
+    "Menguasai teori belajar dan prinsip pembelajaran mendidik.",
+    "Mengembangkan kurikulum/silabus.",
+    "Menyediakan kegiatan pembelajaran yang mendidik.",
+    "Mengembangkan potensi peserta didik.",
+    "Berkomunikasi secara efektif dan santun.",
+    "Melaksanakan evaluasi dan penilaian hasil belajar.",
+    "Peran dan fungsi pendidik (Pendidik, Pengajar, Fasilitator, Evaluator, Pembimbing, Pengelola Kelas)."
+   ],
+   "sub_cpmk": "Mahasiswa mampu menguraikan aspek-aspek utama kompetensi pedagogik serta hubungannya dengan kompetensi kepribadian, sosial, dan profesional.",
+   "metode": "Contextual Teaching and Learning (CTL) , Self-Assessment Analysis , Studi Kasus Video Pembelajaran.",
+   "pengalaman": "Mahasiswa menganalisis tayangan praktik mengajar dosen/guru di kelas dan mengidentifikasi profil kompetensi pedagogik yang ditunjukkan.",
+   "penilaian": "Ketepatan inventarisasi aspek kompetensi pedagogik. (Teknik: Lembar Observasi Praktik Pendidik)."
+  },
+  {
+   "week": 4,
+   "title": "Karakteristik Peserta Didik dan Pembelajaran Berdiferensiasi",
+   "topik": [
+    "Aspek perkembangan peserta didik: Perkembangan kognitif (Piaget: pra-operasional, operasional konkret, operasional formal), afektif, emosional, dan sosial.",
+    "Gaya belajar peserta didik (Visual, Auditory, Kinesthetic / VAK) dan teknik asesmen awal (angket gaya belajar).",
+    "Kemampuan awal (entry behavior) dan motivasi belajar.",
+    "Prinsip Pembelajaran Berdiferensiasi (Differentiated Instruction): Diferensiasi konten, proses, dan produk."
+   ],
+   "sub_cpmk": "Mahasiswa mampu menganalisis keragaman karakteristik peserta didik dan merancang strategi pembelajaran berdiferensiasi (differentiated instruction).",
+   "metode": "Simulasi Asesmen Diagnostik, Gallery Walk , Latihan Penyusunan Profil Kelas.",
+   "pengalaman": "Mahasiswa menyusun instrumen non-tes untuk memetakan gaya belajar dan entry behavior peserta didik simulasi.",
+   "penilaian": "Kualitas penyusunan profil kelas dan rancangan diferensiasi. (Teknik: Rubrik Portofolio Instrumen Diagnostik)."
+  },
+  {
+   "week": 5,
+   "title": "Teori Belajar Behavioristik dan Implikasinya dalam Pembelajaran",
+   "topik": [
+    "Konsep dasar Stimulus-Respon (S-R Connection).",
+    "Tokoh dan Teori: Thorndike (Law of Effect, Law of Readiness, Law of Exercise), Pavlov (Classical Conditioning), Skinner (Operant Conditioning & Reinforcement).",
+    "Konsep Penguatan (Positive & Negative Reinforcement), Hukuman (Punishment), dan Shaping .",
+    "Implikasi dalam kelas: Pembiasaan, latihan berulang (drill), teaching machine , modul terprogram, dan penguatan berbasis umpan balik cepat."
+   ],
+   "sub_cpmk": "Mahasiswa mampu menguraikan prinsip teori belajar Behavioristik dan mengevaluasi penerapannya dalam pembentukan perilaku siswa.",
+   "metode": "Ceramah Interaktif, Debat Terstruktur (Kelebihan vs Keterbatasan Behaviorisme).",
+   "pengalaman": "Mahasiswa merancang skenario pengkondisian perilaku positif siswa di kelas berbasis teori Skinner dan Thorndike.",
+   "penilaian": "Ketepatan analisis kasus pengkondisian perilaku. (Teknik: Tes Formatif Mampu Jawab / Evaluasi Kritis)."
+  },
+  {
+   "week": 6,
+   "title": "Teori Belajar Kognitivistik dan Konstruktivistik",
+   "topik": [
+    "Teori Kognitivisme : Jean Piaget (Asimilasi, Akomodasi, Ekuilibrasi), Jerome Bruner (Tahap Enaktif, Ikonik, Simbolik; Discovery Learning), David Ausubel (Meaningful Learning & Advance Organizer).",
+    "Teori Konstruktivisme :",
+    "Konstruktivisme Individu (Piaget): Konstruksi pengetahuan mandiri.",
+    "Konstruktivisme Sosial (Vygotsky): Zone of Proximal Development (ZPD) , Scaffolding , dan Mediasi Semiotik.",
+    "Implikasi dalam kelas: Pembelajaran berbasis penemuan, eksplorasi benda konkret, bimbingan teman sebaya (peer tutoring)."
+   ],
+   "sub_cpmk": "Mahasiswa mampu membandingkan teori Kognitivisme dan Konstruktivisme serta mengaplikasikannya dalam perancangan skenario pembelajaran aktif.",
+   "metode": "Cooperative Learning (Jigsaw) , Penyusunan Mind Map Teori Belajar.",
+   "pengalaman": "Mahasiswa berdiskusi dalam kelompok Jigsaw untuk membedakan tahapan Bruner, Piaget, dan Vygotsky, lalu membuat peta konsep terpadu.",
+   "penilaian": "Kejelasan sintesis perbandingan antar-teori kognitif dan konstruktivis. (Teknik: penilaian Mind Map Kelompok)."
+  },
+  {
+   "week": 7,
+   "title": "Teori Belajar Humanistik dan Pembelajaran Abad 21",
+   "topik": [
+    "Konsep Teori Humanistik: Abraham Maslow (Hirarki Kebutuhan Manusia & Aktualisasi Diri), Carl Rogers (Student-Centered Learning & Experiential Learning).",
+    "Pendidik sebagai fasilitator yang empati, demokratis, dan menghargai keunikan siswa.",
+    "Integrasi Keterampilan Abad 21 (4C: Critical Thinking, Creativity, Collaboration, Communication).",
+    "Pembelajaran Sosial-Emosional (Social and Emotional Learning / SEL)."
+   ],
+   "sub_cpmk": "Mahasiswa mampu menganalisis prinsip Humanisme dalam pendidikan serta dampaknya terhadap pengembangan potensi diri dan karakter siswa.",
+   "metode": "Role-Playing Interaksi Pendidik-Siswa, Diskusi Reflektif.",
+   "pengalaman": "Mahasiswa mensimulasikan sesi konseling/dialog fasilitatif antara guru dan siswa untuk menyelesaikan konflik belajar.",
+   "penilaian": "Penghayatan peran fasilitator berpendekatan humanistik. (Teknik: Rubrik Performa Role-Play)."
+  },
+  {
+   "week": 8,
+   "title": "Ujian Tengah Semester (UTS)",
+   "topik": [],
+   "sub_cpmk": "Evaluasi komprehensif penguasaan CPMK-1, CPMK-2, dan CPMK-3 (Pekan 1 - Pekan 7).",
+   "asesmen": "Ujian Tertulis Analisis Kasus / Tes Esai Terstruktur (Mengintegrasikan teori landasan, karakteristik siswa, dan teori belajar)."
+  },
+  {
+   "week": 9,
+   "title": "Hierarki Pendekatan, Strategi, Metode, Teknik, Taktik, dan Model Pembelajaran",
+   "topik": [
+    "Definisi dan taksonomi hirarkis:",
+    "Pendekatan (Approach) : Cara pandang filosofis (Teacher-Centered vs Student-Centered).",
+    "Strategi (Strategy) : Rencana sistematis jangka panjang (Exposition-Discovery , Group-Individual).",
+    "Metode (Method) : Prosedur praktis (Ceramah, Diskusi, Eksperimen, Demonstrasi).",
+    "Teknik (Technique) : Cara spesifik operasional di kelas (Role-play , Gallery Walk , Brainstorming).",
+    "Taktik (Tactic) : Gaya individual pendidik (humor, ilustrasi, media).",
+    "Model (Model) : Kerangka utuh bermerek/bersintaks (PBL, PjBL, Inquiry)."
+   ],
+   "sub_cpmk": "Mahasiswa mampu mendiferensiasikan hierarki konseptual dari pendekatan hingga model pembelajaran tanpa tertukar.",
+   "metode": "Direct Instruction & Matriks Perbandingan Interaktif.",
+   "pengalaman": "Mahasiswa menganalisis sebuah RPP dan mengklasifikasikan mana komponen pendekatan, strategi, metode, teknik, dan modelnya.",
+   "penilaian": "Ketepatan pengklasifikasian hierarki pembelajaran. (Teknik: Lembar Kerja Matriks Pembelajaran)."
+  },
+  {
+   "week": 10,
+   "title": "Model Pembelajaran Berpusat pada Siswa (Problem-Based & Project-Based Learning)",
+   "topik": [
+    "Problem-Based Learning (PBL) :",
+    "Hakikat masalah autentik dan tertutup vs terbuka.",
+    "Sintaks PBL: Orientasi masalah -> Mengorganisasi siswa -> Penyelidikan mandiri/kelompok -> Mengembangkan & menyajikan hasil -> Menganalisis & mengevaluasi proses.",
+    "Project-Based Learning (PjBL) :",
+    "Sintaks PjBL: Pertanyaan mendasar -> Desain perencanaan proyek -> Menyusun jadwal -> Memonitor kemajuan -> Menguji hasil -> Evaluasi pengalaman.",
+    "Penerapan teknik bertanya HOTS (Why, How, What if)."
+   ],
+   "sub_cpmk": "Mahasiswa mampu merancang sintaks model Problem-Based Learning (PBL) dan Project-Based Learning (PjBL) untuk mengembangkan Higher Order Thinking Skills (HOTS) .",
+   "metode": "Problem-Based Learning (PBL) Workshop, Kerja Kelompok.",
+   "pengalaman": "Mahasiswa memecahkan studi kasus nyata permasalahan pembelajaran di sekolah menggunakan sintaks PBL.",
+   "penilaian": "Kelengkapan penyusunan sintaks dan kedalaman analisis solusi. (Teknik: Rubrik Laporan PBL)."
+  },
+  {
+   "week": 11,
+   "title": "Strategi Pembelajaran Kooperatif dan Pembelajaran Kreatif-Produktif",
+   "topik": [
+    "Strategi Pembelajaran Kooperatif (SPK) :",
+    "Prinsip saling ketergantungan positif (positive interdependence), akuntabilitas individu, interaksi tatap muka, dan keterampilan sosial.",
+    "Tipe Kooperatif: STAD, Jigsaw, Think-Pair-Share , Group Investigation.",
+    "Strategi Pembelajaran Kreatif-Produktif :",
+    "Tahapan: Orientasi -> Eksplorasi -> Interpretasi -> Rekreasi (produk baru) -> Evaluasi."
+   ],
+   "sub_cpmk": "Mahasiswa mampu menyusun rancangan strategi pembelajaran kooperatif dan kreatif-produktif yang mendorong partisipasi aktif dan kerja sama siswa.",
+   "metode": "Simulated Cooperative Class , Praktik Berkelompok.",
+   "pengalaman": "Mahasiswa mensimulasikan teknik Jigsaw dan Think-Pair-Share dalam kelompok kecil.",
+   "penilaian": "Kemampuan memfasilitasi kerja sama kelompok. (Teknik: Observasi Kinerja Simulasi)."
+  },
+  {
+   "week": 12,
+   "title": "Perencanaan Pembelajaran dan Penyusunan Desain Instruksional",
+   "topik": [
+    "Hakikat Perencanaan Pembelajaran: Analisis kebutuhan, perumusan tujuan operasional (ABCD: Audience, Behavior, Condition, Degree).",
+    "Model Perencanaan Sistemik dan Prosedur Pengembangan Sistem Instruksional (PPSI).",
+    "Komponen Utama RPP / Modul Ajar Kurikulum Merdeka (Tujuan Pembelajaran, Pemahaman Bermakna, Pertanyaan Pemantik, Kegiatan Pembelajaran Awal-Inti-Penutup, Asesmen, Lembar Kerja Peserta Didik / LKPD).",
+    "Prinsip efektivitas dan efisiensi alokasi waktu dan sumber belajar."
+   ],
+   "sub_cpmk": "Mahasiswa mampu merancang dokumen perencanaan pembelajaran (RPP / Modul Ajar) yang efektif, terstruktur, dan rasional.",
+   "metode": "Project-Based Learning (PjBL) Workshop Penyusunan RPP.",
+   "pengalaman": "Mahasiswa secara mandiri merancang satu set RPP / Modul Ajar lengkap untuk satu sub-pokok bahasan.",
+   "penilaian": "Kesesuaian RPP dengan prinsip perancangan sistemik dan keterukuran tujuan. (Teknik: Penilaian Produk RPP)."
+  },
+  {
+   "week": 13,
+   "title": "Manajemen Kelas dan Lingkungan Belajar yang Kondusif",
+   "topik": [
+    "Peran Pendidik sebagai Manager Kelas (Classroom Manager): Merencanakan, mengorganisasikan, memimpin, dan mengawasi iklim belajar.",
+    "Pengaturan lingkungan fisik (penataan bangku, pencahayaan, ventilasi) dan sosial-psikologis kelas.",
+    "Strategi Komunikasi Pembelajaran: Penggunaan emosi positif (libido), komunikasi verbal-nonverbal, serta pemberian penguatan (feedback) spesifik dan membangun.",
+    "Pencegahan dan penanganan hambatan disiplin kelas secara humanis."
+   ],
+   "sub_cpmk": "Mahasiswa mampu menguraikan fungsi manajemen kelas dan merancang strategi komunikasi edukatif yang efektif dan interaktif.",
+   "metode": "Case Study Analysis, Diskusi Panel.",
+   "pengalaman": "Mahasiswa menganalisis skenario gangguan kelas (siswa pasif, gaduh, kurang fokus) dan merumuskan solusi manajemen kelas yang kondusif.",
+   "penilaian": "Ketepatan diagnosis dan kepraktisan solusi manajemen kelas. (Teknik: Studi Kasus Lisan / Penilaian Diskusi)."
+  },
+  {
+   "week": 14,
+   "title": "Evaluasi dan Asesmen Pembelajaran Autentik",
+   "topik": [
+    "Hakikat Evaluasi Pengajaran: Mengukur ketercapaian domain kognitif, afektif, dan psikomotorik.",
+    "Jenis-jenis Evaluasi: Asesmen Diagnostik (awal), Asesmen Formatif (proses/perbaikan), Asesmen Sumatif (akhir/kelulusan).",
+    "Teknik Penilaian: Tes Objektif/Esai, Penilaian Kinerja (Performance Test), Penilaian Produk, Penilaian Sikap (Skala Likert/Observasi), dan Portofolio.",
+    "Prinsip Evaluasi Autentik (Authentic Assessment) dan Umpan Balik (Feedback) Berkelanjutan."
+   ],
+   "sub_cpmk": "Mahasiswa mampu merancang instrumen evaluasi pembelajaran (diagnostik, formatif, sumatif) berbasis kisi-kisi dan penilaian autentik.",
+   "metode": "Workshop Penyusunan Kisi-kisi dan Soal Tes/Non-tes.",
+   "pengalaman": "Mahasiswa menyusun instrumen tes objektif HOTS beserta rubrik penilaian kinerja/produk.",
+   "penilaian": "Validitas kisi-kisi dan kelengkapan rubrik penilaian. (Teknik: Penilaian Produk Instrumen Evaluasi)."
+  },
+  {
+   "week": 15,
+   "title": "Inovasi Pedagogik, Integrasi EdTech, dan Tantangan Abad 21",
+   "topik": [
+    "Tren Pedagogi Modern: Flipped Classroom , Gamifikasi Pembelajaran, Design Thinking , Pembelajaran Berbasis Tempat (Place-Based Education).",
+    "Integrasi Teknologi Pendidikan (EdTech): Pemanfaatan LMS (EdLink, Google Classroom), platform kuis interaktif (Quizizz, Kahoot), dan media presentasi interaktif.",
+    "Tantangan Pedagogik Abad 21: Heterogenitas peserta didik, resistensi perubahan, keterbatasan sumber daya, dan reformasi evaluasi dari hafalan ke penalaran mendalam."
+   ],
+   "sub_cpmk": "Mahasiswa mampu mengidentifikasi tren baru pedagogik (new pedagogies) serta mengintegrasikan media digital dalam proses pembelajaran.",
+   "metode": "Tech-Demonstration , Simulation Flipped Classroom .",
+   "pengalaman": "Mahasiswa mensimulasikan rancangan Flipped Classroom dengan membuat video singkat/kuis interaktif berbasis LMS.",
+   "penilaian": "Kreativitas integrasi teknologi dan kesesuaian dengan materi. (Teknik: Penilaian Media & Demostrasi)."
+  },
+  {
+   "week": 16,
+   "title": "Ujian Akhir Semester (UAS)",
+   "topik": [],
+   "sub_cpmk": "Evaluasi komprehensif penguasaan CPMK-4, CPMK-5, dan CPMK-6 (Pekan 9 - Pekan 15).",
+   "asesmen": "Gelar Karya / Presentasi Proyek Perangkat Pembelajaran Terpadu (RPP, Media, Instrumen Asesmen) dan Simulasi Mengajar (Microteaching Singkat)."
+  }
+ ],
+ "description": "Mata kuliah Pedagogik (2 SKS) merupakan mata kuliah keahlian dasar kependidikan yang dirancang secara holistik untuk memberikan pemahaman teoretis, filosofis, empiris, dan praktis mengenai ilmu mendidik. Kurikulum mata kuliah ini membekali mahasiswa calon pendidik dengan penguasaan ontologis, epistemologis, dan aksiologis ilmu pendidikan, pemahaman mendalam tentang karakteristik dan perkembangan peserta didik, eksplorasi teori-teori belajar klasik hingga kontemporer, perancangan kurikulum dan silabus, pemilihan pendekatan, strategi, metode, serta teknik pembelajaran yang inovatif, manajemen kelas yang kondusif, hingga penyusunan asesmen pembelajaran yang autentik.\n\nMelalui pembelajaran berpusat pada mahasiswa (student-centered learning), mata kuliah ini mengintegrasikan kajian teoretis dengan pemecahan masalah nyata (problem-based learning) dan perancangan proyek pedagogis (project-based learning), sehingga mahasiswa siap menjadi pendidik profesional yang memesona, adaptif terhadap perkembangan teknologi abad ke-21, serta menjunjung tinggi etika profesi dan nilai-nilai kemanusiaan.",
+ "cpl": [
+  "Sikap (S) : Menunjukkan integritas, etika profesi keguruan, tanggung jawab moral, serta sikap menghargai keberagaman karakteristik peserta didik sesuai dengan nilai-nilai kemanusiaan.",
+  "Pengetahuan (P) : Menguasai konsep teoretis ilmu pendidikan (pedagogik), landasan filosofis, sosiologis, psikologis, dan yuridis pendidikan, serta kerangka konseptual pendekatan, strategi, metode, dan teknik pembelajaran.",
+  "Keterampilan Umum (KU) : Mampu menerapkan pemikiran logis, kritis, sistematis, dan inovatif dalam konteks pengembangan atau implementasi ilmu pengetahuan dan teknologi di bidang kependidikan.",
+  "Keterampilan Khusus (KK) : Mampu merancang, melaksanakan, mengelola, dan mengevaluasi proses pembelajaran yang mendidik, aktif, kreatif, dan efektif berbasis karakteristik peserta didik serta memanfaatkan teknologi informasi dan komunikasi."
+ ],
+ "cpmk": [
+  "CPMK-1 : Memahami hakikat, landasan filosofis (ontologi, epistemologi, aksiologi), yuridis, psikologis, dan sosiologis ilmu pedagogik.",
+  "CPMK-2 : Menganalisis ragam karakteristik, gaya belajar, entry behavior , dan tahapan perkembangan kognitif, emosional, serta sosial peserta didik.",
+  "CPMK-3 : Mengorelasikan teori-teori belajar (behavioristik, kognitivistik, konstruktivistik, humanistik) dalam merancang pengalaman belajar yang bermakna.",
+  "CPMK-4 : Membedakan dan mengaplikasikan hierarki pendekatan, strategi, metode, teknik, taktik, dan model pembelajaran secara tepat sesuai konteks kelas.",
+  "CPMK-5 : Menyusun perangkat perencanaan pembelajaran (RPP/Modul Ajar, Silabus) dan asesmen autentik (diagnostik, formatif, sumatif).",
+  "CPMK-6 : Mengembangkan inovasi pedagogik berbasis teknologi digital dan keterampilan abad 21 (4C: Critical Thinking, Creativity, Collaboration, Communication)."
+ ],
+ "landasan": [
+  "Dimensi Ontologis : Pedagogik mempelajari hakikat keberadaan pendidikan sebagai gejala manusiawi yang normatif dan bernilai. Pendidikan dipahami bukan sekadar transfer pengetahuan (knowledge transfer), melainkan upaya sistematis memanusiakan manusia (humanisasi) untuk mencapai kedewasaan mandiri dan tanggung jawab sosial.",
+  "Dimensi Epistemologis : Pedagogik mengkaji cara memperoleh dan menguji kebenaran pengetahuan kependidikan melalui beragam metode ilmiah (deskriptif-fenomenologis, hermeneutik, eksplanatori, dan analisis kritis). Pengetahuan pedagogis dibangun secara berkesinambungan antara teori kependidikan dan praktik persekolahan.",
+  "Dimensi Aksiologis : Pedagogik mengevaluasi nilai-nilai etis dan estetis yang melandasi tujuan pendidikan. Pembelajaran diarahkan untuk membentuk kepribadian berakhlak mulia, beriman, cakap, kreatif, mandiri, dan bertanggung jawab sebagaimana diamanatkan dalam Undang-Undang Sistem Pendidikan Nasional."
+ ],
+ "penilaian": [
+  "Komponen Penilaian,Bobot Presentase,Deskripsi Tugas / Evaluasi",
+  "Kehadiran & Partisipasi Aktif,10%,Kehadiran tatap muka (min. 80%) dan keaktifan berdiskusi di kelas.",
+  "Tugas Terstruktur,20%,\"Pembuatan Mind Map Teori Belajar, Matriks Hirarki Pembelajaran, dan Instrumen Asesmen.\"",
+  "Ujian Tengah Semester (UTS),30%,Ujian tertulis esai studi kasus integrasi landasan pedagogik dan teori belajar (Pekan 8).",
+  "Ujian Akhir Semester (UAS),40%,Proyek Mandiri Perangkat Pembelajaran (RPP/Modul Ajar lengkap) & Microteaching (Pekan 16).",
+  "Total,100%,",
+  "Standar Penilaian Akademik",
+  "A (85 - 100) : Lulus dengan Prestasi Istimewa (Sangat Menguasai)",
+  "B+ (77 - 84) : Lulus dengan Prestasi Sangat Baik",
+  "B (70 - 76) : Lulus dengan Prestasi Baik (Menguasai)",
+  "C+ (63 - 69) : Lulus dengan Prestasi Cukup Baik",
+  "C (55 - 62) : Lulus dengan Prestasi Cukup",
+  "D (45 - 54) : Tidak Lulus (Kurang)",
+  "E (< 45) : Tidak Lulus (Sangat Kurang)"
+ ],
+ "literatur": [
+  "Alanur, S. N., dkk. (2026) . Pendekatan, Strategi, dan Metode Pembelajaran . Penerbit Tahta Media.",
+  "Afriani, A. P., dkk. (2025) . Penerapan Teori Belajar Kolaboratif Luring dalam Pembelajaran Kelompok . DIAJAR: Jurnal Pendidikan dan Pembelajaran, 4(2).",
+  "Khandelwal, P. (2025) . Difference Between Teaching Strategies, Methods, Techniques and Maxims . Department of Education, Durga Mahavidyalaya, Raipur.",
+  "Manshurin, B. D. N., Carsiwan, dkk. (2026) . Pedagogi Sebagai Pilar Utama Dunia Pendidikan . Jurnal Edu Research (IICLS), 7(1), 3971-3980.",
+  "Munawaroh, I. (2019) . Modul 1: Konsep Dasar Ilmu Pendidikan . Modul PPG Dalam Jabatan, Kementerian Pendidikan dan Kebudayaan.",
+  "Ramdhana, M. A., & Torro, S. (2026) . Strategi Perencanaan Pembelajaran yang Efektif dalam Meningkatkan Kualitas Proses Belajar Mengajar . Jurnal Penelitian Ilmiah Multidisiplin, 10(7), 421-430.",
+  "Rahmah, P. A., Muti'ah, R., Arsyi, I. A., & Ramadhani, M. (2025) . Konsep Dasar Pedagogik: Kajian Teoretis Dan Implikasinya Dalam Praktik Pendidikan . Jurnal Pendidikan Bahasa Inggris, Universitas Pahlawan Tuanku Tambusai.",
+  "SEVIMA. (2022) . Apa Itu Pedagogik? Pengertian, Kompetensi, Tujuan, Aspek, Manfaat & Fungsi . Platform Digital SEVIMA.",
+  "SMK Negeri 2 Kotabumi. (2025) . Perbedaan Pendekatan, Strategi, Metode, Teknik, dan Model Pembelajaran: Panduan Lengkap untuk Guru dan Dosen . Artikel Edukasi SMKN 2 Kotabumi.",
+  "STKIP Subang. (2024) . Studi Pedagogik sebagai Ilmu Pengetahuan: Analisis Ontologi, Epistemologi, dan Aksiologi . Jurnal STKIP Subang, 10(2), 2614-722X.",
+  "Syafaruddin. (2017) . Manajemen dan Strategi Pembelajaran . Perdana Publishing.",
+  "Tim Binamadani. (2024) . Memahami Konsep Pendekatan, Metode, dan Teknik Pengajaran . Institut Binamadani Indonesia.",
+  "Tim Kejarcita. (2026) . 10 Strategi Pembelajaran Efektif untuk Meningkatkan Pemahaman Siswa di Kelas . Kejarpena Kejarcita.",
+  "Tim LMS-SPADA. (2023) . Pengertian Pendekatan, Strategi, Metode, Teknik, Taktik, dan Model Pembelajaran . SPADA Indonesia, Kemdikbudristek.",
+  "UIN SMH Banten. (2020) . Dasar-Dasar Ilmu Pendidikan . Institutional Repository UIN Sultan Maulana Hasanuddin Banten.",
+  "Universitas Negeri Yogyakarta (UNY). (2023) . Pedagogi, Prospek dan Tantangannya . Berita Akademik Pascasarjana UNY.",
+  "Wikipedia Bahasa Indonesia. (2024) . Pedagogi - Ensiklopedia Bebas ."
+ ]
+}

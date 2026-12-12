@@ -1,0 +1,161 @@
+{
+  "../../node_modules/canvg/lib/index.es.js": {
+    "file": "assets/index.es-974zD63V.js",
+    "name": "index.es",
+    "src": "../../node_modules/canvg/lib/index.es.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_jspdf.es.min-DEz75Sqy.js"
+    ]
+  },
+  "../../node_modules/dompurify/dist/purify.es.mjs": {
+    "file": "assets/purify.es-18JuyMri.js",
+    "name": "purify.es",
+    "src": "../../node_modules/dompurify/dist/purify.es.mjs",
+    "isDynamicEntry": true
+  },
+  "../../node_modules/html2canvas/dist/html2canvas.esm.js": {
+    "file": "assets/html2canvas.esm-DXEQVQnt.js",
+    "name": "html2canvas.esm",
+    "src": "../../node_modules/html2canvas/dist/html2canvas.esm.js",
+    "isDynamicEntry": true
+  },
+  "../../node_modules/write-excel-file/browser/index.js": {
+    "file": "assets/browser-Da71T2J3.js",
+    "name": "browser",
+    "src": "../../node_modules/write-excel-file/browser/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  },
+  "../src/assets/logo-ma.png": {
+    "file": "assets/logo-ma-wINwl1Tb.png",
+    "src": "../src/assets/logo-ma.png"
+  },
+  "ChatPanel.vue": {
+    "file": "assets/ChatPanel-O3m_yVX0.js",
+    "name": "ChatPanel",
+    "src": "ChatPanel.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  },
+  "CoursePanel.vue": {
+    "file": "assets/CoursePanel-CWdTuY_G.js",
+    "name": "CoursePanel",
+    "src": "CoursePanel.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ],
+    "css": [
+      "assets/CoursePanel-CWUghDUX.css"
+    ]
+  },
+  "Curriculum.vue": {
+    "file": "assets/Curriculum-D3gzIbSX.js",
+    "name": "Curriculum",
+    "src": "Curriculum.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  },
+  "CurriculumMaster.vue": {
+    "file": "assets/CurriculumMaster-BWtPmK2x.js",
+    "name": "CurriculumMaster",
+    "src": "CurriculumMaster.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ],
+    "dynamicImports": [
+      "../../node_modules/write-excel-file/browser/index.js"
+    ]
+  },
+  "PerangkatAjar.vue": {
+    "file": "assets/PerangkatAjar-Bp7eMMwE.js",
+    "name": "PerangkatAjar",
+    "src": "PerangkatAjar.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ],
+    "dynamicImports": [
+      "CurriculumMaster.vue",
+      "Curriculum.vue",
+      "_jspdf.es.min-DEz75Sqy.js"
+    ]
+  },
+  "ProgressReportsPanel.vue": {
+    "file": "assets/ProgressReportsPanel-CVkigZ1J.js",
+    "name": "ProgressReportsPanel",
+    "src": "ProgressReportsPanel.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ],
+    "dynamicImports": [
+      "_jspdf.es.min-DEz75Sqy.js",
+      "_browser-IozYiGal.js"
+    ]
+  },
+  "SchedulePanel.vue": {
+    "file": "assets/SchedulePanel-BSwq8GvB.js",
+    "name": "SchedulePanel",
+    "src": "SchedulePanel.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ],
+    "dynamicImports": [
+      "../../node_modules/write-excel-file/browser/index.js",
+      "_jspdf.es.min-DEz75Sqy.js"
+    ]
+  },
+  "_browser-IozYiGal.js": {
+    "file": "assets/browser-IozYiGal.js",
+    "name": "browser",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_jspdf.es.min-DEz75Sqy.js": {
+    "file": "assets/jspdf.es.min-DEz75Sqy.js",
+    "name": "jspdf.es.min",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ],
+    "dynamicImports": [
+      "../../node_modules/html2canvas/dist/html2canvas.esm.js",
+      "../../node_modules/dompurify/dist/purify.es.mjs",
+      "../../node_modules/canvg/lib/index.es.js"
+    ]
+  },
+  "index.html": {
+    "file": "assets/index-B9Zz93da.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "dynamicImports": [
+      "Curriculum.vue",
+      "PerangkatAjar.vue",
+      "ChatPanel.vue",
+      "SchedulePanel.vue",
+      "ProgressReportsPanel.vue",
+      "CoursePanel.vue",
+      "../../node_modules/write-excel-file/browser/index.js"
+    ],
+    "css": [
+      "assets/index-C0P6tz4w.css"
+    ],
+    "assets": [
+      "assets/logo-ma-wINwl1Tb.png"
+    ]
+  }
+}
