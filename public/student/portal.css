@@ -177,3 +177,4 @@ main.student-main{padding-top:.75rem}
 .student-course-finish{margin:.5rem 0}
 .student-course-item.is-prerequisite{border:2px solid #f59e0b;background:#fffbeb}
 .student-course-item.is-locked-item{color:var(--muted);opacity:.75;cursor:not-allowed}
+.student-task-hint{margin:0;color:var(--muted);font-size:.9rem}
