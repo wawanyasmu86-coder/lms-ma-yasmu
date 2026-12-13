@@ -366,6 +366,13 @@ final class TeacherPanel
         return response()->json($score);
     }
 
+    public function submissionFile(Request $request, string $id)
+    {
+        $submission = Submission::whereIn('student_id',$this->studentsQuery($request->user())->select('id'))
+            ->whereNotNull('file_name')->findOrFail($id);
+        return \App\Services\SubmissionFiles::response($submission);
+    }
+
     private function studentsQuery(User $user)
     {
         return Student::whereIn('classroom_id',$this->classQuery($user)->select('id'));

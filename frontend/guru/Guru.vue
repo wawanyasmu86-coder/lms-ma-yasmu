@@ -755,7 +755,11 @@ function openReview(row,feedbackMode=false) {
           <p v-if="!dashboard.submissions.length">Belum ada tugas yang diterima.</p>
           <details v-for="row in dashboard.submissions" :key="row.id" class="border-b py-2">
             <summary class="cursor-pointer font-semibold">{{ studentName(row.student_id) }} · {{ row.title }} · {{ row.grade ? 'Nilai '+row.grade.value : 'Belum dinilai' }}</summary>
-            <p class="my-3 whitespace-pre-wrap">{{ row.body }}</p>
+            <p v-if="row.body" class="my-3 whitespace-pre-wrap">{{ row.body }}</p>
+            <p v-if="row.file_name || row.link_url" class="my-2 flex flex-wrap gap-3">
+              <a v-if="row.file_name" class="btn-alt" :href="`/guru/submissions/${row.id}/file`" target="_blank" rel="noopener">📄 Buka PDF: {{ row.file_name }}</a>
+              <a v-if="row.link_url && /^https?:\/\//i.test(row.link_url)" class="btn-alt" :href="row.link_url" target="_blank" rel="noopener nofollow">🔗 Buka tautan tugas</a>
+            </p>
             <form v-if="gradeForms[row.id]" class="grid gap-2" @submit.prevent="grade(row.id)">
               <label>Nilai 0–100<input v-model.number="gradeForms[row.id].value" type="number" min="0" max="100" required></label>
               <label>Catatan penilaian<textarea v-model="gradeForms[row.id].feedback"></textarea></label>
