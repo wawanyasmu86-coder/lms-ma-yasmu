@@ -214,6 +214,12 @@ function changeType(question) {
 function saveAssessment(openPublish = false) {
     run(async()=>{
         const row=assessment.value;
+        if (!String(row.title || '').trim()) {
+            const label={diagnostik:'Asesmen awal',formatif:'Formatif',sumatif:'Sumatif',remedial:'Remedial'}[row.type] || 'Asesmen';
+            row.title=`${label} · ${material.value?.title || 'Materi'}`.slice(0,255);
+        }
+        if (!questions.value.length) throw new Error('Tambahkan soal dulu (ketik manual atau Impor soal) sebelum menyimpan.');
+        row.question_count=questions.value.length;
         const body={...row,publish:false,criterion:row.type!=='remedial' && row.override?row.criterion:null,classroom_id:row.classroom_id || null,
             meeting:row.type==='formatif'?row.meeting:null,target_student_id:row.type==='remedial' ? row.target_student_id || null : null,questions:questions.value};
         const saved=await call(endpoint('assessments'+(row.id?'/'+row.id:'')),row.id?'PUT':'POST',body);
@@ -438,7 +444,7 @@ function saveMarks(row, publish = false) {
       </section>
       <section v-if="assessment" class="panel space-y-3">
         <div class="grid gap-3 sm:grid-cols-2">
-          <label>Judul<input v-model="assessment.title"></label>
+          <label>Judul<input v-model="assessment.title" placeholder="Boleh dikosongkan, terisi otomatis"></label>
           <label>Jenis<select v-model="assessment.type"><option value="formatif">Formatif</option><option value="sumatif">Sumatif</option><option value="diagnostik">Diagnosa awal</option><option value="remedial">Tes remedial</option></select></label>
           <label v-if="assessment.type==='remedial'">Siswa sasaran<select v-model="assessment.target_student_id"><option value="">Pilih siswa</option><option v-for="s in journalStudents.filter(s=>Number(s.grade)===Number(material.grade) && (!assessment.classroom_id || Number(s.classroom_id)===Number(assessment.classroom_id)))" :key="s.id" :value="s.id">{{ s.name }} · {{ s.classroom }}</option></select></label>
           <label v-if="assessment.type==='formatif'">Pertemuan ke<input v-model.number="assessment.meeting" type="number" min="1" max="500"></label>
