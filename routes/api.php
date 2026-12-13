@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 if (config('school.hosted_web')) return;
 
 Route::get('/health',[StudentApi::class,'health']);
-Route::post('/student/login',[StudentApi::class,'login'])->middleware('throttle:10,1');
+Route::post('/student/login',[StudentApi::class,'login'])->middleware(\App\Http\Middleware\LoginThrottle::class);
 Route::post('/pair',[StudentApi::class,'pair'])->middleware('throttle:15,1');
 Route::middleware('student.token')->group(function () {
     Route::post('/sync/upload',[StudentApi::class,'upload']);
