@@ -214,6 +214,12 @@ function changeType(question) {
 function saveAssessment(openPublish = false) {
     run(async()=>{
         const row=assessment.value;
+        if (!String(row.title || '').trim()) {
+            const label={diagnostik:'Asesmen awal',formatif:'Formatif',sumatif:'Sumatif',remedial:'Remedial'}[row.type] || 'Asesmen';
+            row.title=`${label} · ${material.value?.title || 'Materi'}`.slice(0,255);
+        }
+        if (!questions.value.length) throw new Error('Tambahkan soal dulu (ketik manual atau Impor soal) sebelum menyimpan.');
+        row.question_count=questions.value.length;
         const body={...row,publish:false,criterion:row.type!=='remedial' && row.override?row.criterion:null,classroom_id:row.classroom_id || null,
             meeting:row.type==='formatif'?row.meeting:null,target_student_id:row.type==='remedial' ? row.target_student_id || null : null,questions:questions.value};
         const saved=await call(endpoint('assessments'+(row.id?'/'+row.id:'')),row.id?'PUT':'POST',body);
@@ -262,7 +268,8 @@ function questionImport(event) {
     const file=event.target.files[0]; event.target.value='';
     if (!file) return;
     run(async()=>{
-        const incoming=questionRows(await importRows(file,'questions'),objectives.value);
+        const incoming=questionRows(await importRows(file,'questions'),objectives.value)
+            .map(q=>({...q,indicator_id:q.indicator_id || indicatorsFor(q.objective_id)[0]?.id || null}));
         if (incoming.length + questions.value.length > 100) throw new Error('Maksimal 100 soal.');
         questions.value.push(...incoming);
         assessment.value.question_count=questions.value.length;
@@ -437,7 +444,7 @@ function saveMarks(row, publish = false) {
       </section>
       <section v-if="assessment" class="panel space-y-3">
         <div class="grid gap-3 sm:grid-cols-2">
-          <label>Judul<input v-model="assessment.title"></label>
+          <label>Judul<input v-model="assessment.title" placeholder="Boleh dikosongkan, terisi otomatis"></label>
           <label>Jenis<select v-model="assessment.type"><option value="formatif">Formatif</option><option value="sumatif">Sumatif</option><option value="diagnostik">Diagnosa awal</option><option value="remedial">Tes remedial</option></select></label>
           <label v-if="assessment.type==='remedial'">Siswa sasaran<select v-model="assessment.target_student_id"><option value="">Pilih siswa</option><option v-for="s in journalStudents.filter(s=>Number(s.grade)===Number(material.grade) && (!assessment.classroom_id || Number(s.classroom_id)===Number(assessment.classroom_id)))" :key="s.id" :value="s.id">{{ s.name }} · {{ s.classroom }}</option></select></label>
           <label v-if="assessment.type==='formatif'">Pertemuan ke<input v-model.number="assessment.meeting" type="number" min="1" max="500"></label>
@@ -455,7 +462,7 @@ function saveMarks(row, publish = false) {
           <button class="btn-alt" :disabled="!templateObjective || (needsTemplateIndicator && !templateIndicator)" @click="questionTemplate">Unduh template {{ labelType(assessment.type) }} (CSV)</button>
           <label>Impor soal<input type="file" accept=".csv,.xlsx,.json" @change="questionImport"></label></div>
         <p v-if="needsTemplateIndicator && !templateIndicator" class="text-sm">Tambahkan IKTP pada TP terpilih untuk mengunduh template {{ labelType(assessment.type) }}.</p>
-        <p v-else class="text-sm">Ganti teks contoh dan kunci jawaban pada CSV, lalu unggah melalui Impor soal. Untuk sumatif dan remedial, gunakan satu TP per paket.</p>
+        <p v-else class="text-sm">Isi template (bisa dibuka di Excel): satu baris satu soal, pilihan di kolom pilihan_a–pilihan_e, kunci berupa huruf (A/B/C) atau Benar/Salah, lalu unggah melalui Impor soal. IKTP terisi otomatis dari TP. Untuk sumatif dan remedial, gunakan satu TP per paket.</p>
         <details v-for="(q,index) in questions" :key="index" class="space-y-2 rounded-lg border p-3">
           <summary class="cursor-pointer font-bold">{{ index+1 }}. {{ q.prompt || types[q.type] }}</summary>
           <div class="grid gap-2 sm:grid-cols-2">

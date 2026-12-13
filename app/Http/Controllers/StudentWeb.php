@@ -154,6 +154,8 @@ final class StudentWeb
                 'due_at'=>$assignment->due_at,
                 'submission_id'=>$submission?->id,
                 'body'=>$submission?->body ?? '',
+                'file_name'=>$submission?->file_name,
+                'link_url'=>$submission?->link_url,
                 'score'=>$score ? ['value'=>$score->value,'feedback'=>$score->feedback] : null,
                 'remedial'=>$score && isset($kkmByMaterial[$assignment->material_id]) && $score->value < $kkmByMaterial[$assignment->material_id],
                 'kkm'=>$kkmByMaterial[$assignment->material_id] ?? null,
@@ -217,10 +219,20 @@ final class StudentWeb
     public function submitWorksheet(Request $request, string $id)
     {
         $student = $this->student($request);
-        $input = $request->validate(['body'=>'required|string|max:20000'],[
-            'body.required'=>'Tuliskan jawaban sebelum mengirim lembar kerja.',
+        $input = $request->validate([
+            'body'=>'nullable|string|max:20000',
+            'file'=>'nullable|file|mimes:pdf|mimetypes:application/pdf|max:10240',
+            'link_url'=>'nullable|url:http,https|max:1000',
+        ],[
             'body.max'=>'Jawaban maksimal 20.000 karakter.',
+            'file.mimes'=>'Berkas tugas harus berformat PDF.',
+            'file.mimetypes'=>'Berkas tugas harus berformat PDF.',
+            'file.max'=>'Ukuran berkas PDF maksimal 10 MB.',
+            'file.uploaded'=>'Berkas gagal diunggah. Pastikan ukurannya tidak lebih dari 10 MB.',
+            'link_url.url'=>'Tautan harus diawali http:// atau https://, misalnya tautan Google Drive.',
         ]);
+        $input['body'] = trim((string) ($input['body'] ?? ''));
+        $input['link_url'] = trim((string) ($input['link_url'] ?? '')) ?: null;
 
         return DB::transaction(function () use ($request,$student,$id,$input) {
             $student = Student::with(['user','classroom.schoolYear'])->lockForUpdate()->findOrFail($student->id);
@@ -239,8 +251,14 @@ final class StudentWeb
                 $score->delete();
             }
 
+            // Sedikitnya satu bentuk jawaban: teks, PDF (baru atau yang sudah ada), atau tautan.
+            $hasFile = $request->hasFile('file') || ($submission?->file_name);
+            if ($input['body'] === '' && !$hasFile && !$input['link_url'])
+                throw ValidationException::withMessages(['body'=>'Isi jawaban, unggah PDF, atau tempel tautan tugas sebelum mengirim.']);
+
             if ($submission) {
                 $submission->body = $input['body'];
+                $submission->link_url = $input['link_url'];
                 $submission->save();
             } else {
                 $submission = Submission::create([
@@ -248,7 +266,15 @@ final class StudentWeb
                     'student_id'=>$student->id,
                     'assignment_id'=>$assignment->id,
                     'body'=>$input['body'],
+                    'link_url'=>$input['link_url'],
                 ]);
+            }
+            if ($file = $request->file('file')) {
+                // Disimpan privat (storage/app/submissions), hanya dapat dibuka pemilik dan guru kelasnya.
+                $file->storeAs('submissions', $submission->id.'.pdf', 'local');
+                $submission->file_name = mb_substr($file->getClientOriginalName(), 0, 255);
+                $submission->file_size = $file->getSize();
+                $submission->save();
             }
 
             Log::info('student.assignment.submitted',['student_id'=>$student->id,'classroom_id'=>$student->classroom_id,
@@ -258,6 +284,14 @@ final class StudentWeb
             return redirect()->to(route('student.web',['section'=>'tugas']).'#tugas')
                 ->with('success','Jawaban lembar kerja berhasil dikirim.');
         },3);
+    }
+
+    /** Siswa membuka PDF tugas miliknya sendiri. */
+    public function submissionFile(Request $request, string $id)
+    {
+        $student = $this->student($request);
+        $submission = Submission::where('student_id',$student->id)->whereNotNull('file_name')->findOrFail($id);
+        return \App\Services\SubmissionFiles::response($submission);
     }
 
     public function material(Request $request, string $id)
