@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('siswa')->controller(StudentWeb::class)->group(function () {
     Route::get('/', 'home')->name('student.web');
-    Route::post('/masuk','login')->middleware('throttle:5,5')->name('student.login');
+    Route::post('/masuk','login')->middleware(\App\Http\Middleware\LoginThrottle::class)->name('student.login');
     Route::post('/keluar','logout')->name('student.logout');
     Route::get('/foto','photo')->name('student.photo');
     Route::post('/foto','uploadPhoto')->middleware('throttle:5,5')->name('student.photo.upload');
@@ -49,7 +49,7 @@ Route::middleware(\App\Http\Middleware\LocalTeacherPanel::class)->group(function
     Route::get('/',[TeacherAuth::class,'screen'])->middleware(\App\Http\Middleware\TeacherSecurityHeaders::class);
     Route::get('/guru/login-context',[TeacherAuth::class,'loginContext']);
     Route::post('/guru/register',[TeacherAuth::class,'register'])->middleware('throttle:8,1');
-    Route::post('/guru/login',[TeacherAuth::class,'login'])->middleware('throttle:5,5');
+    Route::post('/guru/login',[TeacherAuth::class,'login'])->middleware(\App\Http\Middleware\LoginThrottle::class);
     Route::middleware(\App\Http\Middleware\TeacherAccess::class)->prefix('guru')->group(function () {
         Route::post('/logout',[TeacherAuth::class,'logout']);
         Route::put('/account/password',[TeacherAuth::class,'changePassword'])->middleware('throttle:5,5');
