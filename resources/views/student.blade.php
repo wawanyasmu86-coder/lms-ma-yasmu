@@ -12,7 +12,7 @@
     <link rel="icon" href="{{ asset('images/logo-ma.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('student/pwa-icon-192.png') }}">
     <link rel="manifest" href="{{ asset('manifest-siswa.webmanifest') }}">
-    <link rel="stylesheet" href="{{ asset('student/portal.css?v=20261213-1') }}">
+    <link rel="stylesheet" href="{{ asset('student/portal.css?v=20261213-2') }}">
     <link rel="stylesheet" href="{{ asset('arab/arab.css?v=20261211-1') }}">
     <script defer src="{{ asset('arab/arab.js?v=20261211-1') }}"></script>
     <link rel="stylesheet" href="{{ asset('student/schedule.css?v=20261115-1') }}">
@@ -228,6 +228,12 @@
                         <p>Petunjuk guru: {{ $item['instructions'] }}</p>
                         @if($item['due_at'])<p>Batas pengumpulan: {{ \Carbon\CarbonImmutable::parse($item['due_at'])->timezone('Asia/Jakarta')->format('d/m/Y H:i') }} WIB</p>@endif
                         <p>Status: {{ $item['status'] }}</p>
+                        @if($item['submission_id'] && ($item['file_name'] || $item['link_url']))
+                            <p>Terkirim:
+                                @if($item['file_name'])<a href="{{ route('student.assignment.file',$item['submission_id']) }}" target="_blank" rel="noopener">📄 {{ $item['file_name'] }}</a>@endif
+                                @if($item['link_url'])<a href="{{ $item['link_url'] }}" target="_blank" rel="noopener nofollow">🔗 Tautan tugas</a>@endif
+                            </p>
+                        @endif
                         @if($item['score'])
                             <p><strong>Nilai: {{ $item['score']['value'] }}/100</strong></p>
                             @if($item['score']['feedback'])<p>Catatan guru: {{ $item['score']['feedback'] }}</p>@endif
@@ -238,10 +244,18 @@
                         @if($item['prerequisite'] ?? null)
                             <p class="notice">🔒 Kerjakan dulu asesmen awal <a href="{{ route('student.assessment',$item['prerequisite']['id']) }}">{{ $item['prerequisite']['title'] }}</a> untuk membuka tugas ini.</p>
                         @elseif(!$item['score'] || $item['remedial'])
-                            <form class="form-grid" method="post" action="{{ route('student.assignment.submit',$item['id']) }}">
+                            <form class="form-grid" method="post" enctype="multipart/form-data" action="{{ route('student.assignment.submit',$item['id']) }}">
                                 @csrf
-                                <label>Jawaban lembar kerja
-                                    <textarea name="body" rows="6" maxlength="20000" required>{{ $item['body'] }}</textarea>
+                                <p class="student-task-hint">Kirim jawaban dengan salah satu cara berikut (boleh lebih dari satu).</p>
+                                <label>1. Tulis jawaban
+                                    <textarea name="body" rows="6" maxlength="20000">{{ $item['body'] }}</textarea>
+                                </label>
+                                <label>2. Unggah berkas PDF (maks. 10 MB)
+                                    <input type="file" name="file" accept="application/pdf,.pdf">
+                                    @if($item['file_name'])<small>Berkas saat ini: <a href="{{ route('student.assignment.file',$item['submission_id']) }}" target="_blank" rel="noopener">📄 {{ $item['file_name'] }}</a>. Unggah berkas baru untuk menggantinya.</small>@endif
+                                </label>
+                                <label>3. Tautan penyimpanan tugas (Google Drive, dsb.)
+                                    <input type="url" name="link_url" maxlength="1000" placeholder="https://drive.google.com/..." value="{{ $item['link_url'] }}">
                                 </label>
                                 <button class="button-link" type="submit">{{ $item['remedial'] ? 'Kirim perbaikan' : ($item['submission_id'] ? 'Perbarui jawaban' : 'Kirim lembar kerja') }}</button>
                             </form>

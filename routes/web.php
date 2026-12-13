@@ -14,6 +14,7 @@ Route::prefix('siswa')->controller(StudentWeb::class)->group(function () {
     Route::post('/materi/{id}/selesai','finishMaterial')->whereUuid('id')->middleware('throttle:30,1')->name('student.material.finish');
     Route::get('/materi/{id}','material')->whereUuid('id')->name('student.material');
     Route::post('/tugas/{id}','submitWorksheet')->whereUuid('id')->middleware('throttle:20,1')->name('student.assignment.submit');
+    Route::get('/tugas/berkas/{id}','submissionFile')->whereUuid('id')->name('student.assignment.file');
     Route::get('/latihan',[StudentPracticeController::class,'index'])->name('student.practice');
     Route::post('/latihan',[StudentPracticeController::class,'start'])->middleware('throttle:20,1')->name('student.practice.start');
     Route::get('/latihan/{id}',[StudentPracticeController::class,'result'])->whereUuid('id')->name('student.practice.result');
@@ -90,6 +91,7 @@ Route::middleware(\App\Http\Middleware\LocalTeacherPanel::class)->group(function
         Route::get('/chat/attachments/{id}',[DiscussionController::class,'attachment'])->whereUuid('id');
         Route::post('/reflections/{id}/reply',[TeacherPanel::class,'replyReflection'])->whereUuid('id')->middleware('throttle:20,1');
         Route::post('/grade/{id}',[TeacherPanel::class,'grade'])->whereUuid('id');
+        Route::get('/submissions/{id}/file',[TeacherPanel::class,'submissionFile'])->whereUuid('id');
         Route::get('/material-access',[MaterialAccessController::class,'index']);
         Route::post('/material-access/completion',[MaterialAccessController::class,'completion']);
         Route::post('/material-access/acceleration',[MaterialAccessController::class,'acceleration']);
