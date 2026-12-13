@@ -470,6 +470,7 @@
         <section class="card empty-state"><h2>Belum ada materi yang dibuka</h2><p>Materi akan muncul di sini setelah guru membukanya untuk kelasmu.</p></section>
     @endforelse
 @elseif($screen === 'material')
+    @if($preview ?? false)<p class="notice" role="status">👁 Pratinjau guru: begini tampilan materi ini di portal siswa. Halaman ini hanya untuk dilihat.</p>@endif
     <article class="card"><h1>{{ $material->title }}</h1><div class="text">{{ $material->body }}</div>
         @if($material->summary)<h2>Ringkasan</h2><div class="text">{{ $material->summary }}</div>@endif
         <h2 id="referensi">Tautan materi</h2>
@@ -480,7 +481,7 @@
         @endforelse
         <h2 id="berkas">Berkas materi</h2>
         @forelse($media as $file)
-            @php($fileUrl = route('student.material.media',[$material->id,$file->id]))
+            @php($fileUrl = isset($mediaUrl) ? $mediaUrl($file) : route('student.material.media',[$material->id,$file->id]))
             <div class="my-4">
                 @if(str_starts_with($file->mime,'image/'))
                     <a href="{{ $fileUrl }}" target="_blank" rel="noopener">{{ $file->name }} · Buka gambar</a>
