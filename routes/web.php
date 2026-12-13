@@ -92,6 +92,8 @@ Route::middleware(\App\Http\Middleware\LocalTeacherPanel::class)->group(function
         Route::post('/reflections/{id}/reply',[TeacherPanel::class,'replyReflection'])->whereUuid('id')->middleware('throttle:20,1');
         Route::post('/grade/{id}',[TeacherPanel::class,'grade'])->whereUuid('id');
         Route::get('/submissions/{id}/file',[TeacherPanel::class,'submissionFile'])->whereUuid('id');
+        Route::get('/pratinjau/materi/{id}',[\App\Http\Controllers\TeacherPreviewController::class,'material'])->whereUuid('id');
+        Route::get('/pratinjau/materi/{id}/berkas/{mediaId}',[\App\Http\Controllers\TeacherPreviewController::class,'media'])->whereUuid(['id','mediaId']);
         Route::get('/material-access',[MaterialAccessController::class,'index']);
         Route::post('/material-access/completion',[MaterialAccessController::class,'completion']);
         Route::post('/material-access/acceleration',[MaterialAccessController::class,'acceleration']);

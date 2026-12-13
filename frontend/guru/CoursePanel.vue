@@ -117,7 +117,7 @@ watch(() => props.initialCourseId, id => { if (id && !props.compact) openCourse(
               </header>
               <ul class="course-items">
                 <li v-if="chapter.objectives.length"><span class="course-kind">TP</span>{{ chapter.objectives.map(tp=>tp.code).join(', ') }}</li>
-                <li><span class="course-kind">Materi</span><a :href="'/siswa/materi/'+chapter.id" target="_blank" rel="noopener">Lihat seperti siswa</a><span v-if="chapter.attachments"> · {{ chapter.attachments }} lampiran</span></li>
+                <li><span class="course-kind">Materi</span><a :href="'/guru/pratinjau/materi/'+chapter.id" target="_blank" rel="noopener">Lihat seperti siswa</a><span v-if="chapter.attachments"> · {{ chapter.attachments }} lampiran</span></li>
                 <li v-for="m in chapter.meetings" :key="m.id"><span class="course-kind">Pertemuan</span>{{ dateLabel(m.date) }} {{ m.start }}–{{ m.end }}<span v-if="m.status==='cancelled'"> (batal)</span></li>
                 <li v-for="a in chapter.assignments" :key="a.id"><span class="course-kind">Tugas</span>{{ a.title }} · {{ dueLabel(a.due_at) }}<span v-if="!a.published" class="course-draft">Draf</span></li>
                 <li v-for="a in chapter.assessments" :key="a.id"><span class="course-kind">{{ typeLabel[a.type] || 'Asesmen' }}</span>{{ a.title }}<span v-if="a.all_classes"> · semua kelas</span><span v-if="!a.published" class="course-draft">Belum terbit</span></li>

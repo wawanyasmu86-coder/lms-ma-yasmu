@@ -312,15 +312,20 @@ final class StudentWeb
         $material = $this->catalog->materials($student)->findOrFail($id);
         abort_if(app(PrerequisiteGate::class)->blocks($student,$material->id),403,'Kerjakan dulu asesmen awal materi ini.');
         $media = $this->catalog->media($student)->where('material_id',$material->id)->findOrFail($mediaId);
+        Log::info('student.material.media.opened',['student_id'=>$student->id,'material_id'=>$material->id,
+            'media_id'=>$media->id,'endpoint'=>$request->path(),'status_code'=>200,'ip'=>$request->ip()]);
+        return self::mediaResponse($media);
+    }
+
+    /** Mengirim berkas materi: gambar/PDF/MP4 dibuka di browser, dokumen Office diunduh dengan nama aslinya. */
+    public static function mediaResponse(\App\Models\Media $media)
+    {
         $documents = array_flip(\App\Services\SchoolMedia::DOCUMENTS);
         $inline = ['image/png'=>'png','image/jpeg'=>'jpg','image/webp'=>'webp','application/pdf'=>'pdf','video/mp4'=>'mp4'];
         abort_unless(isset($inline[$media->mime]) || isset($documents[$media->mime]),404);
         $path = storage_path('app/media/'.$media->id);
         abort_unless(is_file($path),404,'Berkas materi tidak tersedia.');
-        Log::info('student.material.media.opened',['student_id'=>$student->id,'material_id'=>$material->id,
-            'media_id'=>$media->id,'endpoint'=>$request->path(),'status_code'=>200,'ip'=>$request->ip()]);
         if (isset($documents[$media->mime])) {
-            // Dokumen Office diunduh (bukan dibuka di browser) dengan nama aslinya.
             $name = preg_replace('/[^\pL\pN ._-]+/u','_',pathinfo($media->name,PATHINFO_FILENAME)) ?: 'materi';
             return response()->download($path,$name.'.'.$documents[$media->mime],['Content-Type'=>$media->mime,
                 'Cache-Control'=>'private, no-store','X-Content-Type-Options'=>'nosniff']);
