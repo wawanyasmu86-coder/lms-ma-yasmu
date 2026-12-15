@@ -303,7 +303,9 @@ final class StudentWeb
                 ->with('success','Kerjakan dulu asesmen awal "'.$gate['title'].'" sebelum membuka materi ini.');
         $media = $this->catalog->media($student)->where('material_id',$material->id)->orderBy('created_at')->get();
         $links = $this->catalog->links($student)->where('material_id',$material->id)->orderBy('created_at')->get();
-        return $this->page(['screen'=>'material','student'=>$student,'material'=>$material,'media'=>$media,'links'=>$links]);
+        $prerequisites = \App\Services\LearningPath::forStudent($material,$student);
+        return $this->page(['screen'=>'material','student'=>$student,'material'=>$material,'media'=>$media,'links'=>$links,
+            'prerequisites'=>$prerequisites]);
     }
 
     public function media(Request $request, string $id, string $mediaId)

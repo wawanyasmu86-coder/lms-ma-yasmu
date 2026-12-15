@@ -18,6 +18,7 @@ final class TeacherPreviewController
             'screen' => 'material', 'preview' => true, 'material' => $material,
             'media' => Media::where('material_id', $material->id)->orderBy('created_at')->get(),
             'links' => MaterialLink::where('material_id', $material->id)->orderBy('created_at')->get(),
+            'prerequisites' => \App\Services\LearningPath::forStudent($material, null),
             'mediaUrl' => fn ($file) => url('/guru/pratinjau/materi/'.$material->id.'/berkas/'.$file->id),
             'unreadCount' => 0, 'unreadSignature' => '', 'unreadChatCount' => 0,
         ])->header('Cache-Control', 'private, no-store');
