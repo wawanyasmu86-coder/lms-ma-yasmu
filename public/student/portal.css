@@ -178,3 +178,4 @@ main.student-main{padding-top:.75rem}
 .student-course-item.is-prerequisite{border:2px solid #f59e0b;background:#fffbeb}
 .student-course-item.is-locked-item{color:var(--muted);opacity:.75;cursor:not-allowed}
 .student-task-hint{margin:0;color:var(--muted);font-size:.9rem}
+.recall{margin:1rem 0 1.25rem;padding:1rem;border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:14px;background:var(--accent)}.recall h2{margin:0 0 .25rem}.recall>p{margin:0 0 .6rem;color:var(--muted);font-size:.92rem}.recall details{padding:.55rem 0;border-top:1px solid var(--line)}.recall summary{cursor:pointer;font-weight:700}.recall-tag{display:inline-block;margin-right:.35rem;border-radius:999px;padding:.05rem .55rem;font-size:.74rem;font-weight:800;vertical-align:.1em}.recall-wajib{background:var(--primary);color:var(--card)}.recall-lunak{border:1px solid var(--primary);color:var(--primary)}.recall-why{margin:.4rem 0;font-style:italic;color:var(--muted)}

@@ -471,7 +471,23 @@
     @endforelse
 @elseif($screen === 'material')
     @if($preview ?? false)<p class="notice" role="status">👁 Pratinjau guru: begini tampilan materi ini di portal siswa. Halaman ini hanya untuk dilihat.</p>@endif
-    <article class="card"><h1>{{ $material->title }}</h1><div class="text">{{ $material->body }}</div>
+    <article class="card"><h1>{{ $material->title }}</h1>
+        @if(($prerequisites ?? collect())->isNotEmpty())
+            <section class="recall" aria-labelledby="ingat-kembali">
+                <h2 id="ingat-kembali">Ingat kembali sebelum mulai</h2>
+                <p>Bab ini memakai pemahaman dari bab berikut. Baca lagi ringkasannya bila sudah lupa.</p>
+                @foreach($prerequisites as $item)
+                    <details @if($item['strength']==='wajib') open @endif>
+                        <summary><span class="recall-tag recall-{{ $item['strength'] }}">{{ $item['strength']==='wajib' ? 'Perlu dikuasai' : 'Membantu' }}</span>
+                            Kelas {{ $item['grade'] }} · Bab {{ $item['chapter'] }} · {{ $item['title'] }}</summary>
+                        @if($item['reason'])<p class="recall-why">{{ $item['reason'] }}</p>@endif
+                        @if($item['summary'])<div class="text">{{ $item['summary'] }}</div>@endif
+                        @if(($item['open'] ?? false) && !($preview ?? false))<p><a href="{{ route('student.material',$item['material_id']) }}">Buka bab ini</a></p>@endif
+                    </details>
+                @endforeach
+            </section>
+        @endif
+        <div class="text">{{ $material->body }}</div>
         @if($material->summary)<h2>Ringkasan</h2><div class="text">{{ $material->summary }}</div>@endif
         <h2 id="referensi">Tautan materi</h2>
         @forelse($links as $link)

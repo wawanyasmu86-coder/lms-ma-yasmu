@@ -49,6 +49,34 @@ function openCourse(id) {
     });
 }
 function go(screen, options = {}) { emit('navigate', screen, options); }
+
+// Prasyarat bab ("Ingat kembali" di portal siswa). Hanya pengingat, tidak mengunci bab.
+const strengthLabel = {wajib: 'Wajib', lunak: 'Membantu'};
+const editing = ref('');
+const draft = ref({prerequisite_id: '', strength: 'wajib', reason: ''});
+function materialLabel(m) { return `Kelas ${m.grade} · Bab ${m.chapter} · ${m.title}`; }
+function prereqOptions(chapter) {
+    const taken = new Set(chapter.prerequisites.map(p => p.material_id));
+    return (detail.value?.subject_materials || []).filter(m => m.id !== chapter.id && !taken.has(m.id));
+}
+function toggleEditor(chapter) {
+    editing.value = editing.value === chapter.id ? '' : chapter.id;
+    draft.value = {prerequisite_id: '', strength: 'wajib', reason: ''};
+}
+function savePrerequisite(chapter) {
+    if (!draft.value.prerequisite_id) return;
+    return run(async () => {
+        chapter.prerequisites = await call(`courses/${detail.value.course.id}/prerequisites`, 'POST', {material_id: chapter.id, ...draft.value});
+        draft.value = {prerequisite_id: '', strength: 'wajib', reason: ''};
+    });
+}
+function removePrerequisite(chapter, item) {
+    if (!window.confirm(`Hapus prasyarat "${item.title}"?`)) return;
+    return run(async () => {
+        await call(`courses/${detail.value.course.id}/prerequisites/${item.id}`, 'DELETE');
+        chapter.prerequisites = chapter.prerequisites.filter(p => p.id !== item.id);
+    });
+}
 function addAssignment(chapter) {
     go('assignments', {create: true, prefill: {material_id: chapter.id, classroom_id: detail.value.course.classroom_id, published: true}});
 }
@@ -113,9 +141,22 @@ watch(() => props.initialCourseId, id => { if (id && !props.compact) openCourse(
             <article v-for="chapter in module.chapters" :key="chapter.id" class="course-chapter">
               <header>
                 <strong>Bab {{ chapter.chapter }} · {{ chapter.title }}</strong>
+                <span v-if="chapter.element" class="course-element">{{ chapter.element }}</span>
                 <span v-if="!chapter.published" class="course-draft">Draf</span>
               </header>
               <ul class="course-items">
+                <li><span class="course-kind">Prasyarat</span>
+                  <template v-if="chapter.prerequisites.length">
+                    <span v-for="(p,i) in chapter.prerequisites" :key="p.id" :title="p.reason || ''"><span v-if="i">, </span>K{{ p.grade }} Bab {{ p.chapter }} <span :class="'course-strength is-'+p.strength">{{ strengthLabel[p.strength] }}</span></span>
+                  </template>
+                  <span v-else class="text-stone-500">tidak ada (bab dapat dipelajari mandiri)</span>
+                </li>
+                <li v-if="chapter.approach"><span class="course-kind">Pendekatan</span>
+                  <details class="course-approach"><summary>{{ chapter.approach.core }}</summary>
+                    <p v-if="chapter.approach.activities">{{ chapter.approach.activities }}</p>
+                    <p v-if="chapter.approach.evidence"><strong>Bukti belajar:</strong> {{ chapter.approach.evidence }}</p>
+                  </details>
+                </li>
                 <li v-if="chapter.objectives.length"><span class="course-kind">TP</span>{{ chapter.objectives.map(tp=>tp.code).join(', ') }}</li>
                 <li><span class="course-kind">Materi</span><a :href="'/guru/pratinjau/materi/'+chapter.id" target="_blank" rel="noopener">Lihat seperti siswa</a><span v-if="chapter.attachments"> · {{ chapter.attachments }} lampiran</span></li>
                 <li v-for="m in chapter.meetings" :key="m.id"><span class="course-kind">Pertemuan</span>{{ dateLabel(m.date) }} {{ m.start }}–{{ m.end }}<span v-if="m.status==='cancelled'"> (batal)</span></li>
@@ -127,6 +168,23 @@ watch(() => props.initialCourseId, id => { if (id && !props.compact) openCourse(
                 <button type="button" class="btn-alt" @click="addAssignment(chapter)">+ Tugas</button>
                 <button type="button" class="btn-alt" @click="go('assessments')">+ Asesmen</button>
                 <button type="button" class="btn-alt" @click="go('materials')">Ubah materi</button>
+                <button type="button" class="btn-alt" :aria-expanded="editing===chapter.id" @click="toggleEditor(chapter)">Atur prasyarat</button>
+              </div>
+              <div v-if="editing===chapter.id" class="course-prereq-editor">
+                <p class="text-sm text-stone-600">Prasyarat muncul di awal halaman materi siswa sebagai "Ingat kembali" beserta ringkasannya. Bab tidak dikunci. Pengaturan ini berlaku untuk semua kelas pada tingkat yang sama.</p>
+                <ul v-if="chapter.prerequisites.length" class="course-items">
+                  <li v-for="p in chapter.prerequisites" :key="p.id">
+                    <span :class="'course-strength is-'+p.strength">{{ strengthLabel[p.strength] }}</span>
+                    Kelas {{ p.grade }} · Bab {{ p.chapter }} · {{ p.title }}<span v-if="p.reason" class="text-stone-500"> · {{ p.reason }}</span>
+                    <button type="button" class="course-link" :disabled="busy" @click="removePrerequisite(chapter,p)">Hapus</button>
+                  </li>
+                </ul>
+                <form class="course-prereq-form" @submit.prevent="savePrerequisite(chapter)">
+                  <label>Bab prasyarat<select v-model="draft.prerequisite_id" required><option value="">Pilih bab</option><option v-for="m in prereqOptions(chapter)" :key="m.id" :value="m.id">{{ materialLabel(m) }}</option></select></label>
+                  <label>Kekuatan<select v-model="draft.strength"><option value="wajib">Wajib dikuasai</option><option value="lunak">Membantu</option></select></label>
+                  <label class="is-wide">Alasan (tampil ke siswa)<input v-model="draft.reason" maxlength="1000" placeholder="Mis. Ilmu kalam membahas sifat-sifat Allah"></label>
+                  <button type="submit" class="btn" :disabled="busy || !draft.prerequisite_id">Tambah prasyarat</button>
+                </form>
               </div>
             </article>
           </details>
@@ -187,6 +245,18 @@ watch(() => props.initialCourseId, id => { if (id && !props.compact) openCourse(
 .course-draft { margin-left:.4rem; border-radius:999px; background:#eef2ef; padding:.05rem .45rem; font-size:.7rem; font-weight:700; color:#5f6f66; }
 .course-actions { display:flex; flex-wrap:wrap; gap:.4rem; }
 .course-actions .btn-alt { min-height:2.25rem; padding:.25rem .7rem; font-size:.8rem; }
+.course-element { border-radius:999px; background:#e7f2ec; padding:.05rem .55rem; font-size:.72rem; font-weight:700; color:#0F5A43; }
+.course-strength { border-radius:999px; padding:0 .4rem; font-size:.7rem; font-weight:700; }
+.course-strength.is-wajib { background:#0F5A43; color:#fff; }
+.course-strength.is-lunak { border:1px solid #0F5A43; color:#0F5A43; }
+.course-approach { display:inline-block; vertical-align:top; max-width:46rem; }
+.course-approach summary { cursor:pointer; color:#0F5A43; font-weight:600; }
+.course-approach p { margin:.3rem 0; color:#3d4c44; }
+.course-prereq-editor { display:grid; gap:.6rem; border:1px solid #d7e3da; border-radius:.75rem; background:#f7faf8; padding:.75rem; }
+.course-prereq-form { display:grid; gap:.5rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); align-items:end; }
+.course-prereq-form label { display:grid; gap:.2rem; font-size:.8rem; font-weight:600; }
+.course-prereq-form .is-wide { grid-column:1/-1; }
+.course-link { margin-left:.4rem; border:0; background:none; color:#b42318; font-size:.8rem; text-decoration:underline; }
 .course-students { display:grid; gap:.4rem; grid-template-columns:repeat(auto-fill,minmax(14rem,1fr)); counter-reset:student; }
 .course-students button { display:grid; width:100%; text-align:left; border:1px solid #e3eae4; border-radius:.75rem; padding:.5rem .75rem; background:#fff; }
 .course-students small { color:#708077; }

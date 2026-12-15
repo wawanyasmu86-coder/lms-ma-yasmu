@@ -43,5 +43,6 @@ class DatabaseSeeder extends Seeder
                         'correct_index'=>$row['soal']['kunci'],'explanation'=>$row['soal']['bahas']]);
             }
         });
+        \App\Support\AkidahAkhlakPath::apply();
     }
 }
