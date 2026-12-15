@@ -107,8 +107,8 @@ final class AkidahAkhlakPath
         return array_merge(...array_values(self::ELEMENTS));
     }
 
-    /** Mengisi elemen, pendekatan, dan prasyarat bab Akidah Akhlak yang sudah ada. Aman diulang. */
-    public static function apply(): void
+    /** id materi AKA per kunci "kelas-bab" (null bila bab belum ada). */
+    public static function materialIds(): array
     {
         $subject = DB::table('subjects')->where('code', self::SUBJECT_CODE)->value('id');
         $ids = [];
@@ -119,6 +119,56 @@ final class AkidahAkhlakPath
                 ->when($subject, fn ($q) => $q->where(fn ($q) => $q->where('modules.subject_id', $subject)->orWhereNull('modules.subject_id')))
                 ->orderBy('materials.created_at')->value('materials.id');
         }
+        return $ids;
+    }
+
+    /**
+     * TP, IKTP bertingkat (Dasar, Cakap, Mahir), dan KKTP per TP dari app/Support/data/akidah-akhlak-tp.json.
+     * TP dengan kode sama diperbarui; IKTP lama yang tidak ada di daftar baru dinonaktifkan (tidak dihapus),
+     * sehingga riwayat asesmen tetap utuh. Aman diulang.
+     */
+    public static function applyObjectives(): void
+    {
+        $ids = self::materialIds();
+        $rows = json_decode(file_get_contents(__DIR__.'/data/akidah-akhlak-tp.json'), true, 512, JSON_THROW_ON_ERROR);
+        $now = now();
+        foreach ($rows as $row) {
+            $materialId = $ids[$row['grade'].'-'.$row['chapter']] ?? null;
+            if (!$materialId) continue;
+            $criterion = self::CRITERION + ['assessment' => $row['assessment'], 'mastery' => $row['mastery']];
+            $values = ['name' => $row['name'], 'description' => $row['name'].' Kriteria tuntas: '.$row['mastery'],
+                'kko' => mb_substr(strtok($row['name'], ' '), 0, 50), 'topic' => mb_substr($row['topic'], 0, 180),
+                'criterion' => json_encode($criterion, JSON_UNESCAPED_UNICODE), 'active' => true, 'updated_at' => $now];
+            $objectiveId = DB::table('learning_objectives')->where('material_id', $materialId)->where('code', $row['code'])->value('id');
+            if ($objectiveId) DB::table('learning_objectives')->where('id', $objectiveId)->update($values);
+            else DB::table('learning_objectives')->insert($values + ['id' => $objectiveId = (string) Str::uuid(),
+                'material_id' => $materialId, 'code' => $row['code'], 'created_at' => $now]);
+
+            DB::table('objective_indicators')->where('objective_id', $objectiveId)->where('active', true)
+                ->whereNotIn('description', $row['indicators'])->update(['active' => false, 'updated_at' => $now]);
+            foreach ($row['indicators'] as $text) {
+                $existing = DB::table('objective_indicators')->where('objective_id', $objectiveId)->where('description', $text)->value('id');
+                if ($existing) DB::table('objective_indicators')->where('id', $existing)->update(['active' => true, 'updated_at' => $now]);
+                else DB::table('objective_indicators')->insert(['id' => (string) Str::uuid(), 'objective_id' => $objectiveId,
+                    'description' => $text, 'active' => true, 'created_at' => $now, 'updated_at' => $now]);
+            }
+        }
+    }
+
+    /** KKTP: interval nilai sama dengan konfigurasi LMS; Cakap (>=75) = tuntas, Mahir (>=90) = pengayaan. */
+    public const CRITERION = ['mode' => 'percent', 'minimum' => 75, 'excellent' => 90,
+        'labels' => ['below' => 'Perlu Bimbingan', 'pass' => 'Cakap / Tuntas', 'excellent' => 'Mahir / Pengayaan'],
+        'bands' => [
+            ['key' => 'perlu_bimbingan', 'label' => 'Perlu Bimbingan', 'max_inclusive' => 60],
+            ['key' => 'dasar', 'label' => 'Dasar / Paham Sebagian', 'min_exclusive' => 60, 'max_exclusive' => 75],
+            ['key' => 'cakap', 'label' => 'Cakap / Tuntas', 'min_inclusive' => 75, 'max_exclusive' => 90],
+            ['key' => 'mahir', 'label' => 'Mahir / Pengayaan', 'min_inclusive' => 90, 'max_inclusive' => 100],
+        ]];
+
+    /** Mengisi elemen, pendekatan, dan prasyarat bab Akidah Akhlak yang sudah ada. Aman diulang. */
+    public static function apply(): void
+    {
+        $ids = self::materialIds();
 
         foreach ($ids as $key => $id) {
             if (!$id) continue;

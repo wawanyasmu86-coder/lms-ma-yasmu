@@ -44,5 +44,6 @@ class DatabaseSeeder extends Seeder
             }
         });
         \App\Support\AkidahAkhlakPath::apply();
+        \App\Support\AkidahAkhlakPath::applyObjectives();
     }
 }
