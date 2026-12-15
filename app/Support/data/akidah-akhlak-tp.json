@@ -1,0 +1,1010 @@
+[
+ {
+  "grade": 10,
+  "chapter": 1,
+  "code": "10.1.1",
+  "topic": "Sifat-sifat Allah Swt.",
+  "name": "Menyebutkan sifat-sifat Allah Swt. beserta dalil naqli dan aqlinya.",
+  "assessment": "Tes tertulis (PG, isian)",
+  "mastery": "Minimal 75% soal benar, termasuk pemasangan sifat dengan dalilnya.",
+  "indicators": [
+   "Dasar: Menyebutkan sifat wajib, mustahil, dan jaiz bagi Allah dengan artinya.",
+   "Cakap: Memasangkan sifat wajib dengan dalil naqli dan alasan aqli yang sesuai.",
+   "Mahir: Menyusun argumen aqli sendiri yang runtut untuk menjelaskan satu sifat wajib Allah."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 1,
+  "code": "10.1.2",
+  "topic": "Sifat-sifat Allah Swt.",
+  "name": "Mengaitkan fenomena kehidupan sehari-hari dengan sifat-sifat Allah dan menunjukkan perilaku orang yang mengimaninya.",
+  "assessment": "Penugasan studi kasus",
+  "mastery": "Minimal dua fenomena dikaitkan dengan tepat ke sifat Allah beserta contoh perilaku.",
+  "indicators": [
+   "Dasar: Menyebutkan contoh fenomena alam atau kehidupan yang berkaitan dengan sifat Allah.",
+   "Cakap: Menjelaskan hubungan fenomena dengan sifat Allah tertentu dan perilaku yang lahir dari mengimaninya.",
+   "Mahir: Menganalisis kasus nyata dan menilai apakah perilaku tokohnya mencerminkan iman kepada sifat Allah, disertai alasan."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 1,
+  "code": "10.1.3",
+  "topic": "Sifat-sifat Allah Swt.",
+  "name": "Menunjukkan keutamaan mempelajari sifat-sifat Allah Swt.",
+  "assessment": "Refleksi tertulis",
+  "mastery": "Refleksi memuat minimal dua keutamaan dan satu dampak nyata pada sikap pribadi.",
+  "indicators": [
+   "Dasar: Menyebutkan dua keutamaan mempelajari sifat-sifat Allah.",
+   "Cakap: Menjelaskan dampak mempelajari sifat Allah terhadap sikap pribadi dan kepedulian pada lingkungan.",
+   "Mahir: Menulis rencana perubahan sikap pribadi berdasarkan pemahaman sifat Allah dan memantaunya selama satu pekan."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 1,
+  "code": "10.1.4",
+  "topic": "Sifat-sifat Allah Swt.",
+  "name": "Menganalisis sifat wajib (nafsiyah, salbiyah, ma'ani, ma'nawiyah), sifat mustahil, dan sifat jaiz Allah Swt.",
+  "assessment": "Tes tertulis (uraian) dan peta konsep",
+  "mastery": "Pengelompokan sifat wajib benar minimal 75% dan perbedaan ketiga jenis sifat dijelaskan tepat.",
+  "indicators": [
+   "Dasar: Mengelompokkan sifat wajib ke dalam nafsiyah, salbiyah, ma'ani, dan ma'nawiyah.",
+   "Cakap: Membedakan sifat wajib dari sifat mustahil dan jaiz serta menjelaskan hubungan sifat ma'ani dan ma'nawiyah.",
+   "Mahir: Membuat peta konsep utuh sifat-sifat Allah dan menjelaskan satu kekeliruan pemahaman yang sering terjadi."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 2,
+  "code": "10.2.1",
+  "topic": "Hikmah, iffah, syaja'ah, dan 'adalah",
+  "name": "Menelaah kandungan dalil akhlak terpuji hikmah, iffah, syaja'ah, dan 'adalah.",
+  "assessment": "Tes tertulis",
+  "mastery": "Minimal 75% soal benar, termasuk kandungan dalil.",
+  "indicators": [
+   "Dasar: Menyebutkan pengertian hikmah, iffah, syaja'ah, dan 'adalah.",
+   "Cakap: Menjelaskan kandungan dalil tiap akhlak terpuji tersebut.",
+   "Mahir: Membandingkan dua dalil tentang akhlak yang sama dan menyimpulkan pesan utamanya."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 2,
+  "code": "10.2.2",
+  "topic": "Hikmah, iffah, syaja'ah, dan 'adalah",
+  "name": "Menguraikan keutamaan induk akhlak terpuji hikmah, iffah, syaja'ah, dan 'adalah.",
+  "assessment": "Tes tertulis (uraian)",
+  "mastery": "Keutamaan keempat akhlak diuraikan dengan contoh yang relevan.",
+  "indicators": [
+   "Dasar: Menyebutkan satu keutamaan setiap induk akhlak terpuji.",
+   "Cakap: Menguraikan keutamaan tiap akhlak bagi diri sendiri dan orang lain dengan contoh.",
+   "Mahir: Menjelaskan keterkaitan keempat induk akhlak sebagai satu kesatuan karakter."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 2,
+  "code": "10.2.3",
+  "topic": "Hikmah, iffah, syaja'ah, dan 'adalah",
+  "name": "Menganalisis keutamaan dan penerapan induk akhlak terpuji.",
+  "assessment": "Studi kasus",
+  "mastery": "Analisis kasus menyebutkan akhlak yang tepat dengan alasan yang logis dan berdalil.",
+  "indicators": [
+   "Dasar: Mengidentifikasi akhlak terpuji yang tampak dalam sebuah kasus.",
+   "Cakap: Menganalisis kasus dilema dan menentukan akhlak terpuji yang tepat beserta alasannya.",
+   "Mahir: Merancang solusi untuk kasus dilema yang menyeimbangkan dua akhlak terpuji sekaligus."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 2,
+  "code": "10.2.4",
+  "topic": "Hikmah, iffah, syaja'ah, dan 'adalah",
+  "name": "Menerapkan akhlak terpuji dalam kehidupan sehari-hari sebagai pribadi yang saleh secara individual dan sosial.",
+  "assessment": "Jurnal pembiasaan dan observasi",
+  "mastery": "Jurnal terisi minimal empat hari dalam sepekan dan dikonfirmasi observasi guru atau teman.",
+  "indicators": [
+   "Dasar: Menuliskan target perilaku akhlak terpuji untuk satu pekan.",
+   "Cakap: Melaksanakan target perilaku dan mencatatnya di jurnal minimal empat dari tujuh hari.",
+   "Mahir: Mengajak teman menerapkan akhlak terpuji melalui aksi bersama atau kampanye kecil."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 3,
+  "code": "10.3.1",
+  "topic": "Mencegah akhlak tercela",
+  "name": "Memahami konsep akhlak tercela dengan menelaah dalil larangannya.",
+  "assessment": "Tes tertulis",
+  "mastery": "Minimal 75% soal benar, termasuk kandungan dalil larangan.",
+  "indicators": [
+   "Dasar: Menyebutkan pengertian hubbuddunya, hasad, ujub, sombong, dan syahwat.",
+   "Cakap: Menjelaskan kandungan dalil larangan setiap akhlak tercela tersebut.",
+   "Mahir: Membedakan akhlak tercela yang mirip (misalnya ujub dan sombong) dengan contoh yang tepat."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 3,
+  "code": "10.3.2",
+  "topic": "Mencegah akhlak tercela",
+  "name": "Memerinci sebab-sebab terjadinya sifat tercela.",
+  "assessment": "Pohon masalah",
+  "mastery": "Pohon masalah memuat sebab internal dan eksternal yang tepat untuk minimal tiga sifat.",
+  "indicators": [
+   "Dasar: Menyebutkan dua penyebab setiap sifat tercela.",
+   "Cakap: Memerinci sebab internal dan eksternal dalam pohon masalah.",
+   "Mahir: Menganalisis hubungan antarsifat tercela (misalnya hubbuddunya memicu hasad)."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 3,
+  "code": "10.3.3",
+  "topic": "Mencegah akhlak tercela",
+  "name": "Menguraikan dampak negatif dan cara menghindari sifat tercela.",
+  "assessment": "Rencana pribadi dan refleksi",
+  "mastery": "Rencana memuat dampak dan langkah menghindari yang konkret untuk minimal dua sifat.",
+  "indicators": [
+   "Dasar: Menyebutkan dampak negatif sifat tercela bagi diri dan orang lain.",
+   "Cakap: Menyusun cara menghindari sifat tercela yang realistis untuk diri sendiri.",
+   "Mahir: Melaksanakan rencana menghindari sifat tercela dan mengevaluasi hasilnya setelah dua pekan."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 4,
+  "code": "10.4.1",
+  "topic": "Adab kepada orang tua dan guru",
+  "name": "Menguraikan dalil adab terhadap orang tua dan guru.",
+  "assessment": "Tes tertulis",
+  "mastery": "Minimal 75% soal benar, termasuk kandungan dalil.",
+  "indicators": [
+   "Dasar: Menyebutkan dalil tentang berbakti kepada orang tua dan guru.",
+   "Cakap: Menguraikan kandungan dalil dan bentuk adab yang diperintahkan.",
+   "Mahir: Mengaitkan dalil dengan kisah teladan berbakti kepada orang tua atau guru."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 4,
+  "code": "10.4.2",
+  "topic": "Adab kepada orang tua dan guru",
+  "name": "Mengevaluasi adab berbakti kepada orang tua dan guru dalam konteks kehidupan global.",
+  "assessment": "Diskusi kasus",
+  "mastery": "Penilaian contoh perilaku tepat dan disertai dalil.",
+  "indicators": [
+   "Dasar: Mengidentifikasi tantangan adab kepada orang tua dan guru di era digital.",
+   "Cakap: Menilai contoh perilaku (termasuk di media sosial) berdasarkan dalil adab.",
+   "Mahir: Merumuskan pedoman adab berkomunikasi digital dengan orang tua dan guru."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 4,
+  "code": "10.4.3",
+  "topic": "Adab kepada orang tua dan guru",
+  "name": "Membiasakan adab yang benar terhadap orang tua dan guru.",
+  "assessment": "Lembar observasi (diri, orang tua, guru)",
+  "mastery": "Lembar observasi menunjukkan perilaku konsisten minimal kategori 'sering' selama dua pekan.",
+  "indicators": [
+   "Dasar: Menyebutkan bentuk adab yang akan dibiasakan di rumah dan sekolah.",
+   "Cakap: Membiasakan adab tersebut, dibuktikan lembar observasi orang tua dan guru selama dua pekan.",
+   "Mahir: Menjadi teladan adab bagi teman dan adik, misalnya dengan memimpin kegiatan apresiasi untuk guru atau orang tua."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 5,
+  "code": "10.5.1",
+  "topic": "Keteladanan Nabi Luth a.s.",
+  "name": "Menelaah kisah Nabi Luth a.s. dalam Al-Qur'an.",
+  "assessment": "Tes tertulis dan menceritakan kembali",
+  "mastery": "Kisah diceritakan runtut dan kandungan ayat dijelaskan tepat.",
+  "indicators": [
+   "Dasar: Menceritakan kembali urutan pokok kisah Nabi Luth a.s.",
+   "Cakap: Menjelaskan kandungan ayat-ayat tentang kisah Nabi Luth a.s.",
+   "Mahir: Membandingkan kisah Nabi Luth dengan kisah nabi lain yang menghadapi kaum pembangkang."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 5,
+  "code": "10.5.2",
+  "topic": "Keteladanan Nabi Luth a.s.",
+  "name": "Meneladani kesabaran, ketangguhan, dan keberanian Nabi Luth a.s. dalam amar ma'ruf nahi munkar menghadapi tantangan zaman.",
+  "assessment": "Esai ibrah",
+  "mastery": "Esai mengaitkan minimal dua nilai keteladanan dengan contoh tantangan masa kini.",
+  "indicators": [
+   "Dasar: Menyebutkan nilai keteladanan Nabi Luth a.s.",
+   "Cakap: Menghubungkan nilai keteladanan dengan tantangan hidup hedonis dan materialistis saat ini.",
+   "Mahir: Merancang aksi amar ma'ruf nahi munkar yang santun di lingkungan sekolah."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 6,
+  "code": "10.6.1",
+  "topic": "Mengenal Allah melalui Asmaulhusna",
+  "name": "Menelaah dalil tentang al-Asma' al-Husna (al-Karim s.d. al-Mujib).",
+  "assessment": "Tes tertulis",
+  "mastery": "Minimal 75% soal benar, termasuk pemasangan nama dan dalil.",
+  "indicators": [
+   "Dasar: Menyebutkan arti 14 nama Allah yang dipelajari.",
+   "Cakap: Memasangkan setiap nama dengan dalilnya.",
+   "Mahir: Menjelaskan kandungan dalil untuk satu nama secara mendalam dengan merujuk tafsir."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 6,
+  "code": "10.6.2",
+  "topic": "Mengenal Allah melalui Asmaulhusna",
+  "name": "Menganalisis pengertian al-Asma' al-Husna yang dipelajari.",
+  "assessment": "Peta konsep",
+  "mastery": "Peta konsep memuat pengertian yang tepat dan pengelompokan yang beralasan.",
+  "indicators": [
+   "Dasar: Menjelaskan pengertian setiap nama dengan bahasa sendiri.",
+   "Cakap: Mengelompokkan nama-nama Allah berdasarkan kedekatan makna dan menjelaskan alasannya.",
+   "Mahir: Menghubungkan nama-nama Allah dengan sifat wajib Allah yang telah dipelajari di Bab 1."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 6,
+  "code": "10.6.3",
+  "topic": "Mengenal Allah melalui Asmaulhusna",
+  "name": "Mengidentifikasi perilaku sehari-hari yang mencerminkan makna al-Asma' al-Husna.",
+  "assessment": "Penugasan",
+  "mastery": "Contoh perilaku tepat untuk minimal 10 dari 14 nama.",
+  "indicators": [
+   "Dasar: Menyebutkan satu contoh perilaku untuk beberapa nama Allah.",
+   "Cakap: Mengidentifikasi perilaku yang tepat untuk setiap nama beserta batas kemampuan manusia meneladaninya.",
+   "Mahir: Menyusun tantangan pembiasaan satu pekan berdasarkan dua nama Allah dan melaporkannya."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 6,
+  "code": "10.6.4",
+  "topic": "Mengenal Allah melalui Asmaulhusna",
+  "name": "Mempresentasikan hasil analisis makna al-Asma' al-Husna.",
+  "assessment": "Unjuk kerja presentasi (rubrik)",
+  "mastery": "Skor rubrik presentasi minimal 75 (isi, dalil, kejelasan, media).",
+  "indicators": [
+   "Dasar: Menyajikan makna satu nama Allah dengan media sederhana.",
+   "Cakap: Mempresentasikan analisis makna, dalil, dan contoh perilaku secara runtut dan jelas.",
+   "Mahir: Membuat media kreatif (poster, video, infografik) yang dapat dipakai sebagai bahan dakwah."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 7,
+  "code": "10.7.1",
+  "topic": "Licik, tamak, zalim, dan diskriminasi",
+  "name": "Menelaah dalil larangan akhlak tercela licik, tamak, zalim, dan diskriminatif.",
+  "assessment": "Tes tertulis",
+  "mastery": "Minimal 75% soal benar, termasuk kandungan dalil.",
+  "indicators": [
+   "Dasar: Menyebutkan pengertian licik, tamak, zalim, dan diskriminasi.",
+   "Cakap: Menjelaskan kandungan dalil larangan masing-masing.",
+   "Mahir: Mengaitkan dalil larangan dengan contoh kasus nyata di masyarakat."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 7,
+  "code": "10.7.2",
+  "topic": "Licik, tamak, zalim, dan diskriminasi",
+  "name": "Memerinci sebab-sebab terjadinya akhlak tercela licik, tamak, zalim, dan diskriminatif.",
+  "assessment": "Pohon masalah",
+  "mastery": "Pohon masalah memuat sebab dan akibat yang tepat untuk minimal tiga sifat.",
+  "indicators": [
+   "Dasar: Menyebutkan penyebab setiap akhlak tercela.",
+   "Cakap: Memerinci sebab dan akibatnya dalam pohon masalah.",
+   "Mahir: Menghubungkan sebab-sebab tersebut dengan penyakit hati dari Bab 3 (misalnya tamak dengan hubbuddunya)."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 7,
+  "code": "10.7.3",
+  "topic": "Licik, tamak, zalim, dan diskriminasi",
+  "name": "Menganalisis akhlak tercela melalui tazkiyatun nafs dengan mujahadah dan riyadah.",
+  "assessment": "Tes uraian",
+  "mastery": "Analisis menunjukkan langkah tazkiyatun nafs yang tepat untuk minimal satu sifat.",
+  "indicators": [
+   "Dasar: Menjelaskan pengertian tazkiyatun nafs, mujahadah, dan riyadah.",
+   "Cakap: Menganalisis cara mujahadah dan riyadah untuk mengatasi satu akhlak tercela.",
+   "Mahir: Menyusun program riyadah pribadi yang terukur untuk mengatasi satu sifat tercela."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 7,
+  "code": "10.7.4",
+  "topic": "Licik, tamak, zalim, dan diskriminasi",
+  "name": "Menguraikan dampak negatif serta cara menghindari akhlak tercela tersebut.",
+  "assessment": "Poster kampanye atau rencana pribadi",
+  "mastery": "Produk memuat dampak dan cara menghindari yang tepat untuk minimal tiga sifat.",
+  "indicators": [
+   "Dasar: Menyebutkan dampak negatif bagi diri, masyarakat, dan bangsa.",
+   "Cakap: Menguraikan cara menghindari yang realistis untuk setiap sifat.",
+   "Mahir: Membuat kampanye anti-diskriminasi atau anti-zalim untuk lingkungan sekolah."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 8,
+  "code": "10.8.1",
+  "topic": "Keteguhan iman Ashabul Kahfi",
+  "name": "Menelaah dalil naqli kisah Ashabul Kahfi.",
+  "assessment": "Tes tertulis",
+  "mastery": "Minimal 75% soal benar.",
+  "indicators": [
+   "Dasar: Menyebutkan surah dan ayat yang memuat kisah Ashabul Kahfi.",
+   "Cakap: Menjelaskan kandungan ayat-ayat kisah Ashabul Kahfi.",
+   "Mahir: Menjelaskan pesan ayat-ayat tersebut dengan merujuk satu tafsir."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 8,
+  "code": "10.8.2",
+  "topic": "Keteguhan iman Ashabul Kahfi",
+  "name": "Menceritakan kembali kisah keteladanan Ashabul Kahfi.",
+  "assessment": "Unjuk kerja bercerita (rubrik)",
+  "mastery": "Skor rubrik bercerita minimal 75 (urutan, kelengkapan, bahasa).",
+  "indicators": [
+   "Dasar: Menceritakan tokoh dan peristiwa pokok kisah.",
+   "Cakap: Menceritakan kembali kisah secara runtut dengan bahasa sendiri.",
+   "Mahir: Mengemas kisah dalam media kreatif (komik, video, drama pendek)."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 8,
+  "code": "10.8.3",
+  "topic": "Keteguhan iman Ashabul Kahfi",
+  "name": "Mengurai pesan moral dan hikmah kisah Ashabul Kahfi.",
+  "assessment": "Esai singkat",
+  "mastery": "Esai memuat minimal dua pesan moral dengan contoh yang relevan.",
+  "indicators": [
+   "Dasar: Menyebutkan dua pesan moral kisah.",
+   "Cakap: Menguraikan pesan moral dan hikmah dengan contoh dalam kehidupan remaja.",
+   "Mahir: Membandingkan keteguhan Ashabul Kahfi dengan keteguhan Nabi Luth a.s. (Bab 5)."
+  ]
+ },
+ {
+  "grade": 10,
+  "chapter": 8,
+  "code": "10.8.4",
+  "topic": "Keteguhan iman Ashabul Kahfi",
+  "name": "Memerinci ibrah keteladanan Ashabul Kahfi dalam kesabaran, ketangguhan, dan keberanian menegakkan amar ma'ruf nahi munkar.",
+  "assessment": "Proyek ibrah",
+  "mastery": "Ibrah dirinci tepat dan dikaitkan dengan minimal satu tantangan masa kini.",
+  "indicators": [
+   "Dasar: Menyebutkan ibrah keteladanan Ashabul Kahfi.",
+   "Cakap: Memerinci ibrah dan penerapannya menghadapi tantangan hedonisme dan sekularisme.",
+   "Mahir: Merancang komitmen pribadi menjaga iman di lingkungan pergaulan dan mempresentasikannya."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 1,
+  "code": "11.1.1",
+  "topic": "Ilmu kalam",
+  "name": "Menjelaskan hakikat ilmu kalam.",
+  "assessment": "Tes tertulis",
+  "mastery": "Minimal 75% soal benar.",
+  "indicators": [
+   "Dasar: Menyebutkan pengertian, nama lain, dan objek kajian ilmu kalam.",
+   "Cakap: Menjelaskan hakikat ilmu kalam serta hubungannya dengan sifat-sifat Allah yang dipelajari di kelas X.",
+   "Mahir: Membedakan ilmu kalam dari ilmu fikih dan tasawuf dari segi objek, tujuan, dan metode."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 1,
+  "code": "11.1.2",
+  "topic": "Ilmu kalam",
+  "name": "Menganalisis sejarah munculnya ilmu kalam dan dampak munculnya aliran-aliran.",
+  "assessment": "Linimasa dan tes uraian",
+  "mastery": "Linimasa memuat peristiwa kunci yang benar dan analisis faktor yang logis.",
+  "indicators": [
+   "Dasar: Menyebutkan peristiwa penting yang melatarbelakangi munculnya ilmu kalam.",
+   "Cakap: Menyusun linimasa dan menganalisis faktor politik dan pemikiran yang memicu munculnya aliran.",
+   "Mahir: Menilai dampak positif dan negatif munculnya aliran kalam bagi umat Islam saat ini."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 1,
+  "code": "11.1.3",
+  "topic": "Ilmu kalam",
+  "name": "Menerapkan hikmah mempelajari sejarah ilmu kalam dan cara menyikapi perbedaan aliran.",
+  "assessment": "Refleksi dan observasi diskusi",
+  "mastery": "Refleksi memuat hikmah yang tepat dan observasi diskusi minimal kategori 'baik'.",
+  "indicators": [
+   "Dasar: Menyebutkan hikmah mempelajari sejarah ilmu kalam.",
+   "Cakap: Menunjukkan sikap tawasuth dan toleran saat berdiskusi tentang perbedaan pendapat.",
+   "Mahir: Memoderatori diskusi kelas tentang perbedaan pendapat dengan santun dan berdalil."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 2,
+  "code": "11.2.1",
+  "topic": "Mengenal aliran ilmu kalam",
+  "name": "Menjelaskan pengertian aliran-aliran ilmu kalam.",
+  "assessment": "Tes tertulis",
+  "mastery": "Minimal 75% soal benar.",
+  "indicators": [
+   "Dasar: Menyebutkan tujuh aliran ilmu kalam yang dipelajari.",
+   "Cakap: Menjelaskan pengertian dan latar belakang singkat setiap aliran.",
+   "Mahir: Mengelompokkan aliran berdasarkan pandangannya tentang takdir dan perbuatan manusia."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 2,
+  "code": "11.2.2",
+  "topic": "Mengenal aliran ilmu kalam",
+  "name": "Menganalisis sejarah dan tokoh aliran ilmu kalam.",
+  "assessment": "Tabel perbandingan (kerja kelompok jigsaw)",
+  "mastery": "Tabel perbandingan lengkap dan benar untuk minimal lima aliran.",
+  "indicators": [
+   "Dasar: Menyebutkan tokoh utama setiap aliran.",
+   "Cakap: Menganalisis sejarah kemunculan dan tokoh aliran dalam tabel perbandingan.",
+   "Mahir: Menilai pengaruh satu aliran terhadap pemikiran umat Islam di Indonesia."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 2,
+  "code": "11.2.3",
+  "topic": "Mengenal aliran ilmu kalam",
+  "name": "Menyimpulkan ajaran pokok aliran Khawarij, Syiah, Murjiah, Jabariah, Qadariah, Muktazilah, dan Ahlusunah wal Jamaah.",
+  "assessment": "Tes uraian dan tabel isu",
+  "mastery": "Perbandingan ajaran pokok benar minimal pada tiga isu.",
+  "indicators": [
+   "Dasar: Menyebutkan satu ajaran pokok setiap aliran.",
+   "Cakap: Membandingkan pandangan aliran pada isu pelaku dosa besar, takdir, sifat Allah, serta akal dan wahyu.",
+   "Mahir: Menyimpulkan alasan Ahlusunah wal Jamaah menjadi jalan tengah, disertai dalil dan sikap moderat."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 3,
+  "code": "11.3.1",
+  "topic": "Menjauhi akhlak tercela",
+  "name": "Menjelaskan pengertian dan bentuk akhlak tercela membunuh, liwath/LGBT, meminum khamr, judi, mencuri, dan durhaka kepada orang tua.",
+  "assessment": "Tes tertulis",
+  "mastery": "Minimal 75% soal benar.",
+  "indicators": [
+   "Dasar: Menyebutkan pengertian setiap akhlak tercela.",
+   "Cakap: Menjelaskan bentuk-bentuknya, termasuk bentuk modern seperti judi daring dan narkoba.",
+   "Mahir: Mengklasifikasikan perbuatan berdasarkan bahayanya bagi agama, jiwa, akal, harta, dan keturunan (maqasid syariah)."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 3,
+  "code": "11.3.2",
+  "topic": "Menjauhi akhlak tercela",
+  "name": "Menganalisis dalil larangan akhlak tercela tersebut.",
+  "assessment": "Tes uraian",
+  "mastery": "Analisis dalil tepat untuk minimal empat akhlak tercela.",
+  "indicators": [
+   "Dasar: Menyebutkan dalil larangan setiap akhlak tercela.",
+   "Cakap: Menganalisis kandungan dalil dan hikmah larangannya.",
+   "Mahir: Mengaitkan dalil larangan dengan aturan hukum di Indonesia (misalnya UU tentang narkotika atau perjudian)."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 3,
+  "code": "11.3.3",
+  "topic": "Menjauhi akhlak tercela",
+  "name": "Merefleksikan bahaya akhlak tercela tersebut dan cara menghindarinya.",
+  "assessment": "Refleksi dan proyek kampanye",
+  "mastery": "Refleksi memuat bahaya dan langkah menghindari yang realistis.",
+  "indicators": [
+   "Dasar: Menyebutkan bahaya setiap akhlak tercela bagi diri dan masyarakat.",
+   "Cakap: Merefleksikan situasi berisiko di lingkungan sendiri dan menyusun cara menghindarinya.",
+   "Mahir: Membuat kampanye pencegahan (misalnya anti-judi daring atau anti-narkoba) untuk warga sekolah."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 4,
+  "code": "11.4.1",
+  "topic": "Adab berhias, bepergian, dan bertamu",
+  "name": "Menelaah konsep adab berhias, perjalanan, bertamu, dan menemui tamu sesuai tuntunan Islam.",
+  "assessment": "Tes tertulis",
+  "mastery": "Minimal 75% soal benar.",
+  "indicators": [
+   "Dasar: Menyebutkan pengertian dan dalil adab berhias, perjalanan, dan bertamu.",
+   "Cakap: Menjelaskan konsep setiap adab sesuai dalil.",
+   "Mahir: Membandingkan adab berhias dalam Islam dengan tren berpakaian masa kini."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 4,
+  "code": "11.4.2",
+  "topic": "Adab berhias, bepergian, dan bertamu",
+  "name": "Menguraikan adab yang harus dijaga ketika berhias, bepergian, bertamu, dan menemui tamu.",
+  "assessment": "Daftar periksa",
+  "mastery": "Daftar periksa memuat adab yang tepat untuk keempat situasi.",
+  "indicators": [
+   "Dasar: Menyebutkan tiga adab untuk setiap situasi.",
+   "Cakap: Menyusun daftar periksa adab yang lengkap untuk setiap situasi.",
+   "Mahir: Menyesuaikan adab dengan situasi khusus, misalnya bertamu daring atau perjalanan jauh."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 4,
+  "code": "11.4.3",
+  "topic": "Adab berhias, bepergian, dan bertamu",
+  "name": "Menganalisis keutamaan adab berhias, perjalanan, bertamu, dan menerima tamu.",
+  "assessment": "Tes uraian",
+  "mastery": "Analisis memuat keutamaan dan dampak sosial yang logis.",
+  "indicators": [
+   "Dasar: Menyebutkan keutamaan setiap adab.",
+   "Cakap: Menganalisis dampak menjaga atau melanggar adab bagi hubungan sosial.",
+   "Mahir: Menilai praktik adab di lingkungan sekitar dan memberi saran perbaikan."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 4,
+  "code": "11.4.4",
+  "topic": "Adab berhias, bepergian, dan bertamu",
+  "name": "Menerapkan adab berhias, perjalanan, bertamu, dan menemui tamu.",
+  "assessment": "Simulasi bermain peran dan observasi",
+  "mastery": "Skor rubrik simulasi minimal 75 dan lembar observasi minimal kategori 'sering'.",
+  "indicators": [
+   "Dasar: Memperagakan adab dasar dalam simulasi dengan bantuan daftar periksa.",
+   "Cakap: Memperagakan adab secara lengkap tanpa bantuan dan menerapkannya di rumah (lembar observasi orang tua).",
+   "Mahir: Menjadi model atau pelatih adab bagi teman dalam simulasi kelompok."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 5,
+  "code": "11.5.1",
+  "topic": "Teladan para tokoh tasawuf",
+  "name": "Menjelaskan pengertian tasawuf dan biografi Imam Junaid al-Baghdadi, Rabi'ah al-Adawiyah, Imam al-Ghazali, dan Syekh Abdul Qadir al-Jailani.",
+  "assessment": "Tes tertulis dan peta tokoh",
+  "mastery": "Minimal 75% soal benar dan peta tokoh lengkap untuk empat tokoh.",
+  "indicators": [
+   "Dasar: Menyebutkan pengertian tasawuf dan data pokok biografi setiap tokoh.",
+   "Cakap: Menjelaskan perjalanan hidup dan karya utama setiap tokoh.",
+   "Mahir: Menyusun peta tokoh yang menghubungkan masa hidup, guru, murid, dan karya mereka."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 5,
+  "code": "11.5.2",
+  "topic": "Teladan para tokoh tasawuf",
+  "name": "Menganalisis ajaran pokok tasawuf dan akhlak yang diajarkan para tokoh, termasuk takhalli, tahalli, dan tajalli.",
+  "assessment": "Tes uraian dan proyek",
+  "mastery": "Analisis ajaran tepat untuk minimal tiga tokoh.",
+  "indicators": [
+   "Dasar: Menyebutkan satu ajaran pokok setiap tokoh serta pengertian takhalli, tahalli, dan tajalli.",
+   "Cakap: Menganalisis ajaran pokok setiap tokoh dan relevansinya bagi pelajar.",
+   "Mahir: Menerapkan satu ajaran tokoh dalam program perbaikan diri dua pekan dan melaporkannya."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 6,
+  "code": "11.6.1",
+  "topic": "Tingkatan spiritual dalam Islam",
+  "name": "Menjelaskan pengertian syariat, tarekat, hakikat, dan makrifat.",
+  "assessment": "Tes tertulis",
+  "mastery": "Minimal 75% soal benar.",
+  "indicators": [
+   "Dasar: Menyebutkan urutan dan pengertian keempat tingkatan spiritual.",
+   "Cakap: Menjelaskan setiap tingkatan beserta dalilnya.",
+   "Mahir: Menjelaskan kesalahpahaman umum tentang tingkatan spiritual (misalnya meninggalkan syariat)."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 6,
+  "code": "11.6.2",
+  "topic": "Tingkatan spiritual dalam Islam",
+  "name": "Menganalisis kedudukan dan fungsi tingkatan spiritual dalam Islam.",
+  "assessment": "Diagram dan tes uraian",
+  "mastery": "Diagram dan analisis hubungan antartingkatan tepat.",
+  "indicators": [
+   "Dasar: Menggambarkan urutan tingkatan dalam diagram sederhana.",
+   "Cakap: Menganalisis hubungan dan fungsi setiap tingkatan, termasuk bahwa syariat tetap menjadi dasar.",
+   "Mahir: Menganalisis contoh laku tokoh tasawuf (Bab 5) berdasarkan tingkatan spiritual."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 6,
+  "code": "11.6.3",
+  "topic": "Tingkatan spiritual dalam Islam",
+  "name": "Menerapkan aktualisasi tingkatan spiritual dalam kehidupan sehari-hari.",
+  "assessment": "Jurnal ibadah dan refleksi",
+  "mastery": "Jurnal terisi minimal 10 dari 14 hari dengan refleksi yang bermakna.",
+  "indicators": [
+   "Dasar: Menyebutkan contoh aktualisasi setiap tingkatan dalam kehidupan pelajar.",
+   "Cakap: Mencatat praktik ibadah dan refleksi makna di jurnal selama dua pekan.",
+   "Mahir: Menyusun program pembinaan spiritual pribadi yang seimbang antara syariat dan penghayatan."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 7,
+  "code": "11.7.1",
+  "topic": "Ibadah, amanah, dan pengelolaan harta",
+  "name": "Menjelaskan pengertian dan dalil larangan meninggalkan salat, memakan harta anak yatim, bakhil, israf, tabzir, dan korupsi.",
+  "assessment": "Tes tertulis",
+  "mastery": "Minimal 75% soal benar.",
+  "indicators": [
+   "Dasar: Menyebutkan pengertian setiap akhlak tercela.",
+   "Cakap: Menjelaskan dalil larangan masing-masing.",
+   "Mahir: Membedakan israf, tabzir, dan bakhil dengan contoh pengelolaan uang saku."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 7,
+  "code": "11.7.2",
+  "topic": "Ibadah, amanah, dan pengelolaan harta",
+  "name": "Menganalisis penyebab akhlak tercela tersebut.",
+  "assessment": "Pohon masalah dan studi kasus",
+  "mastery": "Analisis kasus menemukan akar penyebab yang tepat.",
+  "indicators": [
+   "Dasar: Menyebutkan penyebab setiap akhlak tercela.",
+   "Cakap: Menganalisis kasus korupsi atau pemborosan dan menelusuri akar penyebabnya (misalnya tamak dan hubbuddunya).",
+   "Mahir: Merumuskan pencegahan sistemik di lingkungan sekolah, misalnya transparansi kas kelas."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 7,
+  "code": "11.7.3",
+  "topic": "Ibadah, amanah, dan pengelolaan harta",
+  "name": "Menerapkan hikmah larangan akhlak tercela tersebut.",
+  "assessment": "Jurnal keuangan dan ibadah",
+  "mastery": "Jurnal terisi lengkap dan menunjukkan perbaikan perilaku.",
+  "indicators": [
+   "Dasar: Menyebutkan hikmah setiap larangan.",
+   "Cakap: Mencatat pengelolaan uang saku dan ketertiban salat selama dua pekan.",
+   "Mahir: Mengelola dana kegiatan kelas secara amanah dan melaporkannya secara terbuka."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 8,
+  "code": "11.8.1",
+  "topic": "Teladan Fatimah, Uwais, Abdurrahman, dan Abu Dzar",
+  "name": "Menjelaskan nilai-nilai keteladanan Fatimah az-Zahra, Uwais al-Qarni, Abdurrahman bin Auf, dan Abu Dzar al-Ghifari.",
+  "assessment": "Tes tertulis",
+  "mastery": "Minimal 75% soal benar.",
+  "indicators": [
+   "Dasar: Menyebutkan identitas dan satu keistimewaan setiap tokoh.",
+   "Cakap: Menjelaskan nilai keteladanan setiap tokoh dengan contoh dari kisahnya.",
+   "Mahir: Membandingkan cara para tokoh memandang harta dan dunia."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 8,
+  "code": "11.8.2",
+  "topic": "Teladan Fatimah, Uwais, Abdurrahman, dan Abu Dzar",
+  "name": "Menganalisis hikmah kisah hidup para tokoh.",
+  "assessment": "Esai ibrah",
+  "mastery": "Esai memuat hikmah yang tepat untuk minimal tiga tokoh.",
+  "indicators": [
+   "Dasar: Menyebutkan hikmah dari setiap kisah.",
+   "Cakap: Menganalisis hikmah dan relevansinya bagi remaja masa kini.",
+   "Mahir: Menghubungkan hikmah kisah dengan ajaran tasawuf (Bab 5) atau larangan bakhil (Bab 7)."
+  ]
+ },
+ {
+  "grade": 11,
+  "chapter": 8,
+  "code": "11.8.3",
+  "topic": "Teladan Fatimah, Uwais, Abdurrahman, dan Abu Dzar",
+  "name": "Menerapkan nilai keteladanan para tokoh dalam kehidupan sehari-hari.",
+  "assessment": "Proyek aksi dan refleksi",
+  "mastery": "Laporan aksi dan refleksi lengkap selama dua pekan.",
+  "indicators": [
+   "Dasar: Memilih satu nilai keteladanan yang akan diterapkan.",
+   "Cakap: Menerapkan nilai tersebut selama dua pekan dan menuliskan refleksinya.",
+   "Mahir: Mengajak teman melakukan aksi bersama, misalnya bakti kepada orang tua atau sedekah kelas."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 1,
+  "code": "12.1.1",
+  "topic": "Nilai mulia Asmaulhusna",
+  "name": "Menganalisis asmaulhusna al-'Afuww, ar-Razzaq, ad-Dhaar, an-Nafi', al-Hasib, al-Hadi, dan al-Khalik.",
+  "assessment": "Tes tertulis dan peta konsep",
+  "mastery": "Minimal 75% soal benar dan peta konsep tepat.",
+  "indicators": [
+   "Dasar: Menyebutkan arti dan dalil ketujuh nama Allah.",
+   "Cakap: Menganalisis makna setiap nama dan hubungannya dengan sifat wajib Allah.",
+   "Mahir: Menganalisis pasangan nama yang tampak berlawanan (ad-Dhaar dan an-Nafi') dan menyimpulkan hikmahnya."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 1,
+  "code": "12.1.2",
+  "topic": "Nilai mulia Asmaulhusna",
+  "name": "Merefleksikan asmaulhusna dalam kehidupan sehari-hari.",
+  "assessment": "Jurnal refleksi",
+  "mastery": "Refleksi memuat minimal dua pengalaman yang dikaitkan dengan tepat.",
+  "indicators": [
+   "Dasar: Menyebutkan contoh perilaku meneladani setiap nama.",
+   "Cakap: Menulis refleksi pengalaman pribadi yang berkaitan dengan dua nama Allah.",
+   "Mahir: Menerapkan teladan satu nama selama dua pekan (misalnya memaafkan untuk al-'Afuww) dan mengevaluasi perubahannya."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 2,
+  "code": "12.2.1",
+  "topic": "Musawah, tawasuth, dan ukhuah",
+  "name": "Menganalisis sikap musawah, tawasuth, dan ukhuah.",
+  "assessment": "Tes tertulis dan studi kasus",
+  "mastery": "Minimal 75% soal benar dan analisis kasus logis.",
+  "indicators": [
+   "Dasar: Menyebutkan pengertian dan dalil musawah, tawasuth, dan ukhuah.",
+   "Cakap: Menganalisis kasus intoleransi atau perpecahan dan menentukan sikap yang seharusnya.",
+   "Mahir: Menghubungkan tawasuth dengan sikap Ahlusunah terhadap aliran ekstrem (kelas XI)."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 2,
+  "code": "12.2.2",
+  "topic": "Musawah, tawasuth, dan ukhuah",
+  "name": "Merefleksikan sikap musawah, tawasuth, dan ukhuah dalam kehidupan sehari-hari.",
+  "assessment": "Observasi teman sejawat dan refleksi",
+  "mastery": "Observasi teman minimal kategori 'baik' dan refleksi lengkap.",
+  "indicators": [
+   "Dasar: Menyebutkan contoh perilaku ketiga sikap di sekolah.",
+   "Cakap: Menunjukkan sikap setara, moderat, dan bersaudara dalam kerja kelompok (observasi teman).",
+   "Mahir: Menginisiasi kegiatan yang mempererat persaudaraan lintas kelompok di sekolah."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 3,
+  "code": "12.3.1",
+  "topic": "Keras hati, fitnah, dan hoaks",
+  "name": "Menjelaskan sikap keras hati, fitnah, dan berita bohong (hoaks).",
+  "assessment": "Tes tertulis",
+  "mastery": "Minimal 75% soal benar.",
+  "indicators": [
+   "Dasar: Menyebutkan pengertian dan dalil larangan keras hati, fitnah, dan hoaks.",
+   "Cakap: Menjelaskan ciri, penyebab, dan dampak setiap sikap.",
+   "Mahir: Membedakan hoaks, fitnah, dan opini dengan contoh dari media sosial."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 3,
+  "code": "12.3.2",
+  "topic": "Keras hati, fitnah, dan hoaks",
+  "name": "Menghindari sikap keras hati, fitnah, dan hoaks dalam kehidupan sehari-hari.",
+  "assessment": "Praktik cek fakta dan refleksi",
+  "mastery": "Minimal dua dari tiga berita diperiksa dengan langkah tabayyun yang benar.",
+  "indicators": [
+   "Dasar: Menyebutkan langkah tabayyun sebelum menyebarkan informasi.",
+   "Cakap: Memeriksa kebenaran tiga berita viral dengan langkah cek fakta dan melaporkan hasilnya.",
+   "Mahir: Membuat konten edukasi anti-hoaks untuk media sosial sekolah."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 4,
+  "code": "12.4.1",
+  "topic": "Etika bergaul dalam Islam",
+  "name": "Menjelaskan adab bergaul dengan teman sebaya, yang lebih tua, yang lebih muda, dan lawan jenis.",
+  "assessment": "Tes tertulis",
+  "mastery": "Minimal 75% soal benar.",
+  "indicators": [
+   "Dasar: Menyebutkan dalil dan adab bergaul untuk setiap kelompok.",
+   "Cakap: Menjelaskan perbedaan adab bergaul sesuai kelompok dan alasannya.",
+   "Mahir: Menganalisis adab bergaul di media sosial berdasarkan dalil."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 4,
+  "code": "12.4.2",
+  "topic": "Etika bergaul dalam Islam",
+  "name": "Mengaplikasikan adab bergaul dalam kehidupan sehari-hari.",
+  "assessment": "Simulasi dan penilaian diri/teman",
+  "mastery": "Penilaian diri dan teman minimal kategori 'baik'.",
+  "indicators": [
+   "Dasar: Memperagakan adab bergaul dalam simulasi dengan panduan.",
+   "Cakap: Menerapkan adab bergaul secara konsisten, dibuktikan penilaian diri dan teman selama dua pekan.",
+   "Mahir: Menyusun kesepakatan kelas tentang adab bergaul (termasuk di grup daring) dan mengawal pelaksanaannya."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 5,
+  "code": "12.5.1",
+  "topic": "Keteladanan empat imam mazhab fikih",
+  "name": "Menjelaskan keteladanan kisah kesufian Imam Hanafi, Imam Malik, Imam asy-Syafi'i, dan Imam Ahmad bin Hambal.",
+  "assessment": "Tes tertulis dan peta tokoh",
+  "mastery": "Minimal 75% soal benar.",
+  "indicators": [
+   "Dasar: Menyebutkan biografi singkat dan karya utama keempat imam.",
+   "Cakap: Menjelaskan sisi kesufian (zuhud, wara', ketekunan ilmu) dari kisah setiap imam.",
+   "Mahir: Menganalisis laku para imam dengan konsep tasawuf dan tingkatan spiritual (kelas XI)."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 5,
+  "code": "12.5.2",
+  "topic": "Keteladanan empat imam mazhab fikih",
+  "name": "Merefleksikan keteladanan keempat imam dalam kehidupan sehari-hari.",
+  "assessment": "Refleksi dan proyek",
+  "mastery": "Refleksi dan rencana memuat teladan yang tepat dan terukur.",
+  "indicators": [
+   "Dasar: Menyebutkan satu teladan setiap imam yang dapat ditiru pelajar.",
+   "Cakap: Menulis refleksi dan rencana meneladani adab menuntut ilmu para imam.",
+   "Mahir: Menerapkan rencana belajar ala para imam selama dua pekan dan mempresentasikan hasilnya."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 6,
+  "code": "12.6.1",
+  "topic": "Kematian, akhir hayat, dan alam barzakh",
+  "name": "Menganalisis dalil dan fakta tentang kematian, husnulkhatimah, dan suulkhatimah.",
+  "assessment": "Tes tertulis",
+  "mastery": "Minimal 75% soal benar.",
+  "indicators": [
+   "Dasar: Menyebutkan pengertian kematian, husnulkhatimah, suulkhatimah, dan alam barzakh beserta dalilnya.",
+   "Cakap: Menganalisis tanda-tanda husnulkhatimah dan suulkhatimah berdasarkan dalil.",
+   "Mahir: Menganalisis hikmah kematian dan kaitannya dengan iman kepada hari akhir."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 6,
+  "code": "12.6.2",
+  "topic": "Kematian, akhir hayat, dan alam barzakh",
+  "name": "Mengaplikasikan perilaku yang mencerminkan tanda-tanda husnulkhatimah.",
+  "assessment": "Jurnal amal dan refleksi",
+  "mastery": "Jurnal terisi minimal 10 dari 14 hari.",
+  "indicators": [
+   "Dasar: Menyebutkan amalan yang mengantar kepada husnulkhatimah.",
+   "Cakap: Membiasakan dua amalan tersebut dan mencatatnya di jurnal selama dua pekan.",
+   "Mahir: Menyusun wasiat kebaikan atau target hidup yang berorientasi akhirat dan merefleksikannya."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 7,
+  "code": "12.7.1",
+  "topic": "Kolaborasi, berlomba dalam kebaikan, dan optimisme",
+  "name": "Menganalisis sikap kolaboratif, fastabiq al-khairat, optimis, dan dinamis.",
+  "assessment": "Tes tertulis dan studi kasus",
+  "mastery": "Minimal 75% soal benar dan analisis kasus logis.",
+  "indicators": [
+   "Dasar: Menyebutkan pengertian dan dalil keempat sikap.",
+   "Cakap: Menganalisis kasus keberhasilan atau kegagalan kerja sama berdasarkan keempat sikap.",
+   "Mahir: Menilai perbedaan persaingan sehat (fastabiq al-khairat) dan persaingan yang tercela."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 7,
+  "code": "12.7.2",
+  "topic": "Kolaborasi, berlomba dalam kebaikan, dan optimisme",
+  "name": "Merefleksikan sikap kolaboratif, fastabiq al-khairat, optimis, dan dinamis dalam kehidupan sehari-hari.",
+  "assessment": "Proyek kelompok dan penilaian teman",
+  "mastery": "Penilaian teman minimal kategori 'baik' dan proyek selesai.",
+  "indicators": [
+   "Dasar: Menyebutkan peran pribadi dalam kerja kelompok.",
+   "Cakap: Berkontribusi aktif dalam proyek kebaikan kelompok, dibuktikan penilaian teman.",
+   "Mahir: Memimpin proyek kebaikan yang berdampak bagi sekolah atau masyarakat."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 8,
+  "code": "12.8.1",
+  "topic": "Namimah, tajassus, dan gibah",
+  "name": "Menjelaskan sikap namimah, tajassus, dan gibah.",
+  "assessment": "Tes tertulis",
+  "mastery": "Minimal 75% soal benar.",
+  "indicators": [
+   "Dasar: Menyebutkan pengertian dan dalil larangan namimah, tajassus, dan gibah.",
+   "Cakap: Menjelaskan perbedaan ketiganya dan bentuknya di media sosial.",
+   "Mahir: Menganalisis keadaan yang dibolehkan menyebut keburukan orang lain menurut ulama."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 8,
+  "code": "12.8.2",
+  "topic": "Namimah, tajassus, dan gibah",
+  "name": "Menghindari sikap namimah, tajassus, dan gibah dalam kehidupan sehari-hari.",
+  "assessment": "Jurnal lisan dan refleksi",
+  "mastery": "Jurnal lengkap dengan respons yang tepat pada sebagian besar situasi.",
+  "indicators": [
+   "Dasar: Menyebutkan cara menghindari ketiga sikap.",
+   "Cakap: Mencatat situasi godaan bergibah dan respons yang dipilih selama dua pekan.",
+   "Mahir: Menyusun dan menerapkan aturan grup kelas yang mencegah gibah dan namimah."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 9,
+  "code": "12.9.1",
+  "topic": "Etika berorganisasi dan bekerja",
+  "name": "Menjelaskan etika dalam berorganisasi dan bekerja.",
+  "assessment": "Tes tertulis",
+  "mastery": "Minimal 75% soal benar.",
+  "indicators": [
+   "Dasar: Menyebutkan pengertian dan prinsip etika organisasi dan kerja dalam Islam.",
+   "Cakap: Menjelaskan penerapan prinsip amanah, musyawarah, profesional, dan itqan.",
+   "Mahir: Menganalisis kasus pelanggaran etika kerja dan menawarkan solusi berdalil."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 9,
+  "code": "12.9.2",
+  "topic": "Etika berorganisasi dan bekerja",
+  "name": "Mengaplikasikan etika berorganisasi dan bekerja dalam kehidupan sehari-hari.",
+  "assessment": "Simulasi rapat dan observasi",
+  "mastery": "Skor rubrik simulasi minimal 75.",
+  "indicators": [
+   "Dasar: Memperagakan etika rapat dengan panduan.",
+   "Cakap: Menerapkan etika organisasi dalam kegiatan OSIS atau kelas, dibuktikan observasi.",
+   "Mahir: Memimpin musyawarah atau proyek organisasi sesuai etika Islam dan melaporkannya."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 10,
+  "code": "12.10.1",
+  "topic": "Suri teladan ulama Nusantara",
+  "name": "Menganalisis keteladanan kisah kesufian Kyai Kholil al-Bangkalani, Kyai Hasyim Asy'ari, dan Kyai Ahmad Dahlan.",
+  "assessment": "Tes tertulis dan peta tokoh",
+  "mastery": "Minimal 75% soal benar.",
+  "indicators": [
+   "Dasar: Menyebutkan biografi singkat dan jasa ketiga ulama.",
+   "Cakap: Menganalisis sisi kesufian dan keteladanan dari kisah setiap ulama.",
+   "Mahir: Membandingkan kontribusi ketiga ulama bagi pendidikan dan kemerdekaan, lalu mengaitkannya dengan konsep tasawuf (kelas XI)."
+  ]
+ },
+ {
+  "grade": 12,
+  "chapter": 10,
+  "code": "12.10.2",
+  "topic": "Suri teladan ulama Nusantara",
+  "name": "Merefleksikan keteladanan ulama Nusantara dalam kehidupan sehari-hari.",
+  "assessment": "Proyek profil tokoh lokal",
+  "mastery": "Refleksi atau profil tokoh memuat nilai keteladanan yang tepat.",
+  "indicators": [
+   "Dasar: Menyebutkan satu teladan setiap ulama.",
+   "Cakap: Menulis refleksi dan rencana meneladani semangat ilmu dan cinta tanah air para ulama.",
+   "Mahir: Membuat profil ulama atau tokoh agama setempat melalui wawancara dan mempresentasikannya."
+  ]
+ }
+]
