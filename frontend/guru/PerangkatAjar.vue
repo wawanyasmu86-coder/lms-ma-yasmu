@@ -3,6 +3,7 @@ import { computed, defineAsyncComponent, onMounted, ref } from 'vue';
 import { call } from './store.js';
 import logoMa from '../src/assets/logo-ma.png';
 
+const props = defineProps({materialId:{type:String,default:''}});
 defineEmits(['navigate']);
 const CurriculumMaster = defineAsyncComponent(() => import('./CurriculumMaster.vue'));
 const Curriculum = defineAsyncComponent(() => import('./Curriculum.vue'));
@@ -30,11 +31,23 @@ const selectedOutcome = computed(() => availableOutcomes.value.find(item => Stri
 const documentTitle = row => row.title || `${row.subject_name || 'Modul Ajar'} · Kelas ${row.grade || '—'}`;
 const activitySections = [{label:'Pendahuluan',key:'pendahuluan'},{label:'Inti',key:'inti'},{label:'Penutup',key:'penutup'}];
 const assessmentSections = [{label:'Diagnostik',key:'diagnostik'},{label:'Formatif',key:'formatif'},{label:'Sumatif',key:'sumatif'}];
+const docFilter = ref({grade:'', search:''});
+const chapterOf = row => Number(row.material?.chapter || 0);
+const visibleDocuments = computed(() => {
+    const term = docFilter.value.search.trim().toLowerCase();
+    return [...(catalog.value.documents || [])]
+        .filter(row => !docFilter.value.grade || String(row.grade) === String(docFilter.value.grade))
+        .filter(row => !term || documentTitle(row).toLowerCase().includes(term) || String(row.class_name || '').toLowerCase().includes(term))
+        .sort((a,b) => (Number(a.grade)||99)-(Number(b.grade)||99) || (Number(a.semester)||9)-(Number(b.semester)||9) || chapterOf(a)-chapterOf(b) || documentTitle(a).localeCompare(documentTitle(b)));
+});
+const documentGrades = computed(() => [...new Set((catalog.value.documents || []).map(row => row.grade).filter(Boolean))].sort((a,b)=>a-b));
+const materialsMissingDraft = computed(() => (catalog.value.materials || []).filter(item => !(catalog.value.documents || []).some(row => row.material_id === item.id)).length);
+const statusLabel = status => status === 'final' ? 'Siap dipakai' : 'Draf';
 const formatDate = value => value ? new Intl.DateTimeFormat('id-ID',{dateStyle:'medium'}).format(new Date(value)) : '—';
 
 function blankDocument() {
     return {
-        legacy_module_id:'', curriculum_outcome_id:'', title:'', subject_name:'', phase:'', class_name:'', grade:'', semester:'',
+        legacy_module_id:'', material_id:'', status:'draft', curriculum_outcome_id:'', title:'', subject_name:'', phase:'', class_name:'', grade:'', semester:'',
         school_year:'', element_name:'', learning_outcome:'', author_name:'', allocation_minutes:'', initial_competencies:'',
         learning_activities:{pendahuluan:'',inti:'',penutup:''}, assessments:{diagnostik:'',formatif:'',sumatif:''},
         enrichment:'', remedial:'', teacher_reflection:'', student_reflection:'', diagnoses:[], atp:[], objectives:[],
@@ -51,6 +64,19 @@ async function run(work) {
 
 async function load() {
     catalog.value = await call('perangkat-ajar');
+}
+
+async function generateDrafts(silent = false) {
+    const result = await call('perangkat-ajar/draf-otomatis', 'POST', {});
+    catalog.value.documents = result.documents || [];
+    if (!silent) info.value = result.created ? `${result.created} draf Modul Ajar baru dibuat dari TP, IKTP, dan KKTP. Draf lama tidak diubah.` : 'Semua bab sudah memiliki Modul Ajar.';
+}
+
+async function openForMaterial(materialId) {
+    let row = catalog.value.documents.find(item => item.material_id === materialId);
+    if (!row) { await generateDrafts(true); row = catalog.value.documents.find(item => item.material_id === materialId); }
+    if (row) { editDocument(row); info.value = 'Draf Modul Ajar bab ini dibuka. Sesuaikan isinya lalu Simpan.'; }
+    else error.value = 'Bab ini belum bisa dibuatkan Modul Ajar. Pastikan bab termasuk modul kelas Anda.';
 }
 
 function createDocument() {
@@ -164,7 +190,7 @@ function addKktp(row) {
 async function save() {
     await run(async () => {
         const payload = JSON.parse(JSON.stringify(form.value));
-        for (const key of ['legacy_module_id','curriculum_outcome_id','grade','semester','allocation_minutes'])
+        for (const key of ['legacy_module_id','material_id','curriculum_outcome_id','grade','semester','allocation_minutes'])
             if (payload[key] === '') payload[key] = null;
         payload.diagnoses = payload.diagnoses.map((row,index) => ({...pick(row,['diagnosis_type','question','form_type','indicator']),sequence:index+1,
             choices:choiceList(row.choices), answer_key:row.form_type==='pilihan_ganda' && choiceList(row.choices).includes(String(row.answer_key || '').trim()) ? String(row.answer_key).trim() : null}));
@@ -285,7 +311,7 @@ async function exportPdf() {
     });
 }
 
-onMounted(() => run(load));
+onMounted(() => run(async () => { await load(); if (props.materialId) await openForMaterial(props.materialId); }));
 </script>
 
 <template>
@@ -311,6 +337,8 @@ onMounted(() => run(load));
 
           <div v-if="activeTab==='identity'" class="grid gap-4 md:grid-cols-2">
             <label class="md:col-span-2">Pakai modul/materi lama (opsional)<select v-model="form.legacy_module_id" @change="selectModule"><option value="">Buat dokumen mandiri</option><option v-for="item in catalog.modules" :key="item.id" :value="item.id">{{ item.title }} · Kelas {{ item.grade }} · Semester {{ item.semester }}</option></select></label>
+            <label>Bab / materi<select v-model="form.material_id"><option value="">Tidak terkait bab tertentu</option><option v-for="item in catalog.materials" :key="item.id" :value="item.id">Kelas {{ item.grade }} · Bab {{ item.chapter }} · {{ item.title }}</option></select></label>
+            <label>Status<select v-model="form.status"><option value="draft">Draf (masih disesuaikan)</option><option value="final">Siap dipakai</option></select></label>
             <label>Judul Modul<input v-model="form.title" maxlength="255" placeholder="Contoh: Adab kepada Orang Tua"></label>
             <label>Nama Madrasah<input :value="schoolName" readonly></label>
             <label>Mata Pelajaran<input v-model="form.subject_name" maxlength="180"></label>
@@ -368,7 +396,7 @@ onMounted(() => run(load));
             <article v-for="(tp,tpIndex) in form.objectives" :key="tpIndex" class="space-y-3 rounded-xl border border-slate-200 p-4">
               <div class="flex flex-wrap items-center justify-between gap-3"><h4 class="font-semibold">{{ tp.code || `TP ${tpIndex+1}` }} · {{ tp.objective || 'Tujuan belum diisi' }}</h4><button class="btn-alt" @click="addKktp(tp)">Tambah kriteria</button></div>
               <div v-for="(criterion,index) in tp.criteria" :key="index" class="grid gap-3 rounded-lg bg-slate-50 p-3 md:grid-cols-2">
-                <label>Kriteria<textarea v-model="criterion.criterion" rows="2"></textarea></label>
+                <label>Kriteria &amp; asesmen IKTP<textarea v-model="criterion.criterion" rows="2"></textarea></label>
                 <label>Indikator
                   <select v-if="tp.learning_objective_id" v-model="criterion.objective_indicator_id" @change="criterion.curriculum_indicator_id=''"><option value="">Tulis indikator di bawah</option><option v-for="item in indicatorsFor(tp)" :key="item.id" :value="item.id">{{ item.description }}</option></select>
                   <select v-else-if="tp.curriculum_objective_id" v-model="criterion.curriculum_indicator_id" @change="criterion.objective_indicator_id=''"><option value="">Tulis indikator di bawah</option><option v-for="item in indicatorsFor(tp)" :key="item.id" :value="item.id">{{ item.description }}</option></select>
@@ -419,12 +447,13 @@ onMounted(() => run(load));
       </template>
 
       <section v-else class="panel space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="heading">Modul Ajar</h2><p class="text-sm text-slate-600">Buat, lanjutkan, dan cetak perangkat ajar kelas Anda.</p></div><button class="btn" :disabled="busy" @click="createDocument">Buat Modul Ajar</button></div>
+        <div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="heading">Modul Ajar</h2><p class="text-sm text-slate-600">Setiap bab sudah dibuatkan draf otomatis berisi TP, IKTP bertingkat, KKTP, dan asesmen tiap IKTP. Sesuaikan draf saat menetapkan jadwal KBM.</p></div><div class="flex flex-wrap gap-2"><button v-if="materialsMissingDraft" class="btn-alt" :disabled="busy" @click="run(()=>generateDrafts())">Buat draf untuk {{ materialsMissingDraft }} bab</button><button class="btn" :disabled="busy" @click="createDocument">Buat Modul Ajar</button></div></div>
+        <div v-if="catalog.documents.length" class="flex flex-wrap gap-3"><label class="min-w-40">Kelas<select v-model="docFilter.grade"><option value="">Semua kelas</option><option v-for="g in documentGrades" :key="g" :value="g">{{ Number(g)===13 ? 'Kelas khusus' : 'Kelas '+g }}</option></select></label><label class="min-w-60 flex-1">Cari<input v-model="docFilter.search" placeholder="Judul bab atau kelas"></label></div>
         <p v-if="!catalog.documents.length" class="rounded-xl bg-slate-50 p-4 text-sm">Belum ada Modul Ajar. Gunakan tombol “Buat Modul Ajar” untuk memulai.</p>
         <div class="grid gap-3 md:grid-cols-2">
-          <article v-for="row in catalog.documents" :key="row.id" class="rounded-xl border border-slate-200 p-4">
+          <article v-for="row in visibleDocuments" :key="row.id" class="rounded-xl border border-slate-200 p-4">
             <h3 class="font-semibold">{{ documentTitle(row) }}</h3><p class="mt-1 text-sm text-slate-600">{{ row.subject_name || 'Mapel belum diisi' }} · Fase {{ row.phase || '—' }} · Kelas {{ row.class_name || row.grade || '—' }} · Semester {{ row.semester || '—' }}</p>
-            <p class="mt-1 text-xs text-slate-500">Diperbarui {{ formatDate(row.updated_at) }} · {{ row.status==='draft'?'Draf':row.status }}</p>
+            <p class="mt-1 text-xs text-slate-500">Diperbarui {{ formatDate(row.updated_at) }} · <span :class="row.status==='final'?'text-emerald-700':'text-amber-700'">{{ statusLabel(row.status) }}</span> · {{ row.objectives?.length || 0 }} TP</p>
             <div class="mt-3 flex gap-2"><button class="btn-alt" @click="editDocument(row)">Buka / Edit</button><button class="btn-alt" @click="editDocument(row); exportPdf()">Cetak PDF</button><button class="btn-alt" @click="removeDocument(row)">Hapus</button></div>
           </article>
         </div>

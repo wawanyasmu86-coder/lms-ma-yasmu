@@ -101,6 +101,7 @@ Route::middleware(\App\Http\Middleware\LocalTeacherPanel::class)->group(function
         Route::post('/material-access/acceleration',[MaterialAccessController::class,'acceleration']);
         Route::get('/perangkat-ajar',[ModulAjarController::class,'index']);
         Route::post('/perangkat-ajar',[ModulAjarController::class,'save']);
+        Route::post('/perangkat-ajar/draf-otomatis',[ModulAjarController::class,'generate']);
         Route::put('/perangkat-ajar/{id}',[ModulAjarController::class,'save'])->whereUuid('id');
         Route::delete('/perangkat-ajar/{id}',[ModulAjarController::class,'delete'])->whereUuid('id');
         Route::get('/curriculum',[CurriculumPanel::class,'catalog']);

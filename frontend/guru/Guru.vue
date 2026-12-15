@@ -36,6 +36,7 @@ const CoursePanel = defineAsyncComponent({
     delay: 0,
 });
 const courseTarget = ref('');
+const modulTarget = ref('');
 const store = useGuru();
 const hostedWeb = document.querySelector('meta[name="school-hosted-web"]')?.content === '1';
 const screen = ref('dashboard');
@@ -401,6 +402,7 @@ function show(name, options = {}) {
         curriculumTarget.value=options.studentId ? {studentId:String(options.studentId),attemptId:String(options.attemptId || ''),feedbackMode:Boolean(options.feedbackMode)}
             : {studentId:'',attemptId:'',feedbackMode:false};
         courseTarget.value = name === 'my-courses' ? String(options.courseId || '') : '';
+        modulTarget.value = name === 'perangkat-ajar' ? String(options.materialId || '') : '';
         rows.value = [];
         edit.value = null;
         await load();
@@ -654,10 +656,10 @@ function openReview(row,feedbackMode=false) {
         </button>
       </nav>
       <CoursePanel v-if="screen==='my-courses'" key="my-courses" :initial-course-id="courseTarget" @navigate="show"/>
-      <SchedulePanel v-else-if="screen==='schedule'" key="schedule" mode="schedule"/>
+      <SchedulePanel v-else-if="screen==='schedule'" key="schedule" mode="schedule" @navigate="show"/>
       <SchedulePanel v-else-if="screen==='attendance'" key="attendance" mode="attendance" @notifications="setAttendanceUnread"/>
       <ProgressReportsPanel v-else-if="screen==='reports'" key="reports"/>
-      <PerangkatAjar v-else-if="screen==='perangkat-ajar'" :key="screen" @navigate="show"/>
+      <PerangkatAjar v-else-if="screen==='perangkat-ajar'" :key="screen+modulTarget" :material-id="modulTarget" @navigate="show"/>
       <Curriculum v-else-if="curriculumSections[screen]" :key="screen+curriculumTarget.studentId+curriculumTarget.attemptId+curriculumTarget.feedbackMode" :section="screen" :initial-student-id="curriculumTarget.studentId || undefined" :initial-attempt-id="curriculumTarget.attemptId || undefined" :feedback-mode="curriculumTarget.feedbackMode" @navigate="show"/>
       <ChatPanel v-else-if="screen==='chat'" @unread-updated="setChatUnread"/>
       <section v-else-if="screen==='classrooms' && dashboard" class="space-y-4">
