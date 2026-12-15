@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\{CurriculumObjective, CurriculumOutcome, CurriculumUnit, LearningModule, LearningObjective, ModulAjar, ObjectiveIndicator};
-use App\Services\CurriculumAccess;
+use App\Services\{CurriculumAccess, ModulAjarDrafts};
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -36,7 +36,7 @@ final class ModulAjarController
                 ->orderBy('grade')->orderBy('semester')->orderBy('title')
                 ->get(['id', 'title', 'grade', 'semester']),
             'materials' => $materials->map(fn ($material) => [
-                'id' => $material->id, 'module_id' => $material->module_id, 'title' => $material->title,
+                'id' => $material->id, 'module_id' => $material->module_id, 'title' => $material->title, 'chapter' => $material->chapter,
                 'grade' => $material->module?->grade, 'semester' => $material->module?->semester,
             ])->values(),
             'units' => $units->map(fn ($unit) => [
@@ -80,14 +80,15 @@ final class ModulAjarController
     {
         return ModulAjar::query()->when($request->user()->role !== 'admin',
             fn ($query) => $query->where('teacher_id', $request->user()->id))
-            ->with(['diagnoses', 'atp', 'objectives.criteria'])->latest('updated_at')->get();
+            ->with(['diagnoses', 'atp', 'objectives.criteria', 'material:id,title,chapter'])->latest('updated_at')->get();
     }
 
     public function save(Request $request, ?string $id = null)
     {
         $this->requireSchema();
         $data = $request->validate([
-            'legacy_module_id' => 'nullable|uuid',
+            'legacy_module_id' => 'nullable|uuid', 'material_id' => 'nullable|uuid',
+            'status' => 'nullable|in:draft,final',
             'curriculum_outcome_id' => 'nullable|integer',
             'title' => 'nullable|string|max:255', 'subject_name' => 'nullable|string|max:180',
             'phase' => 'nullable|in:E,F', 'class_name' => 'nullable|string|max:80',
@@ -137,7 +138,11 @@ final class ModulAjarController
             'objectives.*.criteria.*.sequence' => 'required|integer|min:1|max:1000',
         ]);
 
+        if (array_key_exists('status', $data) && !$data['status']) unset($data['status']);
         $user = $request->user();
+        if (!empty($data['material_id'])) {
+            abort_unless($this->access->materials($user)->whereKey($data['material_id'])->exists(), 422, 'Bab yang dipilih tidak tersedia pada cakupan kelas Anda.');
+        }
         if (!empty($data['legacy_module_id'])) {
             $module = LearningModule::query()->when($user->role !== 'admin', fn ($query) => $query->where('teacher_id', $user->id))
                 ->findOrFail($data['legacy_module_id']);
@@ -243,6 +248,16 @@ final class ModulAjarController
     {
         return ModulAjar::query()->when($request->user()->role !== 'admin',
             fn ($query) => $query->where('teacher_id', $request->user()->id))->findOrFail($id);
+    }
+
+    /** Buat draf Modul Ajar untuk bab yang belum punya (draf lama dan isian guru tidak ditimpa). */
+    public function generate(Request $request, ModulAjarDrafts $drafts)
+    {
+        $this->requireSchema();
+        abort_unless(ModulAjarDrafts::ready(), 503, 'Jalankan migration terbaru untuk mengaktifkan draf otomatis.');
+        $user = $request->user();
+        $created = $user->role === 'admin' ? $drafts->generateAll() : $drafts->generateFor($user);
+        return response()->json(['created' => $created, 'documents' => $this->documents($request)]);
     }
 
     public function delete(Request $request, string $id)
