@@ -8,7 +8,7 @@ if (config('school.hosted_web')) return;
 
 Route::get('/health',[StudentApi::class,'health']);
 Route::post('/student/login',[StudentApi::class,'login'])->middleware(\App\Http\Middleware\LoginThrottle::class);
-Route::post('/pair',[StudentApi::class,'pair'])->middleware('throttle:15,1');
+Route::post('/pair',[StudentApi::class,'pair'])->middleware('throttle:15,1,api-pair');
 Route::middleware('student.token')->group(function () {
     Route::post('/sync/upload',[StudentApi::class,'upload']);
     Route::get('/sync/download',[StudentApi::class,'download']);

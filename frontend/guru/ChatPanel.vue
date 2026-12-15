@@ -86,8 +86,11 @@ async function refresh() {
         emit('unread-updated',unread.value);
         online.value=data.students_online || 0;
         typing.value=data.students_typing || 0;
-        if(classId.value) await call('chat/presence','POST',{typing:false,room_key:'student-'+classId.value});
-    } catch(e) { error.value=e.message; }
+        if(classId.value) await call('chat/presence','POST',{typing:false,room_key:'student-'+classId.value}).catch(()=>{});
+    } catch(e) {
+        // Batas permintaan (429) saat pembaruan otomatis cukup dicoba lagi pada putaran berikutnya.
+        if(e.status!==429) error.value=e.message;
+    }
 }
 async function loadOlder() {
     if(loadingOlder.value || !hasOlder.value) return;
@@ -213,9 +216,14 @@ async function removeMessage(row) {
     catch(e) { error.value=e.message; }
 }
 function mention(name) { body.value+=(body.value && !body.value.endsWith(' ')?' ':'')+'@'+name+' '; }
+let lastTypingSent=0;
 function noteTyping() {
-    if(typingTimer) window.clearTimeout(typingTimer);
-    typingTimer=window.setTimeout(()=>call('chat/presence','POST',{typing:true,room_key:classId.value?'student-'+classId.value:null}).catch(()=>{}),250);
+    // Kirim status "mengetik" paling sering sekali per 5 detik agar tidak memicu batas permintaan.
+    if(typingTimer || Date.now()-lastTypingSent<5000) return;
+    typingTimer=window.setTimeout(()=>{
+        typingTimer=null;lastTypingSent=Date.now();
+        call('chat/presence','POST',{typing:true,room_key:classId.value?'student-'+classId.value:null}).catch(()=>{});
+    },250);
 }
 function dismissOnOutside(event) { if(!event.target.closest('.teacher-chat-message')) closeMenu(); }
 onMounted(async()=>{
