@@ -24,7 +24,8 @@ final class StudentScheduleController
             default=>[$today->copy()->startOfWeek()->toDateString(),$today->copy()->endOfWeek()->toDateString()],
         };
         $schedules = $this->studentSchedules($student,$from,$to);
-        return $this->web->page(['screen'=>'schedule','student'=>$student,'studentSchedules'=>$schedules,'scheduleView'=>$view]);
+        $weekly = \App\Support\WeeklyTimetable::forClassroom($student->classroom()->with('schoolYear')->first());
+        return $this->web->page(['screen'=>'schedule','student'=>$student,'studentSchedules'=>$schedules,'scheduleView'=>$view,'weeklyTimetable'=>$weekly]);
     }
 
     public function attendancePage(Request $request)

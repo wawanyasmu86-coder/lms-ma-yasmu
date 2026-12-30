@@ -62,6 +62,11 @@ Route::middleware(\App\Http\Middleware\LocalTeacherPanel::class)->group(function
         Route::post('/courses/{id}/prerequisites',[CourseController::class,'savePrerequisite'])->whereNumber('id');
         Route::delete('/courses/{id}/prerequisites/{prerequisiteId}',[CourseController::class,'deletePrerequisite'])->whereNumber('id')->whereUuid('prerequisiteId');
         Route::get('/monitoring',[TeacherPanel::class,'monitoring']);
+        Route::get('/timetable',[\App\Http\Controllers\TimetableController::class,'index']);
+        Route::put('/timetable/code',[\App\Http\Controllers\TimetableController::class,'saveCode']);
+        Route::put('/timetable/slot',[\App\Http\Controllers\TimetableController::class,'saveSlot']);
+        Route::put('/timetable/day',[\App\Http\Controllers\TimetableController::class,'saveDay']);
+        Route::post('/timetable/generate',[\App\Http\Controllers\TimetableController::class,'generate']);
         Route::get('/schedules',[TeacherScheduleController::class,'index']);
         Route::post('/schedules',[TeacherScheduleController::class,'save']);
         Route::put('/schedules/{id}',[TeacherScheduleController::class,'save'])->whereUuid('id');

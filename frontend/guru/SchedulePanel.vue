@@ -68,7 +68,7 @@ watch(bounds,()=>{if(props.mode==='schedule')load();});
 
 <template>
   <section class="panel schedule-panel space-y-4">
-    <div class="flex flex-wrap items-center justify-between gap-3"><div><p class="overline text-gold">RUANG GURU</p><h2 class="heading">{{ mode==='attendance'?'Monitoring Presensi':'Jadwal Pembelajaran' }}</h2></div><button v-if="mode==='schedule'" class="btn" @click="create()">＋ Jadwal Baru</button></div>
+    <div class="flex flex-wrap items-center justify-between gap-3"><div><p class="overline text-gold">RUANG GURU</p><h2 class="heading">{{ mode==='attendance'?'Monitoring Presensi':'Jadwal Pembelajaran' }}</h2></div><div v-if="mode==='schedule'" class="flex flex-wrap gap-2"><button class="btn-alt" @click="emit('navigate','timetable')">Jadwal Mingguan</button><button class="btn" @click="create()">＋ Jadwal Baru</button></div></div>
     <p v-if="error" class="toast toast-error" role="alert">{{ error }}</p><p v-if="notice" class="toast toast-success" role="status">{{ notice }}</p>
     <template v-if="mode==='schedule'">
       <div class="schedule-toolbar"><button class="btn-alt" @click="shift(-1)" aria-label="Rentang sebelumnya">‹</button><button class="btn-alt" @click="anchor=new Date(today.getFullYear(),today.getMonth(),today.getDate())">Hari ini</button><button class="btn-alt" @click="shift(1)" aria-label="Rentang berikutnya">›</button><strong>{{ rangeLabel }}</strong><label>Tampilan<select v-model="viewMode"><option value="day">Harian</option><option value="week">Mingguan</option><option value="month">Bulanan</option></select></label><label>Mode<select v-model="layout"><option value="calendar">Kalender</option><option value="list">Daftar</option><option value="agenda">Agenda</option></select></label></div>

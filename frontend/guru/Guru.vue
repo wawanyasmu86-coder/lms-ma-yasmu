@@ -25,6 +25,11 @@ const SchedulePanel = defineAsyncComponent({
     loadingComponent: {setup: () => () => h('p', {class:'loading-state', role:'status'}, 'Memuat jadwal dan presensi…')},
     delay: 0,
 });
+const TimetablePanel = defineAsyncComponent({
+    loader: () => import('./TimetablePanel.vue'),
+    loadingComponent: {setup: () => () => h('p', {class:'loading-state', role:'status'}, 'Memuat jadwal mingguan…')},
+    delay: 0,
+});
 const ProgressReportsPanel = defineAsyncComponent({
     loader: () => import('./ProgressReportsPanel.vue'),
     loadingComponent: {setup: () => () => h('p', {class:'loading-state', role:'status'}, 'Memuat laporan ketuntasan…')},
@@ -130,7 +135,7 @@ const homeSheetActions = computed(()=>{
     })[homeSheet.value.key] || [];
     return ({
         portal:[{label:'Buka Portal Siswa',detail:'Masuk ke halaman Portal Siswa',href:'/siswa'},{label:'Monitoring aktivitas',detail:'Tampilkan ringkasan dan aktivitas dashboard',expandDetails:true},{label:'Laporan perkembangan',detail:'Buka laporan ketuntasan belajar',screen:'reports'}],
-        schedule:[{label:'Lihat jadwal mengajar',detail:'Buka kalender pembelajaran',screen:'schedule'},{label:'Monitoring presensi',detail:'Lihat kehadiran siswa',screen:'attendance'}],
+        schedule:[{label:'Jadwal mingguan sekolah',detail:'Acuan pertemuan tiap kelas per minggu',screen:'timetable'},{label:'Lihat jadwal mengajar',detail:'Buka kalender pembelajaran',screen:'schedule'},{label:'Monitoring presensi',detail:'Lihat kehadiran siswa',screen:'attendance'}],
         attendance:[{label:'Monitoring presensi',detail:'Lihat kehadiran dan rekap kelas',screen:'attendance'},{label:'Lihat jadwal hari ini',detail:'Buka jadwal pembelajaran',screen:'schedule'}],
     })[homeSheet.value.key] || [];
 });
@@ -631,6 +636,7 @@ function openReview(row,feedbackMode=false) {
       <button v-if="mobileMenuOpen" type="button" class="teacher-menu-scrim" aria-label="Tutup menu" @click="mobileMenuOpen=false"></button>
       <nav id="teacher-navigation" class="menu-grid" :class="{'is-open':mobileMenuOpen}" aria-label="Menu guru">
         <button class="menu-card" :class="{'is-active':screen==='my-courses'}" :aria-current="screen==='my-courses'?'page':undefined" :disabled="busy" @click="show('my-courses')">Kursus saya</button>
+        <button class="menu-card" :class="{'is-active':screen==='timetable'}" :aria-current="screen==='timetable'?'page':undefined" :disabled="busy" @click="show('timetable')">Jadwal Mingguan</button>
         <button class="menu-card" :class="{'is-active':screen==='schedule'}" :aria-current="screen==='schedule'?'page':undefined" :disabled="busy" @click="show('schedule')">Jadwal Pembelajaran</button>
         <button class="menu-card" :class="{'is-active':screen==='attendance'}" :aria-current="screen==='attendance'?'page':undefined" :disabled="busy" @click="show('attendance')">Monitoring Presensi <span v-if="attendanceUnread" class="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-sm font-bold text-amber-900" role="status">{{ attendanceUnread }}</span></button>
         <button class="menu-card" :class="{'is-active':screen==='reports'}" :aria-current="screen==='reports'?'page':undefined" :disabled="busy" @click="show('reports')">Laporan Ketuntasan Belajar</button>
@@ -656,6 +662,7 @@ function openReview(row,feedbackMode=false) {
         </button>
       </nav>
       <CoursePanel v-if="screen==='my-courses'" key="my-courses" :initial-course-id="courseTarget" @navigate="show"/>
+      <TimetablePanel v-else-if="screen==='timetable'" key="timetable" @navigate="show"/>
       <SchedulePanel v-else-if="screen==='schedule'" key="schedule" mode="schedule" @navigate="show"/>
       <SchedulePanel v-else-if="screen==='attendance'" key="attendance" mode="attendance" @notifications="setAttendanceUnread"/>
       <ProgressReportsPanel v-else-if="screen==='reports'" key="reports"/>

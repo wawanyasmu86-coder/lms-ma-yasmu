@@ -107,6 +107,17 @@
     <h1>Jadwal Belajar</h1>
     <nav class="schedule-view-tabs" aria-label="Pilihan rentang jadwal"><a href="{{ route('student.schedule',['view'=>'day']) }}" @class(['is-active'=>$scheduleView==='day'])>Hari ini</a><a href="{{ route('student.schedule',['view'=>'week']) }}" @class(['is-active'=>$scheduleView==='week'])>Minggu ini</a><a href="{{ route('student.schedule',['view'=>'month']) }}" @class(['is-active'=>$scheduleView==='month'])>Bulan ini</a></nav>
     <p>Pengingat 30 dan 10 menit sebelum kelas tampil saat Portal Siswa sedang terbuka.</p>
+    @if(!empty($weeklyTimetable))
+        <details class="card weekly-timetable" open><summary><strong>Jadwal pelajaran mingguan · Kelas {{ $weeklyTimetable['label'] }}</strong> <span class="text-muted">TP {{ $weeklyTimetable['year'] }}</span></summary>
+            <div class="weekly-timetable-scroll"><table><thead><tr><th>Jam</th>@foreach($weeklyTimetable['days'] as $dayName)<th>{{ $dayName }}</th>@endforeach</tr></thead><tbody>
+                <tr class="is-opening"><td>07.00–07.30</td>@foreach($weeklyTimetable['days'] as $dayNumber => $dayName)<td>{{ $weeklyTimetable['opening'][$dayNumber] ?? '' }}</td>@endforeach</tr>
+                @foreach($weeklyTimetable['rows'] as $row)
+                    @if(!empty($row['break']))<tr class="is-break"><td>{{ $row['time'] }}</td><td colspan="{{ count($weeklyTimetable['days']) }}">Istirahat</td></tr>
+                    @else<tr><td>{{ $row['time'] }}</td>@foreach($row['cells'] as $cell)<td>@if($cell)<b>{{ $cell['code'] }}</b>@if($cell['subject'])<small>{{ $cell['subject'] }}</small>@endif @endif</td>@endforeach</tr>@endif
+                @endforeach
+            </tbody></table></div>
+        </details>
+    @endif
     @forelse($studentSchedules as $item)
         <article class="card schedule-card"><div class="schedule-card-heading"><div><span class="schedule-day">{{ $item['day'] }} · {{ \Carbon\CarbonImmutable::parse($item['date'])->format('d/m/Y') }}</span><h2>{{ $item['subject'] }}</h2></div><span class="schedule-time">{{ $item['start_time'] }}–{{ $item['end_time'] }}</span></div>
             <p><strong>Guru:</strong> {{ $item['teacher'] }} @if($item['room']) · <strong>Ruang:</strong> {{ $item['room'] }} @endif</p>
