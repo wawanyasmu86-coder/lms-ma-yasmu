@@ -68,6 +68,8 @@ Route::middleware(\App\Http\Middleware\LocalTeacherPanel::class)->group(function
         Route::delete('/schedules/{id}',[TeacherScheduleController::class,'delete'])->whereUuid('id');
         Route::post('/schedules/{id}/copy-week',[TeacherScheduleController::class,'copyWeek'])->whereUuid('id');
         Route::get('/attendance',[TeacherScheduleController::class,'attendance']);
+        Route::get('/attendance/live',[\App\Http\Controllers\AttendanceRecapController::class,'live']);
+        Route::get('/attendance/recap',[\App\Http\Controllers\AttendanceRecapController::class,'recap']);
         Route::get('/attendance/proof/{id}',[TeacherScheduleController::class,'proof'])->whereUuid('id')->name('teacher.attendance.proof');
         Route::get('/reports/options',[TeacherReportController::class,'options']);
         Route::get('/reports/ketuntasan',[TeacherReportController::class,'index']);
